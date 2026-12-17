@@ -7,7 +7,7 @@ article{position:absolute;inset:12% 4% 13%;display:grid;grid-template-columns:54
 @media(prefers-reduced-motion:reduce){*,:before{transition:none!important;animation:none!important}}
 </style><header></header><main></main><footer></footer><dialog></dialog>
 <script>
-const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>'film/'+n+'.webp'
+const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="${n=='poem'?'#efe2cb':'#fa683c'}"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">${n=='poem'?'A STUDY IN TRANSLATION':'LOS ANGELES / 2028'}</text>${n=='poem'?`<circle cx="320" cy="360" r="225" fill="#c95237"/><text x="330" y="402" font-family="serif" font-size="112" fill="#fff2d7">红楼梦</text><text x="325" y="675" font-size="32" font-style="italic">Hawkes × ChatGPT</text>`:`<g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text>`}</g></svg>`)
 let zh=localStorage.lang==='1',t=s=>s.split('|')[+zh]||s.split('|')[0],pos=2,page=0,k=0,f=0
 const keys=['works','field','profile','photography','life','experience','recognition','contact']
 const titles=['Portfolio|作品集','Interpreting|口译现场','About me|关于我','Photography|摄影','Off duty|生活片段','Experience|实习经历','Honours|荣誉','Contact|联系我']
@@ -17,7 +17,7 @@ const data=[
 ['A city on screen|从吴越到世界','Hangzhou · Swords into Plowshares|杭州 ·《太平年》','How do you introduce the kingdom of Wuyue to someone who has never heard of it? I presented two English films for the global premiere, moving from a dynasty’s history to the objects inside Yijin City Museum.|向第一次听说吴越的海外观众讲这段历史，可以从一座城、一件文物开始。我为《太平年》全球首播出镜主持两支英文短片，分别讲述吴越往事和衣锦城博物馆的故事。',[25,42],'<a target=_blank href="https://www.youtube.com/watch?v=HYRS8K8MRqI">▶ '+ '吴越 · Wuyue</a><a target=_blank href="https://www.youtube.com/watch?v=fI2PvBlt06Q">▶ 衣锦城 · Yijin</a>'],
 ['The road to LA28|洛杉矶奥运研究','TCL · Sports marketing|TCL 总部 · 体育营销','Which sports deserve a closer look in each market? I compared medal results across three Summer Games, then looked at athletes in skateboarding, climbing, flag football and baseball. The shortlist paired sporting potential with local relevance and public sentiment.|同一个运动员，在不同市场的号召力有多大？我梳理三届夏奥奖牌表现，研究滑板、攀岩、腰旗橄榄球和棒球，结合夺牌潜力、当地关注度与舆情，协助筛选运动员。',[65]],
 ['Seventeen shows|17 场直播','TikTok · US creators|TikTok · 美国主播运营','With seven US creators, I planned 17 themed streams. I compared views, new followers, interactions and gifts across hosts and over time to decide which openings and audience prompts to try next.|我为七位美区主播策划了 17 场主题直播。复盘时把观看、新增关注、互动和礼物收入放在一起，既对比不同主播，也跟踪同一主播的变化，再调整下一场的开场与互动。',[23]],
-['Poetry in translation|诗词如何跨越语言','Research · Dream of the Red Chamber|独立一作 ·《红楼梦》诗歌翻译','What happens to a poem when its translator is a language model? In my published study I read ChatGPT’s English translations alongside David Hawkes’ versions of poems from Dream of the Red Chamber.|当翻译者换成语言模型，《红楼梦》里的诗会变成什么样？我将 ChatGPT 的译文与霍克斯英译本逐首对读，独立撰写并发表了这篇比较研究。',[50]]
+['Poetry in translation|诗词如何跨越语言','Research · Dream of the Red Chamber|独立一作 ·《红楼梦》诗歌翻译','What happens to a poem when its translator is a language model? In my published study I read ChatGPT’s English translations alongside David Hawkes’ versions of poems from Dream of the Red Chamber.|当翻译者换成语言模型，《红楼梦》里的诗会变成什么样？我将 ChatGPT 的译文与霍克斯英译本逐首对读，独立撰写并发表了这篇比较研究。',['poem']]
 ],
 [
 ['In the paddock|围场之内','Shanghai · Formula 1 / 2026','I interpreted for Red Bull Racing at the Chinese Grand Prix in Shanghai.|在上海举行的 F1 中国大奖赛上，我为红牛车队担任翻译。',[21,18,19,20]],
@@ -33,7 +33,7 @@ const data=[
 'Hangzhou · Clouds|杭州 · 云层;Shanghai · Pit lane|上海 · 维修区;Jiaxing · Leaves|嘉兴 · 落叶;A little friend|小伙伴;Huzhou|湖州;Ganzhou|赣州;Repulse Bay|浅水湾;Ferry pier|港澳码头;At the races|香港赛马会;Stanley · Dusk|赤柱 · 暮色;Stanley Plaza|赤柱广场;Hangzhou · Sunset|杭州 · 日落;Zhejiang University|浙江大学'.split(';').map((s,i)=>[s,'Through my lens|我的摄影','',[[46,47,48,49,51,52,53,54,55,56,57,45,50][i]]]),
 ['After dark|入夜','In the garden|花园里','By the water|水边','Live more|多一点体验','At the piano|钢琴旁','Dinner time|晚餐时间','A day out|出游'].map((s,i)=>[s,'Off duty · Emma|工作之外','',[[61,58,59,60,62,63,64][i]]]),
 [
-['TCL','Brand Management Center · IP marketing|品牌管理中心 · IP 营销','Alongside Olympic research, I reviewed the English translation of the IP white paper and supported meetings between headquarters and regional teams.|除了奥运项目调研，我还参与 IP 白皮书英文译文审核，协助总部与区域团队沟通项目出资和支持方式。',[65],'<a href="#works/1">LA28 ↗</a>'],
+['TCL','Brand Management Center · IP marketing|品牌管理中心 · IP 营销','Alongside Olympic research, I reviewed the English translation of the IP white paper and supported meetings between headquarters and regional teams.|除了奥运项目调研，我还参与 IP 白皮书英文译文审核，协助总部与区域团队沟通项目出资和支持方式。',['sport'],'<a href="#works/1">LA28 ↗</a>'],
 ['Ant Group|蚂蚁集团','04 — 06 / 2026','I coordinated contestants, judges and technical teams across more than 50 robotics competition sessions, tracking schedule changes and contract reviews with five support functions.|机器人比赛的 50 多场赛程中，我协调选手、裁判和技术团队的时间，与财务、法务、合规、采购和品牌团队跟进合同与风险。',[11]],
 ['LianLian Global|连连支付','07 — 08 / 2026','I helped simplify European merchant onboarding from seven steps to five and prepared twelve market reports. The business development team adopted two.|我参与把欧洲商户入驻流程从七步简化为五步，整理了 12 份市场洞察报告，其中两份获业务拓展团队采用。',[12]],
 ['Hangzhou|杭州国际传播中心','12 / 2025 — 03 / 2026','I worked on overseas social channels and more than ten bilingual campaigns, connecting local events with audiences abroad.|在杭州国际传播中心，我参与海外社交媒体运营和十余次双语传播活动，把杭州的故事带给海外观众。',[13],'<a href="#works">▶ Films / 短片</a>']],
@@ -48,7 +48,7 @@ function draw(){
 if(box.open)box.close()
 let [id,j]=location.hash.slice(1).split('/')
 page=keys.indexOf(({portfolio:'works',skills:'profile',about:'profile'})[id]||id)
-k=Number(j)||0;if(page>=0&&!data[page][k])k=0
+k=Number(j)||0;if(id==='skills')k=1;if(page>=0&&!data[page][k])k=0
 document.documentElement.lang=zh?'zh':'en'
 $('header').innerHTML='<a href="#hero">et<span class=star>✳</span></a><nav>'+[0,1,3,2,7].map(link).join('')+'</nav><div class=bar><button onclick="zh=!zh;localStorage.lang=zh?1:0;draw()">'+(zh?'EN':'中文')+'</button><button onclick="menu()">'+t('Menu ☰|目录 ☰')+'</button></div>'
 let foot=$('footer')
@@ -71,10 +71,10 @@ if(page<0){pos=(pos+d+5)%5;spin();return}
 let n=data[page].length;location.hash=n===1?keys[(page+d+8)%8]:keys[page]+'/'+((k+d+n)%n)
 }
 let start=null,drag=false,last=0
-document.onpointerdown=e=>{start=[e.clientX,e.clientY];drag=false}
+document.onpointercancel=()=>start=null;document.onpointerdown=e=>{start=[e.clientX,e.clientY];drag=false}
 document.onpointerup=e=>{if(!start)return;let dx=e.clientX-start[0];if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-start[1])){drag=true;step(dx<0?1:-1)}start=null}
 document.addEventListener('click',e=>{if(drag){e.preventDefault();e.stopImmediatePropagation();drag=false}},true)
-main.onwheel=e=>{if(page<0&&!box.open&&Date.now()-last>480){step(e.deltaY+e.deltaX>0?1:-1);last=Date.now()}}
+document.onkeydown=null;main.onwheel=e=>{if(page<0&&!box.open&&Date.now()-last>480){step(e.deltaY+e.deltaX>0?1:-1);last=Date.now()}}
 onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape'&&!box.open)location.hash='hero'}
 onhashchange=draw;draw()
 </script></html>
