@@ -1,16 +1,60 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Emma · Shuhan Teng | 滕舒涵</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#142841;color:#fff9e8;font:16px Arial,"PingFang SC",sans-serif}a,button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer;text-decoration:none}a:hover,button:hover{color:#ffcb79}header,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{position:absolute;left:4%;right:4%;height:11svh;z-index:5}footer{bottom:0}header>a:first-child{font:italic bold 29px Georgia;letter-spacing:-2px}main{height:100svh;position:relative;overflow:hidden;touch-action:pan-y}.home:before{content:"";position:absolute;inset:-4%;background:linear-gradient(#09204440,transparent 45%,#07172eaa),url(film/46.webp) center 48%/cover;animation:sky 28s infinite alternate ease-in-out}@keyframes sky{to{transform:scale(1.1) translateX(2%)}}
-h1,h2{font:normal 16vw/.92 'Times New Roman',serif;letter-spacing:-.075em;margin:0}h1{position:absolute;top:16%;width:100%;text-align:center;font-size:min(18vw,27svh);animation:rise .8s}h1 i{font-weight:400}h1 small{text-shadow:0 1px 6px #092044;display:block;font:clamp(15px,1.5vw,25px) Arial;letter-spacing:.01em;margin-top:2.2svh}.rail{position:absolute;top:69%;width:100%;perspective:1200px;user-select:none;touch-action:none}.tile{position:absolute;width:min(15vw,23svh);aspect-ratio:4/5;left:50%;top:0;transform:translate(-50%,-50%) translateX(calc(var(--n)*min(17vw,26svh))) translateY(calc(var(--y)*1.1svh)) rotate(calc(var(--n)*6deg)) rotateY(calc(var(--n)*-7deg));transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .35s;box-shadow:0 18px 36px #08162e59}.tile img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}.tile:first-child img{object-position:80% center}.tile span{text-align:center;position:absolute;bottom:0;left:0;right:0;padding:35% 0 9%;background:linear-gradient(transparent,#081327ba);font-size:clamp(14px,1.35vw,25px)}.tile:hover,.tile:focus-visible{scale:1.07;z-index:2}.tile{transform-origin:top left}.round{border:1px solid #fff8;border-radius:100%;width:46px;height:46px;font-size:23px}.round:hover{background:#fff9e8;color:#142841}.note{font-size:14px;letter-spacing:.04em}.star{color:#ffd186;display:inline-block;animation:turn 16s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;translate:0 22px}}
+*{box-sizing:border-box}body{margin:0;background:#142841;color:#fff9e8;font:16px Arial,"PingFang SC",sans-serif}a,button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer;text-decoration:none}a:hover,button:hover{color:#ffcb79}header,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{position:absolute;left:4%;right:4%;height:11svh;z-index:5}footer{bottom:0}header>a:first-child{font:italic bold 29px Georgia;letter-spacing:-2px}main{height:100svh;position:relative;overflow:hidden;touch-action:pan-y}h1,h2{font:normal 16vw/.92 'Times New Roman',serif;letter-spacing:-.075em;margin:0}.round{border:1px solid #fff8;border-radius:100%;width:46px;height:46px;font-size:23px}.round:hover{background:#fff9e8;color:#142841}.note{font-size:14px;letter-spacing:.04em}.star{color:#ffd186;display:inline-block;animation:turn 16s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;translate:0 22px}}
 article{position:absolute;inset:12% 4% 13%;display:grid;grid-template-columns:54% 40%;gap:6%;align-items:center;animation:rise .45s}figure{margin:0;height:100%;min-height:0;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}figure button{min-height:0}figure img,dialog img{width:100%;height:100%;object-fit:contain;user-select:none}section{max-height:100%;overflow:auto;padding-right:1em}h2{font-size:clamp(44px,6vw,108px);line-height:1;margin:3vh 0;letter-spacing:-.055em}html[lang=zh] h2{font-size:clamp(32px,4vw,80px);line-height:1.22;letter-spacing:0}p{font-size:clamp(17px,1.36vw,25px);line-height:1.62}.gold,section a{color:#ffcf83}section a{display:inline-block;margin:10px 18px 10px 0;border-bottom:1px solid;padding-bottom:5px}.strip{display:flex;gap:6px;overflow:auto;margin-top:20px}.strip img{height:55px;width:46px;object-fit:cover;opacity:.6}.strip button[aria-current=true] img{opacity:1;border-bottom:3px solid #ffd186}dialog{background:#101d30;color:inherit;border:none;max-width:none;max-height:none;width:100%;height:100%;padding:6vh 6vw}dialog .bar{position:absolute;top:2%;right:3%}dialog nav{height:100%;flex-direction:column;justify-content:center;gap:2vh;font:5vh Georgia}body:has(.inside){background:radial-gradient(ellipse at 20% 55%,#304c65,transparent 60%),#101e32}.inside~footer{border-top:1px solid #ffffff50}.inside~footer .note{max-width:42%}
-@media(max-width:760px),(max-aspect-ratio:1/1){header nav{display:none}header,footer{height:9svh}.tile{width:min(44vw,31svh);transform:translate(-50%,-50%) translateX(calc(var(--n)*min(49vw,35svh))) translateY(calc(var(--y)*2svh)) rotate(calc(var(--n)*7deg))}.rail{top:63%}h1{top:20%;font-size:19vw}h1 small{font-size:15px}.note{font-size:12px}.bar{gap:10px}article{inset:10% 5% 10%;grid-template-columns:100%;grid-template-rows:45% 52%;gap:3%}h2{font-size:38px;margin:10px 0}section{align-self:start}p{font-size:16px;margin:10px 0}.strip{margin-top:10px}footer{font-size:14px}.round{width:39px;height:39px}figure{gap:6px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){header nav{display:none}header,footer{height:9svh}.note{font-size:12px}.bar{gap:10px}article{inset:10% 5% 10%;grid-template-columns:100%;grid-template-rows:45% 52%;gap:3%}h2{font-size:38px;margin:10px 0}section{align-self:start}p{font-size:16px;margin:10px 0}.strip{margin-top:10px}footer{font-size:14px}.round{width:39px;height:39px}figure{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,:before{transition:none!important;animation:none!important}}
+body:has(.home){background:#f6f2e9;color:#211e1b}
+body:has(.home) header{border-bottom:1px solid #211e1b44;height:9svh}
+body:has(.home) header :is(a,button):hover,.star{color:#e74721}
+.intro{position:absolute;top:14%;left:7%;z-index:1;animation:rise .65s;pointer-events:none}
+.eyebrow{font:600 clamp(12px,1vw,18px) monospace;letter-spacing:.08em}
+.home h1{position:static;font:700 min(14vw,21svh)/.81 Arial;letter-spacing:-.094em;margin:4svh 0}
+.home h1 i{font:italic normal 1.14em/.8 Georgia,'Times New Roman',serif;letter-spacing:-.09em;margin-left:10%;color:#dc4021}
+.focus{font-size:clamp(24px,min(3.35vw,5svh),72px);letter-spacing:-.045em;font-weight:600;margin-top:5svh}
+.sub{font-size:clamp(15px,1.34vw,26px);margin-top:1.25svh}
+.face{position:absolute;bottom:20%;height:70%;width:min(53vw,66svh);right:6%;mix-blend-mode:multiply;animation:rise .8s}
+.face img,.face svg{position:absolute;width:100%;height:100%;object-fit:contain;object-position:bottom center}
+.face img:first-child{filter:contrast(1.09) brightness(1.04);mask-image:linear-gradient(transparent,#000 12%)}
+.face svg{overflow:visible;animation:float 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{transform:rotate(-8deg) translateY(-3%)}}
+.peek{opacity:0;transition:.35s;scale:.92}
+.home:has(.companies button:is(:hover,:focus-visible)) .peek{opacity:1;scale:1;background:#fff;object-position:center}
+.dock{position:absolute;inset:80% 0 0;background:#1e201e;color:#faf4e6;padding:0 5%;display:flex;flex-direction:column}
+.heroCase{display:flex;gap:2vw;align-items:center;flex:1}
+.heroCase small{color:#ff8964;font:16px monospace}
+.heroCase strong{font-size:clamp(22px,2.35vw,50px);letter-spacing:-.04em}
+.heroCase span,.companies{font-size:clamp(15px,1.32vw,28px)}
+.companies{border-top:1px solid #ffffff36;height:40%;display:flex;align-items:center;justify-content:space-between}
+.companies button[aria-pressed=true]{color:#ff8964}
+body:has(.home) footer{top:80%;height:12svh;left:auto;right:5%;color:#fff}
+figure button:first-child{display:grid;grid-template: minmax(0,1fr)/minmax(0,1fr);width:100%;overflow:hidden}
+figure img,dialog img{min-width:0;min-height:0;object-fit:contain}
+.strip img{object-fit:contain;width:64px}
+section b{color:#ffda96}
+section p{line-height:1.56}
+html[lang=zh] h2{font-size:clamp(30px,3.6vw,76px)}
+h2{font-size:clamp(40px,5vw,100px)}
+@media(max-width:1000px){.heroCase span{max-width:43%}.intro{left:4%}.face{right:1%}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+.intro{top:13%;left:5%}.home h1{font-size:min(17vw,12svh);margin:3svh 0}
+.face{width:64%;height:50%;right:-9%;bottom:37%}
+.focus{position:fixed;left:5vw;top:55svh;margin:0;font-size:min(7vw,4svh)}
+.sub{position:fixed;left:5vw;top:61svh;font-size:min(3.7vw,2.4svh)}
+.intro{animation:none}.eyebrow{font-size:11px}
+.dock{top:68%}.heroCase{display:grid;align-content:center;grid-template-columns:auto 1fr;gap:1.3svh 3vw}.heroCase small{font-size:12px}.heroCase strong{font-size:min(5vw,3.6svh)}.heroCase span{grid-column:1/3;max-width:100%;font-size:min(3.7vw,2.4svh)}
+.companies{flex-wrap:wrap;justify-content:flex-start;gap:0 5vw;height:43%;font-size:clamp(13px,3.55vw,20px)}
+body:has(.home) footer{top:69%;height:10svh}.home .round{height:32px;width:32px;font-size:17px}
+.home:has(.companies button:hover) .peek{opacity:0}
+article{grid-template-rows:38% 59%}section{padding-right:0}
+}
+@media(max-height:550px) and (orientation:landscape){.home h1{font-size:15svh}.intro{top:12%}.face{height:61%;bottom:26%}.dock{top:74%}.heroCase strong{font-size:17px}.heroCase span,.companies{font-size:13px}body:has(.home) footer{top:74%}.round{width:32px;height:32px}.focus,.sub{position:static}.focus{font-size:21px}.sub{font-size:13px}}
 </style><header></header><main></main><footer></footer><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="${n=='poem'?'#efe2cb':'#fa683c'}"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">${n=='poem'?'A STUDY IN TRANSLATION':'LOS ANGELES / 2028'}</text>${n=='poem'?`<circle cx="320" cy="360" r="225" fill="#c95237"/><text x="330" y="402" font-family="serif" font-size="112" fill="#fff2d7">红楼梦</text><text x="325" y="675" font-size="32" font-style="italic">Hawkes × ChatGPT</text>`:`<g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text>`}</g></svg>`)
-let zh=localStorage.lang==='1',t=s=>s.split('|')[+zh]||s.split('|')[0],pos=2,page=0,k=0,f=0
+let zh=localStorage.lang==='1',t=s=>s.split('|')[+zh]||s.split('|')[0],pos=0,page=0,k=0,f=0
 const keys=['works','field','profile','photography','life','experience','recognition','contact']
-const titles=['Portfolio|作品集','Interpreting|口译现场','About me|关于我','Photography|摄影','Off duty|生活片段','Experience|实习经历','Honours|荣誉','Contact|联系我']
+const titles=['Selected work|项目作品','Global events|国际现场','About me|关于我','Photography|摄影','Off duty|生活片段','Research|研究项目','Honours|荣誉','Contact|联系我']
 const cv='<a href="pdf/cv_0.pdf" download>CV · EN ↓</a><a href="pdf/cv_1.pdf" download>中文简历 ↓</a>'
 const data=[
 [
@@ -41,21 +85,17 @@ const data=[
 ['Interpreter training|口译实训','Shanghai · 2025','Outstanding trainee at Shanghai International Studies University’s intensive interpreting summer camp.|获上海外国语大学口译实训夏令营优秀学员。',[26]]],
 [['Say hello|来信吧','Hong Kong ↔ Hangzhou|香港 ↔ 杭州','For interpreting, international campaigns or a conversation about photography.|欢迎聊聊口译合作、海外传播项目，或交换一张喜欢的照片。',[0],'<a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><br>'+cv]]]
 const num=n=>String(n).padStart(2,'0'),link=i=>'<a href="#'+keys[i]+'">'+t(titles[i])+'</a>',arrows='<div class=bar><button class=round aria-label="Previous" onclick="step(-1)">←</button><button class=round aria-label="Next" onclick="step(1)">→</button></div>'
-function spin(){
-document.querySelectorAll('.tile').forEach((a,i)=>{let n=(i-pos+7)%5-2;a.style.setProperty('--n',n);a.style.setProperty('--y',n*n);a.style.opacity=Math.abs(n)>1&&innerWidth<761?.82:1})
-}
 function draw(){
 if(box.open)box.close()
-let [id,j]=location.hash.slice(1).split('/')
+let [id,j]=location.hash.slice(1).split('/');if(id==='experience'){id='works';j=[1,0,3,4][+j||0]||0}
 page=keys.indexOf(({portfolio:'works',skills:'profile',about:'profile'})[id]||id)
 k=Number(j)||0;if(id==='skills')k=1;if(page>=0&&!data[page][k])k=0
 document.documentElement.lang=zh?'zh':'en'
-$('header').innerHTML='<a href="#hero">et<span class=star>✳</span></a><nav>'+[0,1,3,2,7].map(link).join('')+'</nav><div class=bar><button onclick="zh=!zh;localStorage.lang=zh?1:0;draw()">'+(zh?'EN':'中文')+'</button><button onclick="menu()">'+t('Menu ☰|目录 ☰')+'</button></div>'
+$('header').innerHTML='<a href="#hero">ET<span class=star>✳</span></a><nav>'+[0,2,1,3,7].map(link).join('')+'</nav><div class=bar><button onclick="zh=!zh;localStorage.lang=zh?1:0;draw()">'+(zh?'EN':'中文')+'</button><button onclick="menu()">'+t('Menu ☰|目录 ☰')+'</button></div>'
 let foot=$('footer')
 if(page<0){
 main.className='home'
-main.innerHTML='<h1>Emma <i>Teng</i><small>'+t('Interpreter &nbsp; ✳ &nbsp; Brand storyteller &nbsp; ✳ &nbsp; Photographer|口译员　✳　品牌传播　✳　摄影爱好者')+'</small></h1><div class=rail>'+[0,1,2,3,4].map((i)=>'<a class=tile draggable=false href="#'+keys[i]+'"><img draggable=false alt="" src="'+pic([25,21,14,53,61][i])+'"><span>'+t(titles[i])+' ↗</span></a>').join('')+'</div>'
-foot.innerHTML='<span class=note>SHUHAN TENG　滕舒涵</span><span class=note>'+t('Drag to explore|拖动探索')+'</span>'+arrows;spin();return}
+cover();return}
 main.className='inside'
 let next=data[page][(k+1)%data[page].length][3][0]
 let preload=new Image();preload.fetchPriority='low';preload.src=pic(next)
@@ -65,11 +105,11 @@ foot.innerHTML='<a href="#hero">↖ '+t('Home|首页')+'</a><button onclick="ste
 }
 function frame(i){let a=data[page][k][3];f=(i+a.length)%a.length;$('figure img').src=pic(a[f]);document.querySelectorAll('.strip button').forEach((b,j)=>b.setAttribute('aria-current',j===f));if(box.open)zoom()}
 function modal(html){box.innerHTML=html+'<div class=bar><button class=round aria-label="Close" onclick="box.close()">×</button></div>';if(!box.open)box.showModal()}
-function menu(){modal('<nav onclick="if(event.target.tagName===\'A\')box.close()">'+keys.map((_,i)=>link(i)).join('')+'<div class=bar style="font:18px Arial">'+cv+'</div></nav>')}
+function menu(){modal('<nav onclick="if(event.target.tagName===\'A\')box.close()">'+[0,2,5,1,6,3,4,7].map(i=>link(i)).join('')+'<div class=bar style="font:18px Arial">'+cv+'</div></nav>')}
 function zoom(){modal('<img alt="" onclick="box.close()" src="'+$('figure img').src+'"><div style="position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:#101d30">'+arrows+'</div>')}
 function step(d){
 if(box.open){if(!$('dialog img'))return;if(data[page][k][3].length>1)return frame(f+d);box.close();window.addEventListener('hashchange',zoom,{once:true})}
-if(page<0){pos=(pos+d+5)%5;spin();return}
+if(page<0){pos=(pos+d+5)%5;feature();return}
 let n=data[page].length;location.hash=n===1?keys[(page+d+8)%8]:keys[page]+'/'+((k+d+n)%n)
 }
 let start=null,drag=false,last=0
@@ -78,5 +118,38 @@ document.onpointerup=e=>{if(!start)return;let dx=e.clientX-start[0];if(Math.abs(
 document.addEventListener('click',e=>{if(drag){e.preventDefault();e.stopImmediatePropagation();drag=false}},true)
 main.onwheel=e=>{if(page<0&&!box.open&&Date.now()-last>480){step(e.deltaY+e.deltaX>0?1:-1);last=Date.now()}}
 onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape'&&!box.open)location.hash='hero'}
+const projects=[
+['Ant Group|蚂蚁集团','04 — 06 / 2026　·　Robotics events & commerce|2026.04 — 06　·　机器人赛事运营与项目协调','<b>How do you bring a robotics competition to a wider audience?</b> I planned 16 posts for Chinese and international channels, adjusting the angle and copy for each audience. Exposure for the content rose 70%.<br><br>For the event store, I checked product details with partners and tracked five memoranda and three contracts through finance, tax and legal review. I also supported two test events and 20+ test rounds, documenting three technical issues before launch.|<b>怎样让更多人关注一场机器人比赛？</b>我从赛事看点和参赛产品中提炼选题，按海内外平台的受众分别改写文案，策划 16 条图文，相关内容曝光提升 70%。<br><br><b>赛事商城</b>　我与合作企业核对产品信息和合作规则，跟进 5 份备忘录和 3 份合同，协调财务、税务、法务完成审核。<br><br><b>赛前交付</b>　参与 2 场线下测试赛和 20 多轮测试，记录并反馈 3 项环境与运行问题。',[11]],
+['TCL','Global brand strategy · Sports IP|总部品牌管理中心 · IP 营销','<b>Which sports should TCL prioritise in each market for LA28?</b> I compared medal results across three Summer Games, then researched skateboarding, sport climbing, flag football and baseball.<br><br>I compared athletes on competitive potential, local interest and public sentiment. The output was a market-by-sport matrix and individual profiles for regional discussions. I also reviewed the English IP white paper.|<b>同一笔奥运营销预算，投向哪些项目和运动员？</b>围绕洛杉矶奥运会，我对比三届夏奥奖牌表现，分市场研究滑板、攀岩、腰旗橄榄球和棒球。<br><br>筛选运动员时，我把夺牌潜力、当地关注度和近年舆情放在一起评估，整理出市场与项目对照表、候选人名单和单人分析页，供总部与区域团队讨论。我还参与了 IP 白皮书英文译文审核。',[65,'sport']],
+['TikTok US|TikTok 美区','02 — 07 / 2024　·　Creator operations at Shiyin Shiguang|2024.02 — 07　·　杭州拾音时光传媒 · 主播运营','<b>Which streams attracted viewers, and which converted them?</b> I built a dashboard for seven US creators and compared views, follows, interactions and virtual gifts across 90+ streams.<br><br>I planned 17 themed shows and adjusted start times, topics and prompts. The shows reached 100,000+ users. Paid conversion rose 25% and monthly gift volume in diamonds rose 23%.|<b>人没进来，还是进来了却没有付费？</b>我为 7 位美区主播搭建经营看板，复盘 90 多场直播，对比观看、涨粉、互动和钻石量，区分获客和转化问题。<br><br>据此调整排期、选题与互动方式，独立策划 17 场主题直播，累计覆盖 10 万余人。项目付费转化率提升 25%，月度钻石量增长 23%。',[23]],
+['LianLian Global|连连支付','07 — 08 / 2026　·　European merchant operations|2026.07 — 08　·　海外业务部 · 商户运营','<b>Where did merchants lose time during onboarding?</b> I mapped the seven steps and worked with risk, compliance, product and other teams to reduce them to five. Average onboarding fell from four weeks to three. Four European merchants joined.<br><br>I also compared monthly payment volumes across merchants and tracked changes over time. Business development adopted two of my three proposals.|<b>欧洲商户入驻为什么要花四周？</b>我把入驻流程逐步拆开，与风控、合规、产品等团队逐项核对，把 7 个步骤压缩至 5 个，平均周期从 4 周缩短到 3 周，推动 4 家欧洲商户完成入驻。<br><br>我还用 Excel 对比商户月度支付交易额，跟踪交易变化。提交的 3 项业务拓展建议中，2 项获商务团队采纳。',[12]],
+['Hangzhou ICC|杭州国际传播中心','12 / 2025 — 03 / 2026　·　Global social media|2025.12 — 2026.03　·　海外社媒与双语内容','<b>How do you introduce a city through a TV drama?</b> For the global premiere of Swords into Plowshares, I presented two short films in English. One traces the history of Wuyue, the other takes viewers inside Yijin City Museum.<br><br>Alongside my on-camera work, I supported more than ten bilingual campaigns and adapted stories for overseas social channels.|<b>怎样用一部剧让海外观众认识杭州？</b>借《太平年》全球首播，我出镜主持了两支英文短片。一支从吴越的历史讲起，另一支把镜头带进衣锦城博物馆，让观众从文物看这段历史。<br><br>在杭州国际传播中心，我还参与了十余次双语传播活动，根据不同平台受众调整选题和表达。',[25,42,13],data[0][0][4]]
+]
+data[5]=[['Huawei Cloud|华为云','DevRun · NLP / 2023','I compared AI and human poetry translations on 39 bilingual samples using BLEU scores and blind human review. I documented missing imagery and problems with complex sentences in three reports.|在全国青年人工智能社会实践项目中，我整理 39 首双语诗歌，结合 BLEU 分数和人工双盲评价，对照人工与 AI 译文。针对意象丢失、长句处理等问题，整理 3 篇报告和十余条优化建议。',[35]],data[0][3]]
+data[0]=projects
+keys[5]='research'
+data[6][0][3]=[22,33,34]
+data[2][0][2]='I’m Shuhan, a master’s student at the University of Hong Kong. I’m looking for roles in marketing and operations. My work has taken me from comparing Olympic audiences for TCL to launching a robotics event store at Ant Group and studying why livestream viewers become paying fans.|我是滕舒涵，在香港大学读翻译硕士，关注品牌营销、内容增长和用户运营。在 TCL，我研究不同市场的奥运受众。在蚂蚁集团，我跟进赛事商城上线。在美区直播间，我用数据观察观众从观看到付费的过程。'
+data[2][1][2]='I use Excel and SQL to analyse performance, and Premiere Pro and Photoshop to produce campaign content. I work in Mandarin, English (IELTS 8.0) and Cantonese. My undergraduate degree is in English–Chinese interpreting at Zhejiang International Studies University.|我用 Excel 和 SQL 分析业务数据，用 Premiere Pro 和 Photoshop 制作传播素材。本科就读浙江外国语学院英汉口译方向，工作语言包括普通话、英语（雅思 8.0）和粤语。'
+data[7][0][2]='I’m open to internships in brand marketing, growth and international operations. You can reach me by email or download my résumé below.|我正在关注品牌营销、内容增长和海外运营方向的实习机会。欢迎邮件联系，也可以在下方下载中英文简历。'
+const notes=['Warm light catches the edge of a cloud over Hangzhou.|杭州上空，夕阳只照亮了云朵的一侧。','The pit lane in a rare moment of stillness.|维修区里的赛车停了下来，四周的人还在忙碌。','Three leaves against a deep blue pavement.|嘉兴街头，三片暖色落叶落在深蓝的路面上。','A small face peeking over the edge.|小狗从边缘探出头，刚好看向镜头。','A bend in the road, framed by trees and water.|湖州的路沿着水边拐弯，树影一路跟过去。','A roofline picked out in gold against the night.|赣州入夜，灯光把飞檐的轮廓勾了出来。','The shoreline curves around the green hills of southern Hong Kong.|浅水湾的沙滩沿着山脚画出一道弧线。','Looking out across the water from the ferry terminal.|从港澳码头望出去，水面把近岸和远处的楼群分开。','A flash of colour across the turf at the Hong Kong Jockey Club.|香港赛马会，骑手的彩衣从一整片绿色中掠过。','The last blue of the evening meets the lights of Stanley.|天还没有完全黑，赤柱岸边的灯先亮了。','Warm shop lights spill into the plaza after dark.|入夜后的赤柱广场，店里的暖光一路铺到街上。','A low sun between buildings at the end of the day.|杭州傍晚，太阳落到楼宇之间，街道慢慢暗下来。','A sweep of green beneath the brick façade on campus.|浙江大学校园里，红砖墙前是一整片明亮的草坪。']
+data[3].forEach((r,i)=>r[2]=notes[i])
+data[4].forEach((r,i)=>r[2]=['A rooftop portrait with the city lights behind me.|屋顶的风和身后刚亮起的城市灯光。','An afternoon portrait in the shade of the trees.|树荫下的午后，阳光从叶子间穿过来。','A pause beside the waterfall.|在瀑布前停一会儿，让水声盖过周围的声音。','Two lines I found on a wall. Seek more, live more.|路上遇见的一句话，Seek more, live more。','A quiet corner at the piano, surrounded by framed pictures.|坐在钢琴旁，背后是挂满画框的墙。','A late dinner under low lights.|忙碌一天之后，留给晚餐的一点时间。','An afternoon walk past the clock tower.|午后散步经过钟楼，给自己留一张合影。'][i])
+const summary=['Robotics events · 16 posts, 70% more exposure|机器人赛事运营 · 16 条图文，曝光提升 70%','LA28 · Sports and athlete selection across markets|奥运 IP 营销 · 跨市场项目与运动员筛选','17 themed streams · Paid conversion up 25%|17 场主题直播 · 付费转化率提升 25%','European onboarding · Four weeks to three|欧洲商户运营 · 入驻周期从 4 周缩至 3 周','Global campaigns · Two English films on camera|海外内容营销 · 两支英文短片出镜主持']
+function feature(){
+let el=$('.heroCase')
+el.href='#works/'+pos
+el.innerHTML='<small>0'+(pos+1)+' / 05</small><strong>'+t(projects[pos][0])+' ↗</strong><span>'+t(summary[pos])+'</span>'
+document.querySelectorAll('.companies button').forEach((b,i)=>b.setAttribute('aria-pressed',pos===i))
+$('.peek').src=pic(projects[pos][3][0])
+}
+function cover(){
+main.innerHTML=`<div class="intro"><div class="eyebrow">HONG KONG　 /　 HKU　 ✳　 滕舒涵</div><h1>Emma<br><i>Teng</i></h1><div class="focus">${t('Marketing & Operations|市场营销与运营')}</div><div class="sub">${t('Brand strategy　/　Growth　/　Global content|品牌策略　/　用户增长　/　海外内容')}</div></div>
+<div class="face"><img src="film/14.webp" alt="Emma Teng"><svg viewBox="0 0 500 600" aria-hidden="true"><path d="M35 450 C-85 412 374 198 468 243 S148 502 32 451 Q-9 432 101 365" fill="none" stroke="#ff522d" stroke-width="3"/><path fill="#ff522d" d="M423 213q7 44 41 46-37 6-41 44-7-41-44-44 39-6 44-46"/></svg><img class=peek alt=""></div>
+<div class="dock"><a class="heroCase"></a><div class="companies">${['Ant Group|蚂蚁集团','TCL','TikTok US|TikTok 美区','LianLian|连连支付','Hangzhou ICC|杭州国际传播中心'].map((n,i)=>`<button onmouseenter="pos=${i};feature()" onfocus="pos=${i};feature()" onclick="location.hash='works/${i}'">${t(n)}</button>`).join('')}</div></div>`
+$('footer').innerHTML=arrows
+feature()
+}
+
 onhashchange=draw;draw()
 </script></html>
