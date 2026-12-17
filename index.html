@@ -1,55 +1,85 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Emma · Shuhan Teng | 滕舒涵</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Emma Teng · 滕舒涵</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#142841;color:#fff9e8;font:16px Arial,"PingFang SC",sans-serif}a,button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer;text-decoration:none}a:hover,button:hover{color:#ffcb79}header,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{position:absolute;left:4%;right:4%;height:11svh;z-index:5}footer{bottom:0}header>a:first-child{font:italic bold 29px Georgia;letter-spacing:-2px}main{height:100svh;position:relative;overflow:hidden;touch-action:pan-y}h1,h2{font:normal 16vw/.92 'Times New Roman',serif;letter-spacing:-.075em;margin:0}.round{border:1px solid #fff8;border-radius:100%;width:46px;height:46px;font-size:23px}.round:hover{background:#fff9e8;color:#142841}.note{font-size:14px;letter-spacing:.04em}.star{color:#ffd186;display:inline-block;animation:turn 16s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;translate:0 22px}}
-article{position:absolute;inset:12% 4% 13%;display:grid;grid-template-columns:54% 40%;gap:6%;align-items:center;animation:rise .45s}figure{margin:0;height:100%;min-height:0;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}figure button{min-height:0}figure img,dialog img{width:100%;height:100%;object-fit:contain;user-select:none}section{max-height:100%;overflow:auto;padding-right:1em}h2{font-size:clamp(44px,6vw,108px);line-height:1;margin:3vh 0;letter-spacing:-.055em}html[lang=zh] h2{font-size:clamp(32px,4vw,80px);line-height:1.22;letter-spacing:0}p{font-size:clamp(17px,1.36vw,25px);line-height:1.62}.gold,section a{color:#ffcf83}section a{display:inline-block;margin:10px 18px 10px 0;border-bottom:1px solid;padding-bottom:5px}.strip{display:flex;gap:6px;overflow:auto;margin-top:20px}.strip img{height:55px;width:46px;object-fit:cover;opacity:.6}.strip button[aria-current=true] img{opacity:1;border-bottom:3px solid #ffd186}dialog{background:#101d30;color:inherit;border:none;max-width:none;max-height:none;width:100%;height:100%;padding:6vh 6vw}dialog .bar{position:absolute;top:2%;right:3%}dialog nav{height:100%;flex-direction:column;justify-content:center;gap:2vh;font:5vh Georgia}body:has(.inside){background:radial-gradient(ellipse at 20% 55%,#304c65,transparent 60%),#101e32}.inside~footer{border-top:1px solid #ffffff50}.inside~footer .note{max-width:42%}
-@media(max-width:760px),(max-aspect-ratio:1/1){header nav{display:none}header,footer{height:9svh}.note{font-size:12px}.bar{gap:10px}article{inset:10% 5% 10%;grid-template-columns:100%;grid-template-rows:45% 52%;gap:3%}h2{font-size:38px;margin:10px 0}section{align-self:start}p{font-size:16px;margin:10px 0}.strip{margin-top:10px}footer{font-size:14px}.round{width:39px;height:39px}figure{gap:6px}}
-@media(prefers-reduced-motion:reduce){*,:before{transition:none!important;animation:none!important}}
-body:has(.home){background:#f6f2e9;color:#211e1b}
-body:has(.home) header{border-bottom:1px solid #211e1b44;height:9svh}
-body:has(.home) header :is(a,button):hover,.star{color:#e74721}
-.intro{position:absolute;top:14%;left:7%;z-index:1;animation:rise .65s;pointer-events:none}
-.eyebrow{font:600 clamp(12px,1vw,18px) monospace;letter-spacing:.08em}
-.home h1{position:static;font:700 min(14vw,21svh)/.81 Arial;letter-spacing:-.094em;margin:4svh 0}
-.home h1 i{font:italic normal 1.14em/.8 Georgia,'Times New Roman',serif;letter-spacing:-.09em;margin-left:10%;color:#dc4021}
-.focus{font-size:clamp(24px,min(3.35vw,5svh),72px);letter-spacing:-.045em;font-weight:600;margin-top:5svh}
-.sub{font-size:clamp(15px,1.34vw,26px);margin-top:1.25svh}
-.face{position:absolute;bottom:20%;height:70%;width:min(53vw,66svh);right:6%;mix-blend-mode:multiply;animation:rise .8s}
-.face img,.face svg{position:absolute;width:100%;height:100%;object-fit:contain;object-position:bottom center}
-.face img:first-child{filter:contrast(1.09) brightness(1.04);mask-image:linear-gradient(transparent,#000 12%)}
-.face svg{top:10%;overflow:visible;animation:float 7s ease-in-out infinite alternate;pointer-events:none}
-@keyframes float{to{transform:rotate(-8deg) translateY(-3%)}}
-.peek{opacity:0;transition:.35s;scale:.92}
-.home:has(.companies button:is(:hover,:focus-visible)) .peek{opacity:1;scale:1;background:#fff;object-position:center}
-.dock{position:absolute;inset:80% 0 0;background:#1e201e;color:#faf4e6;padding:0 5%;display:flex;flex-direction:column}
-.heroCase{display:flex;gap:2vw;align-items:center;flex:1}
-.heroCase small{color:#ff8964;font:16px monospace}
-.heroCase strong{font-size:clamp(22px,2.35vw,50px);letter-spacing:-.04em}
-.heroCase span,.companies{font-size:clamp(15px,1.32vw,28px)}
-.companies{border-top:1px solid #ffffff36;height:40%;display:flex;align-items:center;justify-content:space-between}
-.companies button[aria-pressed=true]{color:#ff8964}
-body:has(.home) footer{top:80%;height:12svh;left:auto;right:5%;color:#fff}
-figure button:first-child{display:grid;grid-template: minmax(0,1fr)/minmax(0,1fr);width:100%;overflow:hidden}
-figure img,dialog img{min-width:0;min-height:0;object-fit:contain}
-.strip img{object-fit:contain;width:64px}
-section b{color:#ffda96}
-section p{line-height:1.56}
-html[lang=zh] h2{font-size:clamp(30px,3.6vw,76px)}
-h2{font-size:clamp(40px,5vw,100px)}
-@media(max-width:1000px){.heroCase span{max-width:43%}.intro{left:4%}.face{right:1%}}
-@media(max-width:760px),(max-aspect-ratio:1/1){
-.intro{top:13%;left:5%}.home h1{font-size:min(17vw,12svh);margin:3svh 0}
-.face{width:min(57%,29svh);height:38%;right:-3%;bottom:46%}
-.focus{position:fixed;left:5vw;top:55svh;margin:0;font-size:min(7vw,4svh)}
-.sub{position:fixed;left:5vw;top:61svh;font-size:min(3.7vw,2.4svh)}
-.intro{animation:none}.eyebrow{font-size:11px}
-.dock{top:68%}.heroCase{display:grid;align-content:center;grid-template-columns:auto 1fr;gap:1.3svh 3vw}.heroCase small{font-size:12px}.heroCase strong{font-size:min(5vw,3.6svh)}.heroCase span{grid-column:1/3;max-width:100%;font-size:min(3.7vw,2.4svh)}
-.companies button{text-align:left}.companies button:last-child{grid-column:2/4}.companies{display:grid;grid-template-columns:auto auto auto;gap:0 1vw;height:43%;font-size:clamp(13px,3.55vw,20px)}
-body:has(.home) footer{top:69%;height:10svh}.home .round{height:32px;width:32px;font-size:17px}
-.home:has(.companies button:hover) .peek{opacity:0}
-article{grid-template-rows:38% 59%}section{padding-right:0;scrollbar-width:thin;scrollbar-color:#b7bac2 transparent}
-}
-@media(max-height:550px) and (orientation:landscape){.home h1{font-size:15svh}.intro{top:12%}.face{height:61%;bottom:26%}.dock{top:74%}.heroCase strong{font-size:17px}.heroCase span,.companies{font-size:13px}body:has(.home) footer{top:74%}.round{width:32px;height:32px}.focus,.sub{position:static}.focus{font-size:21px}.sub{font-size:13px}}
-</style><header></header><main></main><footer></footer><dialog></dialog>
+*{box-sizing:border-box}
+:root{--ink:#401b29;--cream:#fff8e9;--red:#e63e21;--acid:#e1f685;--pink:#ffc9cb;--pad:5vw;scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font:clamp(16px,1.24vw,22px)/1.55 Arial,"PingFang SC",sans-serif}
+h1,h2,h3,p,figure{margin:0}a,button,summary{cursor:pointer;text-decoration:none;color:inherit}button{border:0;background:none;font:inherit;padding:0}img{display:block;max-width:100%;height:auto;object-fit:contain}a:hover,button:hover{color:#bd371f}summary{list-style:none}summary::-webkit-details-marker{display:none}
+header,nav,.line,.flex,.tags{display:flex;align-items:center;gap:2.4vw}header,.line{justify-content:space-between}header{position:sticky;top:0;z-index:8;background:#fff8e9f2;backdrop-filter:blur(15px);padding:0 var(--pad);height:72px;font-size:max(15px,1.15vw)}header>a{font:bold italic 32px Georgia;letter-spacing:-3px}header span{color:var(--red)}.menu{display:none}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:clamp(40px,6vh,110px) 0 4vw;text-align:center}
+.hero small,.label{font:600 clamp(12px,1vw,16px) monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{display:flex;align-items:center;justify-content:center;font:normal 16.1vw/.9 'Times New Roman',serif;letter-spacing:-.09em;margin:3vw 0 4vw;padding-right:2vw}
+h1 i{font-weight:400;margin-left:1vw}
+.portrait{position:relative;width:18vw;height:23.4vw;margin-left:2.2vw;rotate:6deg;transition:.5s}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;outline:2px solid var(--ink);outline-offset:5px}
+.portrait:hover{rotate:-6deg;scale:1.05}
+.stamp{position:absolute;bottom:-4%;left:-14%;background:var(--acid);color:var(--ink);padding:8px 16px;border-radius:50%;border:1px solid;font:italic clamp(17px,2vw,35px) Georgia;rotate:-18deg;letter-spacing:-.04em}
+.thread{position:absolute;left:0;top:5%;width:100%;height:77%;z-index:-1;pointer-events:none}
+.thread path{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:1;animation:ink 2s both}
+@keyframes ink{from{stroke-dashoffset:1}}
+.hero p{max-width:49em;margin:auto;padding:0 5%;font-size:clamp(17px,1.55vw,30px);text-wrap:balance}
+.jumps{margin-top:3vw;display:flex;justify-content:center;flex-wrap:wrap;gap:1.6vw;font-weight:bold}
+.jumps a{border-bottom:1px solid;transition:.25s}.jumps a:hover{rotate:-4deg;transform:translateY(-4px)}
+section,footer{padding:6vw var(--pad)}
+h2{font:normal clamp(52px,8vw,170px)/1.04 Georgia,serif;letter-spacing:-.075em}
+h2 i{font-weight:400}
+html[lang=zh] h2{font-size:clamp(38px,5.6vw,115px);letter-spacing:-.04em}
+.work{background:#ffd1c7;padding-top:4vw;border-radius:5vw 5vw 0 0}
+.line{margin-bottom:3vw}.line>span{max-width:36%;text-align:right}
+summary{display:flex;align-items:center;gap:2vw;border-top:1px solid #401b2960;padding:1.65vw 0;transition:.35s}
+summary strong{font:normal clamp(30px,4.25vw,88px)/1.12 Georgia,serif;letter-spacing:-.055em}
+summary em{margin-left:auto;font-style:normal;max-width:38%}
+summary:after{content:'+';font:normal 38px/1 Arial;transition:.35s}
+details[open] summary:after{rotate:45deg}
+summary:hover,details[open] summary{color:#9d2013;padding-left:1vw}
+summary img{width:5.2vw;height:5.2vw;object-fit:cover;rotate:-5deg;transition:.35s}
+summary:hover img{rotate:5deg;scale:1.55}
+.story{display:grid;grid-template-columns:40% 1fr;gap:6%;padding:1vw 0 4vw;align-items:center;animation:enter .5s}
+@keyframes enter{from{opacity:0;transform:translateY(22px)}}
+.story p{margin-top:1em}.story a,.links a,.info a{display:inline-block;border-bottom:1px solid;margin:18px 18px 0 0}
+.story .photos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.photos button{max-width:100%}.story img{max-height:48vh;width:auto}.story button:not(:first-child) img{height:80px}
+.field{background:var(--ink);color:#fff0d5;overflow:hidden}
+.field h2{color:var(--pink)}
+.ribbon{display:flex;gap:4vw;overflow:auto;margin:0 -5vw;padding:2vw 5vw 4vw;scrollbar-width:thin;scrollbar-color:var(--acid) transparent;cursor:grab;user-select:none;overscroll-behavior-x:contain}
+.ribbon figure{width:clamp(290px,29vw,640px);flex:none}
+.ribbon figure:nth-child(even){margin-top:6vw}
+.ribbon figure>button{display:block;width:100%;cursor:zoom-in}
+.ribbon figure>button img{width:100%;height:auto;max-height:38vw;object-fit:contain;border-radius:46% 46% 0 0;transition:.45s}
+.ribbon figure:nth-child(even)>button img{border-radius:0;object-fit:contain;height:auto;max-height:35vw}
+.ribbon figure:hover>button img{border-radius:0;transform:scale(.97)}
+h3{font:normal clamp(27px,3vw,60px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:20px 0 8px}
+.ribbon small{color:var(--acid)}.ribbon p{margin:12px 0}
+.mini{display:flex;gap:8px;flex-wrap:wrap}.mini img{height:58px;width:58px;object-fit:cover}
+.field input{width:100%;accent-color:var(--acid);cursor:ew-resize;margin-top:24px}
+.tags{gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tags button{border:1px solid;padding:6px 20px;border-radius:100px}.tags [aria-pressed=true]{color:var(--cream);background:var(--ink)}
+.wall{columns:3;column-gap:3vw}.wall figure{break-inside:avoid;margin-bottom:3vw;animation:enter .5s}
+.wall button{display:block;overflow:hidden;cursor:zoom-in;width:100%}.wall img{transition:.7s;width:100%}.wall button:hover img{scale:1.06}
+.wall h3{font:italic 1.65em Georgia,serif}.wall p{font-size:.95em}
+.info{background:var(--acid);display:grid;grid-template-columns:1fr 1.45fr;gap:7vw}
+.info>div:first-child img{margin:2em auto;width:80%;rotate:-6deg;box-shadow:10px 10px var(--ink)}
+.info p{margin:1em 0}.info summary{font-size:1.35em;justify-content:space-between}
+.info details{scroll-margin-top:8px}.info .mini img{height:98px;width:auto;max-width:150px;object-fit:contain}
+footer{background:#ffb7c7}footer>a{font:italic 6.5vw Georgia;letter-spacing:-.05em}footer .line{margin:3vw 0 0}
+dialog{background:#21161af7;color:white;border:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0}
+dialog img{margin:auto;height:79dvh;width:93%;object-fit:contain}dialog p{text-align:center;padding:1em;font-size:16px}dialog button{display:block;margin:1vh 4% 1vh auto;font-size:32px;color:white}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:800px){
+header{height:60px}.menu{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;background:var(--cream);position:absolute;inset:60px 0 auto;gap:20px;padding:25px;font-size:21px}
+header .flex{gap:18px}
+.hero{padding:26px 0 38px}h1{font-size:26vw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:23vw 24vw;text-align:left;margin:7vw 0;padding:0 6vw}h1 i{grid-area:2/1;padding-left:8vw}.portrait{grid-area:1/2/3/3;width:29vw;height:40vw;margin-left:6vw}.stamp{padding:5px 10px}
+.hero p{font-size:17px}.jumps{margin:24px 5% 0;gap:12px 18px;font-size:15px}
+section,footer{padding:45px 5%}.work{padding-top:34px}.line{margin-bottom:24px;flex-wrap:wrap;gap:12px}.line>span{max-width:none;text-align:left;font-size:14px}
+summary{padding:18px 0;display:grid;grid-template-columns:56px 1fr 28px;gap:6px 12px}summary img{width:50px;height:54px;grid-row:1/3}summary strong{font-size:clamp(23px,6vw,36px)}summary em{grid-area:2/2;font-size:14px;max-width:none;margin:0}summary:after{grid-area:1/3/3;align-self:center;font-size:28px}
+.story,.info{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-bottom:35px}.story img{max-height:34vh}
+.ribbon{gap:7vw}.ribbon figure>button img,.ribbon figure:nth-child(even)>button img{max-height:340px}
+.wall{columns:2;column-gap:4vw}.wall h3{font-size:21px;margin-top:10px}.wall p{font-size:14px}.wall figure{margin-bottom:26px}
+.tags button{padding:5px 12px;font-size:15px}.info summary{display:flex}.info>div:first-child img{max-height:40vh;width:auto}.info .mini img{max-width:120px}
+footer>a{font-size:7.8vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hero small{background:var(--cream);padding:3px 10px}.hero p{background:var(--cream)}
+@media(max-width:800px){.thread{display:none}h1{font-size:23vw;padding:0 5vw}.portrait{margin-left:4vw}.hero small{padding:0}.wall h3{overflow-wrap:anywhere}}
+</style>
+<header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="${n=='poem'?'#efe2cb':'#fa683c'}"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">${n=='poem'?'A STUDY IN TRANSLATION':'LOS ANGELES / 2028'}</text>${n=='poem'?`<circle cx="320" cy="360" r="225" fill="#c95237"/><text x="330" y="402" font-family="serif" font-size="112" fill="#fff2d7">红楼梦</text><text x="325" y="675" font-size="32" font-style="italic">Hawkes × ChatGPT</text>`:`<g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text>`}</g></svg>`)
 let zh=localStorage.lang==='1',t=s=>s.split('|')[+zh]||s.split('|')[0],pos=0,page=0,k=0,f=0
@@ -84,40 +114,6 @@ const data=[
 [['First in class|专业第一','ZISU · 4.23 / 5','National Scholarship in 2025, Zhejiang Provincial Government Scholarship for three consecutive years and provincial gold in the FLTRP English comprehensive skills competition.|2025 年获国家奖学金、外研社·国才杯英语综合能力省赛金奖。连续三年获浙江省政府奖学金、校一等奖学金。',[22,33,34,35]],
 ['Interpreter training|口译实训','Shanghai · 2025','Outstanding trainee at Shanghai International Studies University’s intensive interpreting summer camp.|获上海外国语大学口译实训夏令营优秀学员。',[26]]],
 [['Say hello|来信吧','Hong Kong ↔ Hangzhou|香港 ↔ 杭州','For interpreting, international campaigns or a conversation about photography.|欢迎聊聊口译合作、海外传播项目，或交换一张喜欢的照片。',[0],'<a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><br>'+cv]]]
-const num=n=>String(n).padStart(2,'0'),link=i=>'<a href="#'+keys[i]+'">'+t(titles[i])+'</a>',arrows='<div class=bar><button class=round aria-label="Previous" onclick="step(-1)">←</button><button class=round aria-label="Next" onclick="step(1)">→</button></div>'
-function draw(){
-if(box.open)box.close()
-let [id,j]=location.hash.slice(1).split('/');if(id==='experience'){id='works';j=[1,0,3,4][+j||0]||0}
-page=keys.indexOf(({portfolio:'works',skills:'profile',about:'profile'})[id]||id)
-k=Number(j)||0;if(id==='skills')k=1;if(page>=0&&!data[page][k])k=0
-document.documentElement.lang=zh?'zh':'en'
-$('header').innerHTML='<a href="#hero">ET<span class=star>✳</span></a><nav>'+[0,2,1,3,7].map(link).join('')+'</nav><div class=bar><button onclick="zh=!zh;localStorage.lang=zh?1:0;draw()">'+(zh?'EN':'中文')+'</button><button onclick="menu()">'+t('Menu ☰|目录 ☰')+'</button></div>'
-let foot=$('footer')
-if(page<0){
-main.className='home'
-cover();return}
-main.className='inside'
-let next=data[page][(k+1)%data[page].length][3][0]
-let preload=new Image();preload.fetchPriority='low';preload.src=pic(next)
-let [title,meta,body,imgs,extra]=data[page][k];f=0
-main.innerHTML='<article><figure><button onclick="zoom()" aria-label="Zoom"><img alt="'+t(title)+'" src="'+pic(imgs[0])+'"></button><div class=bar><span class=note>'+t(titles[page])+'　/　'+num(k+1)+' — '+num(data[page].length)+'</span><button onclick="zoom()">'+t('Enlarge ⤢|查看大图 ⤢')+'</button></div></figure><section><div class=gold>'+t(meta)+'</div><h2>'+t(title)+'</h2><p>'+t(body)+'</p>'+(extra||'')+'<div class=strip>'+(imgs.length>1?imgs.map((n,i)=>'<button aria-current="'+(!i)+'" onclick="frame('+i+')"><img src="'+pic(n)+'" alt="'+(i+1)+'"></button>').join(''):'')+'</div></section></article>'
-foot.innerHTML='<a href="#hero">↖ '+t('Home|首页')+'</a><button onclick="step(1)" class=note>'+t(data[page][(k+1)%data[page].length][0]===title? titles[(page+1)%8]:data[page][(k+1)%data[page].length][0])+' →</button>'+arrows
-}
-function frame(i){let a=data[page][k][3];f=(i+a.length)%a.length;$('figure img').src=pic(a[f]);document.querySelectorAll('.strip button').forEach((b,j)=>b.setAttribute('aria-current',j===f));if(box.open)zoom()}
-function modal(html){box.innerHTML=html+'<div class=bar><button class=round aria-label="Close" onclick="box.close()">×</button></div>';if(!box.open)box.showModal()}
-function menu(){modal('<nav onclick="if(event.target.tagName===\'A\')box.close()">'+[0,2,5,1,6,3,4,7].map(i=>link(i)).join('')+'<div class=bar style="font:18px Arial">'+cv+'</div></nav>')}
-function zoom(){modal('<img alt="" onclick="box.close()" src="'+$('figure img').src+'"><div style="position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:#101d30">'+arrows+'</div>')}
-function step(d){
-if(box.open){if(!$('dialog img'))return;if(data[page][k][3].length>1)return frame(f+d);box.close();window.addEventListener('hashchange',zoom,{once:true})}
-if(page<0){pos=(pos+d+5)%5;feature();return}
-let n=data[page].length;location.hash=n===1?keys[(page+d+8)%8]:keys[page]+'/'+((k+d+n)%n)
-}
-let start=null,drag=false,last=0
-document.onpointercancel=()=>start=null;document.onpointerdown=e=>{start=[e.clientX,e.clientY];drag=false}
-document.onpointerup=e=>{if(!start)return;let dx=e.clientX-start[0];if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-start[1])){drag=true;step(dx<0?1:-1)}start=null}
-document.addEventListener('click',e=>{if(drag){e.preventDefault();e.stopImmediatePropagation();drag=false}},true)
-main.onwheel=e=>{if(page<0&&!box.open&&Date.now()-last>480){step(e.deltaY+e.deltaX>0?1:-1);last=Date.now()}}
-onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape'&&!box.open)location.hash='hero'}
 const projects=[
 ['Ant Group|蚂蚁集团','04 — 06 / 2026　·　Robotics events & commerce|2026.04 — 06　·　机器人赛事运营与项目协调','<b>How do you bring a robotics competition to a wider audience?</b> I planned 16 posts for Chinese and international channels, adjusting the angle and copy for each audience. Exposure for the content rose 70%.<br><br>For the event store, I checked product details with partners and tracked five memoranda and three contracts through finance, tax and legal review. I also supported two test events and 20+ test rounds, documenting three technical issues before launch.|<b>怎样让更多人关注一场机器人比赛？</b>我从赛事看点和参赛产品中提炼选题，按海内外平台的受众分别改写文案，策划 16 条图文，相关内容曝光提升 70%。<br><br><b>赛事商城</b>　我与合作企业核对产品信息和合作规则，跟进 5 份备忘录和 3 份合同，协调财务、税务、法务完成审核。<br><br><b>赛前交付</b>　参与 2 场线下测试赛和 20 多轮测试，记录并反馈 3 项环境与运行问题。',[11]],
 ['TCL','Global brand strategy · Sports IP|总部品牌管理中心 · IP 营销','<b>Which sports should TCL prioritise in each market for LA28?</b> I compared medal results across three Summer Games, then researched skateboarding, sport climbing, flag football and baseball.<br><br>I compared athletes on competitive potential, local interest and public sentiment. The output was a market-by-sport matrix and individual profiles for regional discussions. I also reviewed the English IP white paper.|<b>同一笔奥运营销预算，投向哪些项目和运动员？</b>围绕洛杉矶奥运会，我对比三届夏奥奖牌表现，分市场研究滑板、攀岩、腰旗橄榄球和棒球。<br><br>筛选运动员时，我把夺牌潜力、当地关注度和近年舆情放在一起评估，整理出市场与项目对照表、候选人名单和单人分析页，供总部与区域团队讨论。我还参与了 IP 白皮书英文译文审核。',[65,'sport']],
@@ -129,27 +125,77 @@ data[5]=[['Huawei Cloud|华为云','DevRun · NLP / 2023','I compared AI and hum
 data[0]=projects
 keys[5]='research'
 data[6][0][3]=[22,33,34]
-data[2][0][2]='I’m Shuhan, a master’s student at the University of Hong Kong. I’m looking for roles in marketing and operations. My work has taken me from comparing Olympic audiences for TCL to launching a robotics event store at Ant Group and studying why livestream viewers become paying fans.|我是滕舒涵，在香港大学读翻译硕士，关注品牌营销、内容增长和用户运营。在 TCL，我研究不同市场的奥运受众。在蚂蚁集团，我跟进赛事商城上线。在美区直播间，我用数据观察观众从观看到付费的过程。'
 data[2][1][2]='I use Excel and SQL to analyse performance, and Premiere Pro and Photoshop to produce campaign content. I work in Mandarin, English (IELTS 8.0) and Cantonese. My undergraduate degree is in English–Chinese interpreting at Zhejiang International Studies University.|我用 Excel 和 SQL 分析业务数据，用 Premiere Pro 和 Photoshop 制作传播素材。本科就读浙江外国语学院英汉口译方向，工作语言包括普通话、英语（雅思 8.0）和粤语。'
-data[7][0][2]='I’m open to internships in brand marketing, growth and international operations. You can reach me by email or download my résumé below.|我正在关注品牌营销、内容增长和海外运营方向的实习机会。欢迎邮件联系，也可以在下方下载中英文简历。'
 const notes=['Warm light catches the edge of a cloud over Hangzhou.|杭州上空，夕阳只照亮了云朵的一侧。','The pit lane in a rare moment of stillness.|维修区里的赛车停了下来，四周的人还在忙碌。','Three leaves against a deep blue pavement.|嘉兴街头，三片暖色落叶落在深蓝的路面上。','A small face peeking over the edge.|小狗从边缘探出头，刚好看向镜头。','A bend in the road, framed by trees and water.|湖州的路沿着水边拐弯，树影一路跟过去。','A roofline picked out in gold against the night.|赣州入夜，灯光把飞檐的轮廓勾了出来。','The shoreline curves around the green hills of southern Hong Kong.|浅水湾的沙滩沿着山脚画出一道弧线。','Looking out across the water from the ferry terminal.|从港澳码头望出去，水面把近岸和远处的楼群分开。','A flash of colour across the turf at the Hong Kong Jockey Club.|香港赛马会，骑手的彩衣从一整片绿色中掠过。','The last blue of the evening meets the lights of Stanley.|天还没有完全黑，赤柱岸边的灯先亮了。','Warm shop lights spill into the plaza after dark.|入夜后的赤柱广场，店里的暖光一路铺到街上。','A low sun between buildings at the end of the day.|杭州傍晚，太阳落到楼宇之间，街道慢慢暗下来。','A sweep of green beneath the brick façade on campus.|浙江大学校园里，红砖墙前是一整片明亮的草坪。']
 data[3].forEach((r,i)=>r[2]=notes[i])
 data[4].forEach((r,i)=>r[2]=['A rooftop portrait with the city lights behind me.|屋顶的风和身后刚亮起的城市灯光。','An afternoon portrait in the shade of the trees.|树荫下的午后，阳光从叶子间穿过来。','A pause beside the waterfall.|在瀑布前停一会儿，让水声盖过周围的声音。','Two lines I found on a wall. Seek more, live more.|路上遇见的一句话，Seek more, live more。','A quiet corner at the piano, surrounded by framed pictures.|坐在钢琴旁，背后是挂满画框的墙。','A late dinner under low lights.|忙碌一天之后，留给晚餐的一点时间。','An afternoon walk past the clock tower.|午后散步经过钟楼，给自己留一张合影。'][i])
 const summary=['Robotics events · 16 posts, 70% more exposure|机器人赛事运营 · 16 条图文，曝光提升 70%','LA28 · Sports and athlete selection across markets|奥运 IP 营销 · 跨市场项目与运动员筛选','17 themed streams · Paid conversion up 25%|17 场主题直播 · 付费转化率提升 25%','European onboarding · Four weeks to three|欧洲商户运营 · 入驻周期从 4 周缩至 3 周','Global campaigns · Two English films on camera|海外内容营销 · 两支英文短片出镜主持']
-function feature(){
-let el=$('.heroCase')
-el.href='#works/'+pos
-el.innerHTML='<small>0'+(pos+1)+' / 05</small><strong>'+t(projects[pos][0])+' ↗</strong><span>'+t(summary[pos])+'</span>'
-document.querySelectorAll('.companies button').forEach((b,i)=>b.setAttribute('aria-pressed',pos===i))
-$('.peek').src=pic(projects[pos][3][0])
+data[2][0][2]="I’m Shuhan Teng, or Emma. I grew my interest in languages at Zhejiang International Studies University and now study translation at the University of Hong Kong. I’m just as curious about what happens before a camera rolls or a competition begins.|我是滕舒涵，也叫 Emma。本科在浙江外国语学院学英汉口译，现在在香港大学读翻译硕士。我喜欢镜头前讲故事的几分钟，也喜欢走到幕后，看看一场比赛、一场直播是怎样从无到有的。"
+const nav=[['works','Work|项目'],['field','In the field|在现场'],['photography','Photo diary|影像日记'],['profile','About|关于我'],['contact','Contact|联系']]
+const title=(id,s,h)=>`<div class=line><h2>${t(s)}</h2><span>${t(h)}</span></div>`
+const sizes=[[1248, 1437], [1080, 1440], [1264, 1560], [1448, 1100], [1560, 878], [1179, 774], [1025, 1560], [1560, 1040], [1560, 1040], [1560, 886], [1326, 1294], [1170, 1560], [1179, 1559], [1560, 1041], [1170, 1560], [1560, 878], [1560, 1003], [1560, 1003], [1560, 1170], [1560, 1170], [1080, 1440], [1170, 1560], [1560, 1171], [1035, 1036], [1560, 1474], [1560, 878], [1022, 765], [1326, 1294], [1265, 1560], [1560, 1040], [1560, 1040], [1134, 1067], [1560, 1040], [953, 698], [1254, 871], [1560, 1097], [1560, 1040], [1560, 1146], [1040, 1560], [1179, 1094], [1024, 693], [918, 1560], [1560, 878], [1035, 997], [1560, 1040], [1170, 1560], [1560, 1170], [1560, 1170], [1170, 1560], [1170, 1560], [1170, 1560], [1560, 1170], [1257, 1560], [1170, 1560], [1560, 1170], [1170, 1560], [1560, 1170], [1560, 1170], [1560, 1170], [1170, 1560], [1560, 1137], [1560, 1170], [1066, 1273], [1170, 1560], [1040, 1560], [1560, 1170]];const shot=(n,caption)=>`<button onclick="enlarge(this)" aria-label="${t('View|放大')} · ${caption}"><img draggable=false width="${sizes[n]?.[0]||650}" height="${sizes[n]?.[1]||760}" loading=lazy alt="${caption}" src="${pic(n)}"></button>`
+const light=(a,label)=>a.map((n,i)=>shot(n,label+(a.length>1?' · '+(i+1):''))).join('')
+function enlarge(b){box.innerHTML='<button aria-label="Close" onclick="box.close()">×</button><img alt=""><p></p>';$('dialog img').src=b.querySelector('img').src;$('dialog p').textContent=b.querySelector('img').alt;box.showModal()}
+box.onclick=e=>{if(e.target!==box.querySelector('button'))box.close()}
+let filter=0
+function wall(i){
+filter=i
+document.querySelectorAll('.tags button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i))
+$('.wall').innerHTML=[...data[3],...data[4]].map((r,j)=>i===1&&j>=13||i===2&&j<13?'':`<figure id="${j<13?'photography/'+j:'life/'+(j-13)}">${shot(r[3][0],t(r[0]))}<h3>${t(r[0])}</h3><p>${t(r[2])}</p></figure>`).join('')
 }
-function cover(){
-main.innerHTML=`<div class="intro"><div class="eyebrow">HONG KONG　 /　 HKU　 ✳　 滕舒涵</div><h1>Emma<br><i>Teng</i></h1><div class="focus">${t('Marketing & Operations|市场营销与运营')}</div><div class="sub">${t('Brand strategy　/　Growth　/　Global content|品牌策略　/　用户增长　/　海外内容')}</div></div>
-<div class="face"><img src="film/14.webp" alt="Emma Teng"><svg viewBox="0 0 500 600" aria-hidden="true"><path d="M35 450 C-85 412 374 198 468 243 S148 502 32 451 Q-9 432 101 365" fill="none" stroke="#ff522d" stroke-width="3"/><path fill="#ff522d" d="M423 213q7 44 41 46-37 6-41 44-7-41-44-44 39-6 44-46"/></svg><img class=peek alt=""></div>
-<div class="dock"><a class="heroCase"></a><div class="companies">${['Ant Group|蚂蚁集团','TCL','TikTok US|TikTok 美区','LianLian|连连支付','Hangzhou ICC|杭州国际传播中心'].map((n,i)=>`<button onmouseenter="pos=${i};feature()" onfocus="pos=${i};feature()" onclick="location.hash='works/${i}'">${t(n)}</button>`).join('')}</div></div>`
-$('footer').innerHTML=arrows
-feature()
+function paint(){
+$('header').innerHTML=`<a href="#hero">et<span>✳</span></a><nav>${nav.map(([id,n])=>'<a href="#'+id+'">'+t(n)+'</a>').join('')}</nav><div class=flex><button onclick="translatePage()">${zh?'EN':'中文'}</button><button class=menu onclick="$('nav').classList.toggle('open')">☰</button></div>`
+$('nav').onclick=()=>$('nav').classList.remove('open')
+main.innerHTML=`<div class=hero id=hero><small>滕舒涵　✳　HANGZHOU　↔　HONG KONG</small>
+<svg class=thread viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden=true><path pathLength="1" d="M-22 100 Q160 -28 337 76 T750 69 Q1020 -40 1200 81 C1400 203 1510 40 1370 48 S1490 375 1290 399 Q1100 451 914 371 T398 392 Q60 506 -8 341"/></svg>
+<h1>Emma<button class=portrait onclick="shuffle()" aria-label="${t('Change portrait|换张照片')}"><img alt="Shuhan Teng" src="film/14.webp"><span class=stamp>${t('Hi! ↻|你好 ↻')}</span></button><i>Teng</i></h1>
+<p>${t('I’m Shuhan, a master’s student at the University of Hong Kong. You might have seen me in the F1 paddock, backstage at a robotics competition or telling Hangzhou’s stories on camera.|我是滕舒涵，在香港大学读硕士。你可能在 F1 的围场里、机器人比赛的幕后，或是介绍杭州的英文短片里见过我。')}</p>
+<div class=jumps>${projects.map((r,i)=>'<a href="#works/'+i+'">'+t(r[0])+' ↘</a>').join('')}</div></div>
+<section class=work id=works>${title(0,'Selected <i>work</i>|做过的事','Open any project, or several at once.|点开项目，可同时展开对照。')}
+${projects.map((r,i)=>`<details id="works/${i}"><summary><img src="${pic(r[3][0])}" alt=""><strong>${t(r[0])}</strong><em>${t(summary[i])}</em></summary><div class=story><div class=photos>${light(r[3],t(r[0]))}</div><div><div class=label>${t(r[1])}</div><p>${t(r[2])}</p>${r[4]||''}</div></div></details>`).join('')}</section>
+<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','Drag sideways · Tap a photo to enlarge|左右拖动，点击照片看大图')}
+<div class=ribbon>${data[1].map((r,i)=>`<figure id="field/${i}">${shot(r[3][0],t(r[0]))}<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3].slice(1),t(r[0]))}</div></figure>`).join('')}</div>
+<input type=range min=0 max=1000 value=0 aria-label="Explore events"></section>
+<section id=photography>${title(3,'Photo <i>diary</i>|影像日记','13 photographs　/　7 personal moments|13 张摄影作品　/　7 个生活片段')}
+<div class=tags>${['All|全部','Behind the lens|我拍的','In the frame|镜头里的我'].map((s,i)=>'<button onclick="wall('+i+')">'+t(s)+'</button>').join('')}</div><div class=wall></div></section>
+<section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
+<div><h3>${t('Shuhan Teng|滕舒涵')}</h3><p>${t(data[2][0][2])}</p>
+${[[2,'Languages & tools|语言与工具'],[5,'Research|研究与论文'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
+<footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
+wall(filter)
+const rail=$('.ribbon'),slider=$('.field input')
+slider.oninput=()=>rail.scrollLeft=slider.value/1000*(rail.scrollWidth-rail.clientWidth)
+rail.onscroll=()=>slider.value=1000*rail.scrollLeft/(rail.scrollWidth-rail.clientWidth)
+let x,offset,drag=false
+rail.onpointerdown=e=>{drag=false;if(e.pointerType==='mouse'){x=e.clientX;offset=rail.scrollLeft}}
+rail.onpointermove=e=>{if(x!=null&&e.buttons&&Math.abs(e.clientX-x)>5){rail.setPointerCapture(e.pointerId);drag=true;rail.scrollLeft=offset+x-e.clientX}}
+rail.onpointerup=rail.onpointercancel=()=>x=null
+rail.addEventListener('click',e=>{if(drag){e.stopPropagation();drag=false}},true)
 }
-
-onhashchange=draw;draw()
+function shuffle(){
+let portrait=$('.portrait img')
+pos=(pos+1)%5;portrait.src=pic([14,58,61,64,62][pos])
+portrait.animate([{transform:'rotateY(85deg)'},{transform:'rotateY(0)'}],{duration:370})
+}
+function translatePage(){
+let opened=[...document.querySelectorAll('details[open]')].map(e=>e.id),offset=$('.ribbon').scrollLeft
+let el=[...document.querySelectorAll('.hero,section,footer')].filter(e=>e.getBoundingClientRect().top<100).pop()
+let top=el?.getBoundingClientRect().top,id=el?.id
+zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';paint()
+opened.forEach(i=>document.getElementById(i).open=true);$('.ribbon').scrollLeft=offset
+if(id)window.scrollBy({top:document.getElementById(id).getBoundingClientRect().top-top,behavior:'instant'})
+}
+function route(){
+let id=location.hash.slice(1)||'hero'
+if(id.startsWith('experience'))id='works/'+([1,0,3,4][id.split('/')[1]||0]||0)
+if(id==='portfolio')id='works'
+if(id==='profile/1')id='skills'
+if(id.startsWith('life')){wall(2);id='photography'}else if(id.startsWith('photography'))wall(0)
+let el=document.getElementById(id)||document.getElementById(id.split('/')[0])
+if(!el)return
+if(el.tagName==='DETAILS')el.open=true
+el.scrollIntoView({block:'start',inline:'center'})
+}
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)route()})
+onhashchange=route;document.documentElement.lang=zh?'zh':'en';paint();if(location.hash)route()
 </script></html>
