@@ -91,6 +91,45 @@ dialog:not(.resume) img{cursor:zoom-in}dialog.big{overflow:auto}dialog.big img{w
 .shelf b{font:italic bold 3.7vw/.95 Georgia;letter-spacing:-.09em}.shelf small{font:600 1vw monospace}.shelf strong{font-size:1.1vw;line-height:1.2}
 .readout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding-top:36px;animation:enter .45s}.readout h3{margin-bottom:18px}.sheets{display:flex;align-items:center;gap:14px;justify-content:center}.sheets figure{flex:1;max-width:90%;text-align:center;font-size:15px}.sheets button{box-shadow:0 5px 16px #401b2925;cursor:zoom-in;transition:.25s}.sheets button:hover{scale:1.1}.sheets img{width:100%;height:auto}.flow span{display:block;font-size:1.2em;border-bottom:1px solid;padding:12px}.flow b{font:italic 1.4em Georgia;color:var(--red);margin-right:1em}
 @media(max-width:950px){nav{gap:1.2vw}.fieldBtns{gap:8px}.fieldBtns button{font-size:24px}.readout{display:block}.shelf{overflow-x:auto;justify-content:flex-start;padding:38px 5vw 8px;margin:0 -5vw}.shelf button{flex:none;width:139px;margin-left:-3px;padding:12px 15px}.shelf b{font-size:40px}.shelf small{font-size:11px}.shelf strong{font-size:14px}.flow,.sheets{margin-top:24px}.sheets{gap:6px}.sheets figure{font-size:12px}.cvtop{font-size:14px;padding:5px 10px}.fieldBtns button:first-child{font-size:15px}}
+[hidden]{display:none!important}html:root{scroll-behavior:auto}
+header{border-bottom:1px solid #401b2922}header [data-active]{color:var(--red);text-decoration:underline;text-underline-offset:6px}
+main>section,main>footer{min-height:calc(100svh - 72px);padding:3vh var(--pad)}
+main .line{margin-bottom:2vh}main .line h2{font-size:clamp(42px,min(7vw,9vh),114px)}
+.hero{padding:5vh 0 2vh}h1{font-size:min(16vw,23vh);margin:4vh 0 5vh}.portrait{width:min(18vw,25vh);height:min(23vw,32vh)}.hero .jumps{margin:4vh auto 0}
+.tags{margin-bottom:2vh;gap:8px}.tags a{border:1px solid;border-radius:30px;padding:5px 16px}.tags [aria-current],.tags a:hover{color:var(--cream);background:var(--ink)}
+.stage,.stage article,.job{display:grid;grid-template-columns:22% 1fr;gap:3vw;align-items:center}
+.stage article,.job{grid-template-columns:1.35fr 1fr;animation:enter .35s}
+.events{counter-reset:event}.events a{display:flex;align-items:center;gap:12px;border-top:1px solid #ffffff36;padding:.82vh 0;font:italic clamp(16px,1.55vw,32px)/1.25 Georgia}
+.events a:before{counter-increment:event;content:counter(event,decimal-leading-zero);font:12px monospace;opacity:.7}
+.events a[aria-current],.events a:hover,.aside a{color:var(--acid)}.aside a,.job a{display:inline-block;margin:10px 10px 0 0;text-decoration:underline}
+.aside h3,.job h3,.readout h3{font-size:clamp(26px,3vw,54px);margin:12px 0;line-height:1.06}
+.spot button,.spot img,.visual img{width:100%;height:62svh;object-fit:contain}
+.thumbs,.visual{display:flex;gap:5px}.thumbs img{width:4vw;height:4vw;object-fit:cover}.visual button{flex:1}.visual:has(button:nth-child(2)){display:grid;grid-template-columns:1fr 1fr}.visual:has(button:nth-child(2)) img{height:28vh}.visual:has(button:nth-child(3)) button:first-child{grid-column:span 2}
+.mosaic{display:grid;height:62svh;grid-template:repeat(2,1fr)/repeat(4,1fr);gap:1vw}
+.mosaic figure{min-height:0;position:relative;overflow:hidden;animation:enter .4s}.mosaic button,.mosaic img{width:100%;height:100%;object-fit:cover;transition:.6s}.mosaic button:hover img{transform:scale(1.05)}
+.mosaic figure:first-child{grid-area:1/1/3/3}.n4 figure:nth-child(2){grid-column:span 2}.n7 figure:first-child{grid-area:1/1/3/2}
+.mosaic figcaption{position:absolute;pointer-events:none;bottom:0;width:100%;padding:30px 12px 8px;font:italic 1.3em Georgia;background:linear-gradient(transparent,#190612bb);color:white}
+.n20{grid-template:repeat(4,1fr)/repeat(5,1fr);gap:6px}.n20 figure:first-child{grid-area:auto}.n20 figcaption{display:none}
+.studio .shelf{margin:auto;padding:3vh 0 0;max-width:118vh;border-bottom:3px solid #622c23}
+.studio .shelf button{width:14.8%;aspect-ratio:.89;padding:1% 1% 1% 1.8%;overflow:hidden}
+.shelf button:after{content:'';position:absolute;inset:4% 4% 4% 11%;border:1px solid;opacity:.42}
+.shelf button:before{content:'';position:absolute;border-radius:50%;width:70%;aspect-ratio:1;right:-26%;top:15%;background:repeating-radial-gradient(circle,currentColor 0 1px,transparent 1px 5px);opacity:.24}
+.shelf button:nth-child(even):before{border-radius:0;transform:rotate(45deg);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5px)}
+.shelf b{font-size:min(3.1vw,4.5vh)}.shelf small,.shelf strong{font-size:clamp(10px,min(1vw,1.6vh),18px)}
+.readout{margin:2.5vh auto 0;max-width:135vh;background:linear-gradient(90deg,#fffdf3,#fcf6e6 46%,#dacdb7 49.8%,#fffdf4 50.3%,#fffaf0 94%,#f2e9d6);padding:3vh 3%;gap:8%;border-radius:4px 8px 8px 4px;box-shadow:0 2px #cebea1,0 5px #fff9e9,0 7px #bca788,0 13px 25px #55301c25;font-size:clamp(15px,1.15vw,22px)}
+.readout .sheets{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0}.sheets figure{width:100%}.readout .sheets button,.readout .sheets img{width:100%;height:26vh;object-fit:contain}.sheets figure:not(:only-child){width:46%}.readout .sheets figure:not(:only-child) img,.readout .sheets figure:not(:only-child) button{height:12vh}.sheets figcaption{text-align:center;font-size:13px}
+#contact{display:flex;flex-direction:column;justify-content:center;gap:5vh}
+@media(max-width:950px){
+header{height:auto;flex-wrap:wrap;gap:0;padding-bottom:9px}header nav{order:3;width:100%;display:flex;justify-content:space-between;gap:2px;font-size:clamp(11px,2.6vw,16px)}.menu{display:none}
+main>section{padding:16px 4vw;min-height:calc(100svh - 78px)}main .line{gap:2px;margin-bottom:14px}main .line h2{font-size:39px}.line>span{font-size:12px}
+.tags{gap:4px}.tags a{font-size:13px;padding:5px 8px}.stage,.stage article,.job{display:block}.events{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 6px;margin-bottom:12px}.events a{font:13px/1.2 Arial;min-height:33px}.events a:before{display:none}
+.spot img,.spot button,.visual img{height:31svh}.thumbs img{width:40px;height:40px}.aside,.job{font-size:15px}.visual:has(button:nth-child(2)) img{height:16vh}
+.studio .shelf{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 0;padding:6px 0}.studio .shelf button{width:100%;padding:7% 4% 7% 14%;aspect-ratio:1.05}.shelf b{font-size:23px}.shelf small,.shelf strong{font-size:10px}.shelf button[aria-pressed=true]{translate:0 -6%}
+.readout{display:flex;flex-direction:column;padding:15px;background:#fffaf0;gap:10px}.readout h3{margin:6px 0}.readout .sheets{width:100%}.readout .sheets img,.readout .sheets button{height:21vh}.sheets figure:not(:only-child){width:30%}.sheets figcaption{font-size:11px}
+.mosaic:not(.n20){grid-template:repeat(3,1fr)/repeat(2,1fr);gap:6px}.mosaic:not(.n20) figure:first-child{grid-area:1/1/2/3}.mosaic.n7{grid-template-rows:repeat(4,1fr)}.mosaic figcaption{font-size:16px}.n20{grid-template:repeat(5,1fr)/repeat(4,1fr)}
+}
+@media(max-width:650px){h1{font-size:22vw;margin:4vh 0;flex-wrap:wrap}.portrait{width:27vw;height:35vw}.hero .jumps{margin-top:3vh}}
+.readout .sheets figure{flex:none}.sheets button{background:white}main .work{padding-top:3vh;border-radius:0}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -154,17 +193,6 @@ const pieces=[
 ['吴越','HZICC · FILM','Two films about Wuyue|用英文讲吴越','I presented two English shorts for the global premiere of Swords into Plowshares. One introduces the kingdom of Wuyue. The second explores its history through the objects at Yijin City Museum.|为《太平年》全球首播出镜主持英文短片。一支从吴越的历史讲起，另一支走进衣锦城博物馆，从文物讲到城与人。点击下方链接可观看正片。',[25,42],['Wuyue|吴越往事','Yijin|衣锦城博物馆']],
 ['ANT','ANT GROUP · EVENT','Before the robots compete|机器人比赛开场前','My work followed the event from its first promotional posts to the final rehearsals. I planned 16 posts for domestic and overseas audiences, checked merchandise with partners and logged three issues across more than 20 rounds of testing.|把一场比赛从预热推进到开场，我负责的工作横跨内容、商城和测试。策划 16 条海内外图文，跟进企业产品与商城规则，并在 20 多轮测试中记录和反馈 3 项运行问题。',[],['16 posts|16 条内容','5 memoranda|5 份备忘录','2 test events|2 场测试赛']]
 ]
-function exhibit(i){
-selected=i
-document.querySelectorAll('.shelf button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-let [mark,type,name,body,imgs,labs]=pieces[i]
-$('.exhibit').innerHTML=`<div class=readout><div><small class=label>${type}　/　0${i+1}</small><h3>${t(name)}</h3><p>${t(body)}</p>${i===5?projects[4][4]:''}</div><div class="${imgs.length?'sheets':'flow'}">${labs.map((l,j)=>imgs.length?`<figure>${shot(imgs[j],t(l))}<figcaption>${t(l)} ⤢</figcaption></figure>`:`<span><b>0${j+1}</b> ${t(l)}</span>`).join('')}</div></div>`
-}
-function toggleField(b){let all=$('.ribbon').classList.toggle('all');b.textContent=all?t('Back to strip|收起全览'):t('Show all|全部展开');document.querySelectorAll('.fieldBtns button:not(:first-child)').forEach(el=>el.hidden=all)}
-function browseField(d){
-const rail=$('.ribbon'),a=[...rail.children],idx=Math.round(rail.scrollLeft/(a[1].offsetLeft-a[0].offsetLeft))
-rail.scrollTo({left:d<0&&rail.scrollLeft<=1?rail.scrollWidth:d>0&&rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2?0:Math.max(0,idx+d)*(a[1].offsetLeft-a[0].offsetLeft),behavior:'smooth'})
-}
 function resume(){box.className='resume';box.innerHTML=`<button onclick="box.close()" aria-label="Close">×</button><h3>${t('Download résumé|下载简历')}</h3><div>${cv}</div>`;box.showModal()}
 function llError(el){el.onerror=null;el.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320"><rect width="520" height="320" fill="#065eee"/><g fill="white" text-anchor="middle" font-family="Arial" font-weight="bold"><text x="260" y="150" font-size="56">LianLian Global</text><text x="260" y="220" font-size="46">连连国际</text></g></svg>')}
 
@@ -176,10 +204,31 @@ function enlarge(b){box.className='';box.innerHTML='<button aria-label="Close" o
 box.onclick=e=>{if(e.target.tagName==='IMG'){box.classList.toggle('big');box.scrollLeft=0;box.scrollTop=0}else if(e.target===box)box.close()}
 let filter=0
 data[3].unshift(data[3].splice(8,1)[0]);data[3][0][0]='Horse racing · Hong Kong|香港 · 赛马';data[3][0][2]='A tight pack of riders cuts across the green between two white rails.|白色栏杆框住草地，几匹马挤在一起冲过镜头，骑手的彩衣在绿色里格外醒目。'
+pieces[2].splice(4,2,[71],['Market context · Ipsos data, shortlist omitted|研究背景 · Ipsos 市场热度原页，未展示人选'])
+pieces[2][3]='Before comparing athletes, I checked which sports held local interest over three Games. I then built profiles around recent results, recognition in each market and public sentiment. Candidate names and scores are private.|先看一个项目在当地能否持续吸引观众，再看选手。我把三届夏奥的项目关注度与运动员近期赛绩、当地知名度和舆情交叉比较，做成可横向对照的人物页。这里只展示筛选前的市场研究。'
+pieces[3].splice(4,2,[70],['Proposal · Timing and crowd safety|策划原页 · 时间安排与人流预案'])
+pieces[4].splice(4,2,[23],['Work record · US creators|美区主播运营 · 工作记录'])
+pieces[6].splice(4,2,[11],['Ant Group · At work|蚂蚁集团 · 实习留影'])
+pieces[6][3]='I planned 16 posts for domestic and overseas channels. Exposure rose 70%. For the event store I tracked five memoranda and three contracts through review. At two test events I logged three issues in 20+ rounds.|我为海内外平台策划 16 条图文，相关内容曝光提升 70%。从赛事传播转到商城上线，我跟进 5 份备忘录和 3 份合同的跨部门审核，并在两场测试赛的 20 多轮测试中记录、反馈 3 项问题。'
+const F=data[1],scenes=[F[0],['On camera|镜头前','HZICC · Hangzhou',pieces[5][3],[42,25],projects[4][4]],['Asian Games|杭州亚运会','Hangzhou · Esports','I coordinated with six delegations and officials at the digital sports demonstration, interpreting in 30+ technical sessions and answering over 80 questions. I later helped proofread the English official report.|数智竞技表演赛上，我对接 6 支代表队和裁判，承担 30 多场技术口译，解答 80 多个问题。赛后参与《官方报告》英文校对。',[9]],['CFS Finals|CFS 总决赛','Esports · Backstage','At the grand finals I switched between interpreting for stage technicians and translating backstage interviews.|总决赛后台，我一边为舞台技术团队做口译，一边承担幕后采访翻译。',[17]],F[3],['Dubai Tourism|迪拜旅游局','Hangzhou · Roadshow','I interpreted seven meetings between Hilton Dubai and Chinese businesses, noting over 20 requests. Three discussions continued after the event.|在迪拜希尔顿与国内企业的 7 场一对一洽谈中，我负责口译、梳理 20 多项需求，其中 3 场洽谈进入后续跟进。',[44]],['The Sound of Music|音乐之声','Musical · Backstage','Behind the curtain on the touring production of The Sound of Music, I interpreted for the technical crew.|原版音乐剧《音乐之声》巡演期间，我在幕后为舞台技术团队做口译。',[5]],['MOFCOM|商务部研修','International exchange','I welcomed visiting delegations and supported exchanges at the Academy for International Business Officials.|我在商务部国际商务官员研修学院参与来访代表团接待与交流工作。',[36,37,38]],['Trade talks|一带一路','Hangzhou · Business matching','I interpreted for Hangzhou businesses meeting potential partners from Belt and Road countries and regions.|在杭州民营企业与“一带一路”国家和地区对接交流会上，为双方商务洽谈提供口译。',[24]],['Trade fair|杭州羽交会','Hangzhou · Exhibitions','I worked on the exhibition floor, interpreting conversations between exhibitors and visitors.|在杭州羽交会参与展会运营，为参展方和来访者的现场交流提供口译。',[40,41]],['In the booth|线上同传','Remote · Feedback','A note I received after a remote simultaneous interpreting assignment.|一次线上同声传译结束后，我收到了这段反馈。',[39]],['Land Rover|路虎越野','Huzhou · Land Rover','I interpreted technical training and supported six off-road test drives, collecting more than 20 comments from participants.|在湖州路虎越野体验中心，我为技术培训提供口译，协助 6 场越野试驾，收集 20 多条体验反馈。',[43]]]
+const groups=[[55,47,49,48,50],[53,54,56,57],[46,51,52,45],[64,62,60,61,58,59,63]],diary=[...data[3],...data[4]]
+function choices(q,labels,id,i){$(q).innerHTML=labels.map((n,j)=>'<a href="#'+id+'/'+j+'" '+(j===i?'aria-current="page"':'')+'>'+t(n)+'</a>').join('')}
 function wall(i){
-filter=i
-document.querySelectorAll('.tags button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i))
-$('.wall').innerHTML=[...data[3],...data[4]].map((r,j)=>i===3&&r[3][0]!==55||i===1&&j>=13||i===2&&j<13?'':`<figure id="${j<13?'photography/'+j:'life/'+(j-13)}">${shot(r[3][0],t(r[0]))}<h3>${t(r[0])}</h3><p>${t(r[2])}</p></figure>`).join('')
+choices('#photography .tags',['Motion|动与静','Hong Kong|香港海岸','Light|光影','Off duty|生活','All 20|全览'],'photography',i)
+const a=groups[i]||groups.flat()
+$('.mosaic').className='mosaic n'+a.length
+$('.mosaic').innerHTML=a.map(n=>{let r=diary.find(r=>r[3][0]===n);return '<figure>'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}).join('')
+}
+function stage(i,j){
+choices('.events',scenes.map(r=>r[0]),'field',i)
+let [name,loc,desc,imgs,links]=scenes[i]
+$('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+t(name)+' '+(k+1)+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
+}
+function exhibit(i){
+selected=i
+document.querySelectorAll('.shelf button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+let [mark,type,name,body,imgs,labs]=pieces[i]
+$('.exhibit').innerHTML=`<div class=readout><div><small class=label>${type}　/　0${i+1}</small><h3>${t(name)}</h3><p>${t(body)}</p>${i===5?projects[4][4]:''}</div><div class="${imgs.length?'sheets':'flow'}">${labs.map((l,j)=>imgs.length?`<figure>${shot(imgs[j],t(l))}<figcaption>${t(l)} ⤢</figcaption></figure>`:`<span><b>0${j+1}</b> ${t(l)}</span>`).join('')}</div></div>`
 }
 function paint(){
 $('header').innerHTML=`<a href="#hero">et<span>✳</span></a><nav>${nav.map(([id,n])=>'<a href="#'+id+'">'+t(n)+'</a>').join('')}</nav><div class=flex><button class=cvtop onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><button onclick="translatePage()">${zh?'EN':'中文'}</button><button class=menu onclick="$('nav').classList.toggle('open')">☰</button></div>`
@@ -189,53 +238,44 @@ main.innerHTML=`<div class=hero id=hero><small>滕舒涵　✳　HANGZHOU　↔�
 <h1>Emma<button class=portrait onclick="shuffle()" aria-label="${t('Change portrait|换张照片')}"><img alt="Shuhan Teng" src="film/14.webp"><span class=stamp>${t('Hi! ↻|你好 ↻')}</span></button><i>Teng</i></h1>
 <p>${t('I’m Emma, a master’s student at the University of Hong Kong. I’ve interpreted for Red Bull Racing at the Chinese Grand Prix and planned 17 livestreams for US creators that reached over 100,000 people.|我是滕舒涵，香港大学硕士在读。我在 F1 中国大奖赛为红牛车队做口译，也为美区主播独立策划了 17 场主题直播，累计覆盖 10 万余人。')}</p>
 <div class=jumps><a href="#portfolio">${t('Portfolio ✳|作品集 ✳')}</a>${projects.map((r,i)=>'<a href="#works/'+i+'">'+t(r[0])+' ↘</a>').join('')}</div></div>
-<section class=work id=works>${title(0,'Selected <i>work</i>|做过的事','Open any project, or several at once.|点开项目，可同时展开对照。')}
-${projects.map((r,i)=>`<details id="works/${i}"><summary><img referrerpolicy="no-referrer" ${i===3?'onerror="llError(this)"':''} src="${pic(r[3][0])}" alt=""><strong>${t(r[0])}</strong><em>${t(summary[i])}</em></summary><div class=story><div class=photos>${light(r[3],t(r[0]))}</div><div><div class=label>${t(r[1])}</div><p>${t(r[2])}</p>${r[4]||''}</div></div></details>`).join('')}</section>
+
+<section class=work id=works>${title(0,'Selected <i>work</i>|做过的事','Choose a company|选择公司查看项目')}<div class=tags></div><div class=job></div></section>
 <section class=studio id=portfolio>${title(0,'The <i>portfolio</i>|作品集','Pick a cover · Click a page to zoom|选一本展开，点击内页放大')}
-<div class=shelf>${pieces.map((v,j)=>`<button style="--paper:${['#e93328','#2f2035','#fdbbc2','#fbb43f','#d9f58a','#692731','#e95732'][j]};--type:${[0,1,5,6].includes(j)?'#fff6de':'#401b29'}" onclick="exhibit(${j})"><small>${v[1]}</small><b>${v[0]}</b><strong>${t(v[2])} ↗</strong></button>`).join('')}</div><div class=exhibit aria-live=polite></div></section>
-<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','Drag sideways · Tap a photo to enlarge|左右拖动，点击照片看大图')}
-<div class=fieldBtns><button style="font-size:16px" onclick="toggleField(this)">${t('Show all|全部展开')}</button><span></span><button aria-label="Previous event" onclick="browseField(-1)">←</button><button aria-label="Next event" onclick="browseField(1)">→</button></div><div class=ribbon>${data[1].map((r,i)=>`<figure id="field/${i}">${shot(r[3][0],t(r[0]))}<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3].slice(1),t(r[0]))}</div></figure>`).join('')}</div>
-<input type=range min=0 max=1000 value=0 aria-label="Explore events"></section>
-<section id=photography>${title(3,'Photo <i>diary</i>|影像日记','13 photographs　/　7 personal moments|13 张摄影作品　/　7 个生活片段')}
-<div class=tags>${['All|全部','Behind the lens|我拍的','In the frame|镜头里的我','Horse racing|赛马摄影'].map((s,i)=>'<button onclick="wall('+i+')">'+t(s)+'</button>').join('')}</div><div class=wall></div></section>
+<div class=shelf>${pieces.map((v,j)=>`<button style="--paper:${['#e93328','#2f2035','#fdbbc2','#fbb43f','#d9f58a','#692731','#e95732'][j]};--type:${[0,1,5,6].includes(j)?'#fff6de':'#401b29'}" onclick="location.hash='portfolio/${j}'"><small>${v[1]}</small><b>${v[0]}</b><strong>${t(v[2])} ↗</strong></button>`).join('')}</div><div class=exhibit aria-live=polite></div></section>
+
+<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','12 assignments · Pick a scene|12 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
+<section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Click to enlarge|20 张照片 · 点击放大')}<div class=tags></div><div class=mosaic></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
 <div><h3>${t('Shuhan Teng|滕舒涵')}</h3><p>${t(data[2][0][2])}</p>
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究与论文'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
-exhibit(selected);wall(filter)
-const rail=$('.ribbon'),slider=$('.field input')
-slider.oninput=()=>rail.scrollLeft=slider.value/1000*(rail.scrollWidth-rail.clientWidth)
-rail.onscroll=()=>$('.fieldBtns').style.setProperty('--run',(14+86*rail.scrollLeft/Math.max(1,rail.scrollWidth-rail.clientWidth))+'%')
-let x,offset,drag=false
-rail.onpointerdown=e=>{drag=false;if(e.pointerType==='mouse'){x=e.clientX;offset=rail.scrollLeft}}
-rail.onpointermove=e=>{if(x!=null&&e.buttons&&Math.abs(e.clientX-x)>5){rail.setPointerCapture(e.pointerId);drag=true;rail.scrollLeft=offset+x-e.clientX}}
-rail.onpointerup=rail.onpointercancel=()=>x=null
-rail.addEventListener('click',e=>{if(drag){e.stopPropagation();drag=false}},true)
 }
 function shuffle(){
 let portrait=$('.portrait img')
 pos=(pos+1)%5;portrait.src=pic([14,58,61,64,62][pos])
 portrait.animate([{transform:'rotateY(85deg)'},{transform:'rotateY(0)'}],{duration:370})
 }
-function translatePage(){
-let opened=[...document.querySelectorAll('details[open]')].map(e=>e.id),offset=$('.ribbon').scrollLeft
-let el=[...document.querySelectorAll('.hero,section,footer')].filter(e=>e.getBoundingClientRect().top<100).pop()
-let top=el?.getBoundingClientRect().top,id=el?.id
-zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';paint()
-opened.forEach(i=>document.getElementById(i).open=true);$('.ribbon').scrollLeft=offset
-if(id)window.scrollBy({top:document.getElementById(id).getBoundingClientRect().top-top,behavior:'instant'})
-}
+function translatePage(){zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';paint();route()}
 function route(){
-let id=location.hash.slice(1)||'hero'
-if(id.startsWith('experience'))id='works/'+([1,0,3,4][id.split('/')[1]||0]||0)
-
-if(id==='profile/1')id='skills'
-if(id==='racing'){wall(3);id='photography'}else if(id.startsWith('life')){wall(2);id='photography'}else if(id.startsWith('photography'))wall(0)
-let el=document.getElementById(id)||document.getElementById(id.split('/')[0])
-if(!el)return
-if(el.tagName==='DETAILS')el.open=true
-el.scrollIntoView({block:'start',inline:'center'})
+let [id,n,m]=location.hash.slice(1).split('/'),i=Number(n)||0
+if(id==='experience'){id='works';i=[1,0,3,4][i]||0}
+if(id==='life'||id==='racing'){i=id==='life'?3:0;id='photography'}
+let sub=['skills','research','recognition'].includes(id)?id:id==='profile'&&n==='1'?'skills':''
+if(sub)id='profile'
+if(!nav.some(a=>a[0]===id))id='hero'
+for(let el of main.children)el.hidden=el.id!==id
+document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+id))
+if(id==='portfolio')exhibit(pieces[i]?i:0)
+if(id==='field')stage(scenes[i]?i:0,Number(m)||0)
+if(id==='photography')wall(i>=0&&i<=4&&Number.isInteger(i)?i:4)
+if(id==='works'){
+if(!projects[i])i=0
+choices('#works .tags',projects.map(r=>r[0]),'works',i)
+let r=projects[i]
+$('.job').innerHTML='<div class=visual>'+light(r[3],t(r[0]))+'</div><div><small class=label>'+t(r[1])+'</small><h3>'+t(summary[i])+'</h3><p>'+t(r[2])+'</p>'+(r[4]||'')+'</div>'
 }
-document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)route()})
-onhashchange=route;document.documentElement.lang=zh?'zh':'en';paint();if(location.hash)route()
+if(sub)document.getElementById(sub).open=true
+window.scrollTo(0,0)
+}
+onhashchange=route;document.documentElement.lang=zh?'zh':'en';paint();route()
 </script></html>
