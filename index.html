@@ -178,7 +178,7 @@ header{background:#f5f5eff5}header nav{margin-right:auto}.rings u{border-color:#
 .copy h3{font:normal clamp(28px,min(4.3vw,6vh),80px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:4vh 0 2vh}
 .copy p{font-size:clamp(14px,min(1.35vw,2vh),21px);line-height:1.7}.copy small:last-child{margin-top:3vh;color:#555}
 .prints{display:grid;min-height:0;grid-auto-rows:minmax(0,1fr);gap:1vh;padding:5%;background:#e5e4dd}.prints button,.prints img{width:100%;height:100%;min-height:0;object-fit:contain;cursor:zoom-in}
-.p1,.p3,.p6{padding:0}.p1{background:#112720}.p3{background:#481918}.p6{background:#222833}
+.p1,.p3,.p6{padding:0}.p1{background:#201d1b}.p3{background:#481918}.p6{background:#222833}
 .p0{grid-template-columns:1fr 1fr}.p0 button:last-child{grid-column:span 2;grid-row:1/3}
 .albumbook>div:not([inert]){padding:6%;position:relative;min-height:0}.albumbook figure{position:relative;min-height:0;overflow:hidden}
 .albumbook button,.albumbook img,.albumbook .fullprint figure{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:.7s}
@@ -193,7 +193,7 @@ header{background:#f5f5eff5}header nav{margin-right:auto}.rings u{border-color:#
 #field .events{display:grid;width:100%;grid-template-columns:repeat(12,1fr);gap:5px}
 #field .events a{position:relative;display:block;padding:0;border:none;font:12px/1.3 Arial;color:#aaa;transition:.3s}
 #field .events a:before{position:absolute;top:4px;left:4px;z-index:1;background:#111b;color:white;opacity:1;padding:2px}
-.events img{width:100%;height:10svh;object-fit:cover;filter:grayscale(1) brightness(.7);margin-bottom:7px;transition:.4s}
+.events img{width:100%;height:10svh;object-fit:cover;margin-bottom:7px;transition:.4s}
 #field .events a:is([aria-current],:hover){color:white;transform:translateY(-5px)}.events a:is([aria-current],:hover) img{filter:none;outline:1px solid #fff}
 @media(max-width:950px){
 header nav{font-size:clamp(10px,2.5vw,14px)}
@@ -207,6 +207,45 @@ header nav{font-size:clamp(10px,2.5vw,14px)}
 }
 header .flex{margin-left:auto}.copy .source{font:14px Arial;border-bottom:1px solid;margin:16px 0 0}.copy{justify-content:safe center}.copy>*{flex-shrink:0}.albumbook,.folio{touch-action:pan-y}.turn a:hover{color:#ded5b2}.copy small{letter-spacing:.025em}
 @media(max-width:950px){header .flex{width:100%;justify-content:space-between;padding:6px 0}header nav{font-size:clamp(10px,2.9vw,15px)}.prints.p0{grid-template-rows:repeat(3,minmax(0,1fr))}}
+
+:root{--cream:#fcfaf6;--ink:#211e1c;--red:#95682f;--acid:#f4eadb;--gold:#93652a;--line:#cbbba6}
+body,header,#hero,#field,#works,#profile,#portfolio,#photography{background:#fcfaf6;color:var(--ink)}
+header{border-color:#dfd8cf}header nav a{position:relative}header nav a[data-active]{text-decoration:none;color:#785221}header nav a:after{content:'';position:absolute;inset:auto 0 -5px;height:1px;background:var(--gold);transform:scaleX(0);transition:.35s}header nav a:is(:hover,[data-active]):after{transform:scaleX(1)}
+#hero{background:linear-gradient(90deg,#a77a410b 1px,transparent 1px) 0 0/10vw 100%,#fcfaf6}
+.rings u{border-color:#b98a4d80}.enter:hover,.cvtop:hover{background:#93652a;color:white}#contact{background:#211e1c;color:#f8eddc}#contact a:hover{color:#e6bd84}
+#photography,#portfolio{background:linear-gradient(120deg,#fcfaf6,#eee6dc 70%,#f9f6f0)}
+#portfolio h2,#field h2,#photography h2{color:#1f1b19;letter-spacing:-.045em;font-size:clamp(34px,min(5vw,7svh),78px)}
+#portfolio h2 i,#field h2 i,#photography h2 i{-webkit-text-stroke:1px #342e29}
+#field .line,#portfolio .line,#photography .line{border-bottom:1px solid var(--line);padding-bottom:1.6vh;margin-bottom:1.4vh}
+.line>span{color:#74552f}.volumes a,#photography .tags a{color:#544e48}.volumes a:before{color:var(--gold)}
+.volumes a:is(:hover,[aria-current]),#photography .tags a:is(:hover,[aria-current]){color:#171412;border-bottom:2px solid var(--gold)}
+.readout.folio,.readout.albumbook{color:var(--ink);background:#fffefa;box-shadow:0 1px #c4b8aa,0 3px white,0 4px #c8bdae,0 6px white,0 7px #b6a692,0 18px 32px #59371926,0 4px 8px #442b1619;height:min(58svh,47vw);width:min(82vw,111svh)}
+.readout:after{background:linear-gradient(90deg,#49361a0c,transparent 4%,transparent 43%,#6b49220e 48%,#40280538 49.92%,#fff8 50.1%,#613d180e 52%,transparent 58%);pointer-events:none}
+.copy small,.albumbook small{color:#895d29}.prints{background:#f9f6f0}.p1{background:#201d1b}.p3{background:#481918}.p6{background:#222833}
+.albumbook .paper{display:grid;gap:12px;grid-template-rows:minmax(0,1fr);min-width:0}.albumbook .layout2{grid-template-rows:repeat(2,minmax(0,1fr))}
+.albumbook .paper figure{margin:0}.albumbook .paper button{display:block}.albumbook .paper img{object-position:center;object-fit:cover}
+.albumbook .paper small{bottom:1.4%;letter-spacing:.1em}.albumbook .paper:nth-child(2) small{left:auto;right:6%}
+.albumbook .paper figcaption{font:14px Georgia;padding:18px 10px 9px;background:linear-gradient(transparent,#160e0688)}
+.turn{display:flex;justify-content:center;align-items:center;gap:2vw;margin:2.5vh 0 0}.turn a{color:#514538;font:14px Arial;letter-spacing:0;padding:5px 0}
+.turn a[aria-label]{font:22px/1 Georgia;border-radius:50%;border:1px solid #b5a080;width:38px;height:38px;display:grid;place-items:center;padding:0;transition:.3s}
+.turn a:is(:hover,[aria-current]){color:#86581e;text-decoration:underline;text-underline-offset:6px}.turn a[aria-label]:hover{background:#211e1c;color:white;text-decoration:none}
+#field .events a{color:#433d37}#field .events a:is([aria-current],:hover){color:#815522}#field .events a:is([aria-current],:hover) img{outline:2px solid #af8143;outline-offset:2px}
+#field .events{gap:10px}#field .events a:before{background:#fffcf4ed;color:#2c251f;opacity:1}
+#field .events img{filter:none;transition:transform .4s}
+#field article{grid-template-columns:56% 1fr;gap:5%;min-height:49svh}.spot{background:transparent;display:flex;align-items:center;justify-content:center;gap:1vw;overflow:visible}.spot:before{display:none}
+.spot button{display:block;width:auto;min-width:0}.spot button,.spot img{height:49svh}.spot img{width:auto;max-width:100%;object-fit:contain}
+.spot .second{width:33%;align-self:flex-end;margin-bottom:2vh}.spot .second,.spot .second img{height:30svh}.spot .second img{object-fit:cover;width:100%}
+#field .aside{color:#251f1b}#field .aside .label,#field .aside a{color:#835d2f}.aside h3{margin:1.7vh 0}
+.thumbs{margin-top:1vh;gap:8px}.thumbs img{width:clamp(40px,4vw,65px)}.thumbs a[aria-current]{outline:1px solid var(--gold);outline-offset:3px}
+@media(max-width:950px){
+.readout.folio,.readout.albumbook{width:100%;height:auto}.readout.albumbook{height:min(52svh,99vw)}
+.albumbook .paper{gap:5px}.albumbook .paper figcaption{font-size:11px;padding:18px 5px 5px}
+.turn{gap:3vw}.turn a{font-size:12px}.turn a[aria-label]{width:30px;height:30px;font-size:18px;flex-shrink:0}
+#field article{min-height:0}.spot button,.spot img{height:28svh}.spot .second,.spot .second img{height:18svh}.spot{gap:8px}#field .events{gap:10px 5px}.aside h3{margin:6px 0}
+#photography .tags{justify-content:center;gap:4vw;margin:2vh 0 3vh}.volumes a,#photography .tags a{font-size:12px}
+}
+.n20 figure:first-child img{object-position:50% 80%}.n20 figure:last-child img{object-position:50% 27%}.spread6 .paper:nth-child(2) img{object-position:50% 25%}.albumbook.spread0 .paper:nth-child(2) img{object-position:44% 50%}
+@media(max-width:600px){.readout.albumbook{height:min(50svh,80vw)}.albumbook .paper figcaption{font-size:10px;line-height:1.2}.turn a:not([aria-label]){font-size:11px}.turn{gap:2.5vw}.turn a[aria-label]{flex:none}.volumes a{line-height:1.3}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -295,7 +334,9 @@ choices('.events',scenes.map(r=>r[0]),'field',i)
 document.querySelectorAll('.events a').forEach((a,k)=>a.insertAdjacentHTML('afterbegin','<img alt="" src="'+pic(scenes[k][3][0])+'">'))
 let [name,loc,desc,imgs,links]=scenes[i]
 $('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+t(name)+' '+(k+1)+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
-$('.spot').style.setProperty('--still','url("'+pic(imgs[j]||imgs[0])+'")')
+let other=imgs[(j+1)%imgs.length]
+if(imgs.length>1&&[0,4].includes(i))$('.spot').insertAdjacentHTML('beforeend',shot(other,t(name)).replace('<button','<button class=second'))
+$('.thumbs').children[j]?.setAttribute('aria-current','true')
 }
 const edit=[
 ['Arenas|电竞场景','How does a screen earn a place in esports? I compared three routes in my TCL research. A pro team puts the hardware in daily use, a game partnership makes image quality visible and a public tournament lets players try it themselves.|屏幕品牌如何让玩家感受到产品差异？我在 TCL 的研究里，把职业战队、游戏合作和大众赛事放在一起比较。战队看设备能否进入日常训练，游戏看画质差异能否被看见，大众赛事则看普通玩家有没有机会亲手体验。'],
@@ -309,9 +350,9 @@ const moon=i===3,game=i===1
 let rows=moon?['18:45  /  Victoria Park · Lanterns|18:45  /  维园赏灯','19:30  /  Walk to Tai Hang|19:30  /  步行至大坑','21:00  /  Stay or return to the park|21:00  /  留在大坑或回维园']:game?['T1  /  Fan matches with Faker|T1  /  Faker 粉丝对抗赛','Phantom Blade Zero  /  Picture tuning|影之刃零  /  游戏专属画质','G-League  /  Open competition|G-League  /  大众报名参赛']:['16 posts  /  +70% exposure|16 条图文  /  曝光提升 70%','5 memoranda  /  3 contracts|5 份备忘录  /  3 份合同','2 test events  /  20+ rounds|2 场测试赛  /  20 多轮测试']
 let art=moon?'<circle cx="358" cy="171" r="133" fill="#ffda91"/>'+Array.from({length:43},(_,j)=>'<path d="M-50 '+(135+j*4)+' C135 '+(410-j*2)+' 235 '+(12+j*5)+' 550 '+(268+j*3)+'" fill="none" stroke="#d67045" stroke-width="1.8"/>').join('')+
 '<g stroke="#ffe2a4" stroke-width="2"><path d="M98 0V184M160 0V112"/><ellipse cx="98" cy="141" rx="34" ry="42" fill="#ba3523"/><ellipse cx="160" cy="83" rx="21" ry="26" fill="#d85632"/></g>':
-game?Array.from({length:26},(_,j)=>'<path transform="translate('+j*7+' '+(-j*4)+')" d="M-42 311L87 161H208L77 311ZM117 311L246 161H365L236 311Z" stroke="#acf6c6" stroke-width="1.7" fill="#112720"/>').join(''):
+game?Array.from({length:26},(_,j)=>'<path transform="translate('+j*7+' '+(-j*4)+')" d="M-42 311L87 161H208L77 311ZM117 311L246 161H365L236 311Z" stroke="#edc587" stroke-width="1.7" fill="#201d1b"/>').join(''):
 Array.from({length:16},(_,j)=>'<g transform="translate('+(j*4)+' '+(-j*4)+')" fill="#222833" stroke="#99ceff" stroke-width="1.5"><rect x="86" y="131" width="280" height="170" rx="62"/><circle cx="165" cy="216" r="24"/><circle cx="287" cy="216" r="24"/></g>').join('')
-let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540" width="1000" height="1080"><rect width="500" height="540" fill="'+(moon?'#481918':game?'#112720':'#222833')+'"/>'+art+'<g fill="#fff9ec" font-family="Arial,sans-serif"><text x="28" y="357" font-size="32" letter-spacing="-1" font-weight="700">'+(moon?'MOONWALK':game?'BEYOND THE LOGO':'RACE CONTROL')+'</text>'+rows.map((r,j)=>'<path stroke="#ffffff66" d="M30 '+(378+j*48)+'H470"/><text x="30" y="'+(409+j*48)+'" font-size="18">0'+(j+1)+'　 '+t(r)+'</text>').join('')+'</g></svg>'
+let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540" width="1000" height="1080"><rect width="500" height="540" fill="'+(moon?'#481918':game?'#201d1b':'#222833')+'"/>'+art+'<g fill="#fff9ec" font-family="Arial,sans-serif"><text x="28" y="357" font-size="32" letter-spacing="-1" font-weight="700">'+(moon?'MOONWALK':game?'BEYOND THE LOGO':'RACE CONTROL')+'</text>'+rows.map((r,j)=>'<path stroke="#ffffff66" d="M30 '+(378+j*48)+'H470"/><text x="30" y="'+(409+j*48)+'" font-size="18">0'+(j+1)+'　 '+t(r)+'</text>').join('')+'</g></svg>'
 return '<button class=plate onclick="enlarge(this)"><img alt="'+t(pieces[i][2])+' · '+t('Portfolio edition|作品集重绘')+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></button>'
 }
 function exhibit(i){
@@ -322,15 +363,18 @@ let figures=custom?artwork(i):v[4].map((n,k)=>shot(n,t(v[5][k]))).join('')
 $('.exhibit').innerHTML='<div class="readout folio" data-index="'+i+'"><div class=copy><small>'+v[1]+'　/　'+h(i+1)+'</small><h3>'+t(v[2])+'</h3><p>'+t(v[3]).replace("点开下方原页，可以分别看两种口径。","")+'</p>'+(i===5?projects[4][4]:i===3?'<button class=source onclick="enlarge(this)">'+t('View original proposal|查看策划原稿')+' ↗<img hidden src="film/70.webp" alt="'+t('Event proposal|中秋活动策划原稿')+'"></button>':'')+'<small>'+note+'　⤢</small></div><div class="prints p'+i+'">'+figures+'</div></div>'
 leaf(old,i,$('#portfolio .readout'))
 }
-const spreads=[[55,47,49,48],[53,54,56,57],[46,51,52,45],[64,62,60,63],[58,59,61,50]]
+const spreads=[[55,47],[53,54,56,57],[46,45,52],[50,51,48,49],[64,62],[58,59,60],[61,63]]
+const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
 function wall(i){
-let old=$('#photography .readout')
-choices('#photography .tags',['Motion|瞬间','Coast|海岸','Light|光影','Hong Kong|香港随记','Portraits|人与景','All 20|全览'],'photography',i)
-let target=$('.album')
+let old=$('#photography .readout'),target=$('.album'),personal=i>=4&&i<7
+const link=(j,n,active)=>'<a href="#photography/'+j+'" '+(active?'aria-current="page"':'')+'>'+t(n)+'</a>'
+$('#photography .tags').innerHTML=link(0,'Behind the lens · 13|我拍的 · 13',i<4)+link(4,'In the frame · 07|镜头里的我 · 07',personal)+link(7,'All · 20|全览 · 20',i===7)
 function frame(n){let r=diary.find(x=>x[3][0]===n);return '<figure>'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
-if(i===5){target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
-let a=spreads[i]
-target.innerHTML='<div class="readout albumbook" data-index="'+i+'"><div class=fullprint>'+frame(a[0])+'<small>EMMA TENG　 /　'+h(i*2+1)+'</small></div><div class=contactprint>'+a.slice(1).map(frame).join('')+'<small>'+h(i*2+2)+'　 /　 10</small></div></div><div class=turn><a href="#photography/'+((i+4)%5)+'" aria-label="Previous">←</a> '+h(i+1)+' / 05 <a href="#photography/'+((i+1)%5)+'" aria-label="Next">→</a></div>'
+if(i===7){target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
+let a=spreads[i],base=personal?4:0,count=personal?3:4
+let half=(arr,k)=>'<div class="paper layout'+arr.length+'">'+arr.map(frame).join('')+'<small>'+h((i-base)*2+k)+'　 /　'+h(count*2)+'</small></div>'
+let cut=a.length===4?2:1
+target.innerHTML='<div class="readout albumbook spread'+i+'" data-index="'+i+'">'+half(a.slice(0,cut),1)+half(a.slice(cut),2)+'</div><div class=turn><a href="#photography/'+((i+6)%7)+'" aria-label="Previous">←</a>'+chapters.map((c,j)=>j>=base&&j<base+count?link(j,c,j===i):'').join('')+'<a href="#photography/'+((i+1)%7)+'" aria-label="Next">→</a></div>'
 leaf(old,i,$('.albumbook'))
 }
 let startX
@@ -339,7 +383,7 @@ main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouc
 function turnBook(d){
 let b=$('main>section:not([hidden]) .readout')
 if(!b||box.open)return
-let album=b.classList.contains('albumbook'),n=album?5:7
+let album=b.classList.contains('albumbook'),n=album?spreads.length:7
 location.hash=(album?'photography/':'portfolio/')+((+b.dataset.index+d+n)%n)
 }
 document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&!e.altKey&&!e.metaKey)turnBook(e.key==='ArrowRight'?1:-1)})
@@ -416,7 +460,7 @@ function translatePage(){pos=0;zh=!zh;localStorage.lang=+zh;document.documentEle
 function route(){
 let [id,n,m]=location.hash.slice(1).split('/'),i=Number(n)||0
 if(id==='experience'){id='works';i=[1,0,3,4][i]||0}
-if(id==='life'||id==='racing'){i=id==='life'?3:0;id='photography'}
+if(id==='life'||id==='racing'){i=id==='life'?4:0;id='photography'}
 let sub=['skills','research','recognition'].includes(id)?id:id==='profile'&&n==='1'?'skills':''
 if(sub)id='profile'
 if(!nav.some(a=>a[0]===id))id='hero'
@@ -424,7 +468,7 @@ for(let el of main.children)el.hidden=el.id!==id
 document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+id))
 if(id==='portfolio')exhibit(pieces[i]?i:0)
 if(id==='field')stage(scenes[i]?i:0,Number(m)||0)
-if(id==='photography')wall(i>=0&&i<=5&&Number.isInteger(i)?i:5)
+if(id==='photography')wall(i>=0&&i<=7&&Number.isInteger(i)?i:7)
 if(id==='works'){
 if(!projects[i])i=0
 choices('#works .tags',projects.map(r=>r[0]),'works',i)
