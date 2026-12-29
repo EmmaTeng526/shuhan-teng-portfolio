@@ -341,7 +341,7 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 #hero:has(.proof a:nth-child(1):is(:hover,:focus-visible)) .bot{opacity:1;transform:none}#hero:has(.proof a:nth-child(2):is(:hover,:focus-visible)) .podium{opacity:1;transform:none}#hero:has(.proof a:nth-child(3):is(:hover,:focus-visible)) .live{opacity:1;transform:none}
 .sketch svg,.sketch .emmaArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;overflow:visible}
 .sketch .emmaArt{transform-origin:50% 90%;transform:rotate(calc(var(--x,0)*4deg)) rotateY(calc(var(--x,0)*16deg)) translateY(calc(var(--y,0)*4px));transition:transform .3s ease-out;filter:drop-shadow(0 6px 4px #582c1312)}
-#photography .albumbook figure.portrait{grid-template-rows:minmax(0,1fr)}
+#photography .albumbook figure.diaryPerson{grid-template-rows:minmax(0,1fr)}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -526,7 +526,7 @@ function wall(i){
 let old=$('#photography .readout'),target=$('.album'),personal=i>=4&&i<7
 const link=(j,n,active)=>'<a href="#photography/'+j+'" '+(active?'aria-current="page"':'')+'>'+t(n)+'</a>'
 $('#photography .tags').innerHTML=link(0,'Behind the lens · 13|我拍的 · 13',i<4)+link(4,'In the frame · 07|镜头里的我 · 07',personal)+link(7,'All · 20|全览 · 20',i===7)
-function frame(n){let r=diary.find(x=>x[3][0]===n);if(n>=58&&n<=64)return '<figure class="portrait">'+shot(n,t(r[0])).replace('<button','<button data-portrait')+'</figure>';return '<figure class="'+(n===49?'dog':'')+'">'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
+function frame(n){let r=diary.find(x=>x[3][0]===n);if(n>=58&&n<=64)return '<figure class="diaryPerson">'+shot(n,t(r[0])).replace('<button','<button data-portrait')+'</figure>';return '<figure class="'+(n===49?'dog':'')+'">'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
 if(i===7){target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
 let a=spreads[i],base=personal?4:0,count=personal?3:4
 let half=(arr,k)=>'<div class="paper layout'+arr.length+'">'+arr.map(frame).join('')+'<small>'+h((i-base)*2+k)+'　 /　'+h(count*2)+'</small></div>'
