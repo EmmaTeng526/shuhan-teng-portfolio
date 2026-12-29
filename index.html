@@ -246,6 +246,54 @@ header{border-color:#dfd8cf}header nav a{position:relative}header nav a[data-act
 }
 .n20 figure:first-child img{object-position:50% 80%}.n20 figure:last-child img{object-position:50% 27%}.spread6 .paper:nth-child(2) img{object-position:50% 25%}.albumbook.spread0 .paper:nth-child(2) img{object-position:44% 50%}
 @media(max-width:600px){.readout.albumbook{height:min(50svh,80vw)}.albumbook .paper figcaption{font-size:10px;line-height:1.2}.turn a:not([aria-label]){font-size:11px}.turn{gap:2.5vw}.turn a[aria-label]{flex:none}.volumes a{line-height:1.3}}
+
+:root{scroll-padding-top:72px}
+main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72px)}
+#works{padding:6vh 5vw 8vh;background:#f3efe7}
+.featuretitle{display:flex;align-items:baseline;gap:2vw;margin-bottom:4vh}.featuretitle h2,.galleryTitle{font:900 min(7.3vw,12vh)/.92 Arial;letter-spacing:-.075em;text-transform:uppercase}
+.featuretitle i,.galleryTitle i{font:italic normal .8em Georgia;letter-spacing:-.065em;text-transform:none}
+.kicker,.casebar,.casebody small{font:12px/1.6 monospace;letter-spacing:.07em}
+.careers{display:grid;grid-template-columns:37% 1fr;gap:6vw}.roster a{display:grid;grid-template-columns:10% 1fr 8%;align-items:center;border-top:1px solid #c5bba8;padding:2vh 1vw;transition:.4s}
+.roster strong{font-size:clamp(19px,2.1vw,45px);letter-spacing:-.04em}.roster span{grid-column:2;font-size:clamp(13px,1vw,19px)}.roster em{grid-column:3;grid-row:1/3;font-style:normal}.roster a:hover,.roster [aria-current]{background:#211f1e;color:#fff8e9;padding-left:2vw}.roster small{color:#aa8754}
+.record h3{font:normal clamp(30px,3.3vw,72px)/1.12 Georgia;margin:15px 0;letter-spacing:-.04em}.account{font-size:clamp(15px,1.14vw,21px);line-height:1.7;margin:1vh 0}
+.results{display:flex;gap:3%;margin:3vh 0;border-block:1px solid #b59b73;padding:2vh 0}
+.results div{flex:1;display:grid;align-content:start;animation:unfold .69s calc(var(--n)*90ms) both}
+.results b{font:normal clamp(30px,4.1vw,84px)/1 Georgia;letter-spacing:-.06em;color:#865c2b}.results span{font-size:14px;margin-top:5px}
+.prooflinks,.casecopy a{display:flex;gap:12px;flex-wrap:wrap;margin-top:2vh}.prooflinks a,.prooflinks button,.casecopy a,.casecopy button{border-bottom:1px solid #ad946e;font-size:15px;width:fit-content;padding:5px 0}
+.steps{width:100%}.steps i{display:inline-block;margin:3px;width:8%;height:12px;background:#a37c45}
+#portfolio{background:#fffdf8;padding:0;isolation:isolate}
+.gallery{background:radial-gradient(ellipse at 50% 90%,#514334,transparent 60%),#201e1d;color:#fffaf2;min-height:calc(100svh - 72px);text-align:center;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:5vh 0;position:relative}
+.galleryTitle{font-size:min(8.5vw,11svh);margin:2vh 0 0}.galleryTitle span{color:transparent;-webkit-text-stroke:1px #f8eee0}
+.fan{position:relative;height:min(35vw,46svh);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;--size:min(22vw,30svh);--space:min(13vw,20vh)}
+.fan a{position:absolute;left:50%;top:50%;width:var(--size);margin-left:calc(-.5 * var(--size));margin-top:calc(-.7 * var(--size));transform:translate3d(calc(var(--d)*var(--space)),calc(var(--a)*-1.4vh),calc(var(--a)*-145px)) rotateY(calc(var(--d)*-10deg)) rotateZ(calc(var(--d)*3deg));transition:transform .78s cubic-bezier(.23,.79,.12,1);border-radius:9px;box-shadow:0 15px 38px #09050166}
+.fan svg{display:block;width:100%;border-radius:inherit;transition:.45s;pointer-events:none}.fan a:hover svg,.fan a:focus-visible svg{transform:translateY(-8%) rotate(-2deg);box-shadow:0 12px 40px #15110ec9}
+.fan a[data-front] svg{view-transition-name:jacket}.caseview:not(:empty) .showcase{view-transition-name:jacket}
+::view-transition-group(jacket){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,.8,.27,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+.fanControls{display:flex;align-items:center;justify-content:center;gap:3vw}.fanControls button{width:46px;height:46px;border-radius:50%;border:1px solid #f2e7d280;font-size:22px}.gallery :is(a,button):hover{color:#f7d39e}.focusTitle{min-width:16em}
+.expanded .gallery{display:none}.caseview:not(:empty){padding:4vh 6vw 6vh;min-height:78vh}
+.casebar{display:flex;justify-content:space-between;border-block:1px solid var(--line);padding:15px 0}.casebody{display:grid;grid-template-columns:43% 51%;gap:6%;align-items:center;margin-top:5vh}
+#portfolio .casecopy h2{font:normal clamp(38px,5vw,90px)/1.05 Georgia;letter-spacing:-.055em;text-transform:none;margin-bottom:3vh}.casecopy p,.casecopy dd{font-size:clamp(15px,1.15vw,21px)}.casecopy dt{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-weight:bold;color:#875f2a}.casecopy dd{margin:4px 0}
+.showcase{display:grid;gap:10px;justify-items:center}.showcase img{width:100%;height:auto;max-height:58vh;object-fit:contain}.showcase button{cursor:zoom-in;transition:.45s}.showcase button:hover{scale:1.025}.sample0{grid-template-columns:1fr 1fr}.sample0 button:last-child{grid-column:span 2}.sample5 img{max-height:29vh}
+#field,#photography{padding-block:5vh}
+#photography figure.dog img,#photography figure.dog:hover img{object-fit:contain!important;scale:1!important;background:#f5f0e8}
+#photography .dog figcaption{position:static;background:none;color:#40372b;padding:0;text-align:center;font:12px/20px Arial}.paper .dog button{height:calc(100% - 20px)}
+@keyframes unfold{from{opacity:0;transform:translateY(25px);clip-path:inset(0 0 100%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes gather{from{translate:0 36%;opacity:0;rotate:calc(var(--d)*-12deg)}to{translate:0 0;opacity:1;rotate:0deg}}
+@media(prefers-reduced-motion:no-preference){
+.revealed .fan a{animation:gather .85s calc(var(--a)*75ms) backwards}
+.revealed .featuretitle,.revealed>.line,.record h3,.record .account,.casecopy{animation:unfold .65s both}
+}
+@media(max-width:950px){
+:root{scroll-padding-top:76px}
+#works,#field,#photography{padding-block:4vh}.careers,.casebody{display:block}.featuretitle{margin-bottom:2vh}.featuretitle h2{font-size:9vw}
+.roster{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:3vh}.roster a,.roster a:hover,.roster a[aria-current]{display:block;padding:6px 9px;border:1px solid #bfb4a4}.roster strong{font-size:14px}.roster span,.roster em,.roster small{display:none}
+.results b{font-size:7.3vw}.results span{font-size:12px}.results{margin:2vh 0}.gallery{min-height:0;padding:8vh 0}.galleryTitle{font-size:10vw}.fan{--size:min(51vw,37svh);--space:32vw;height:min(90vw,65svh)}.focusTitle{font-size:14px;min-width:0}.fanControls{gap:15px}.fanControls button{width:36px;height:36px}.casebody{margin-top:3vh}.showcase{margin-top:3vh}.casebar{font-size:10px}.casecopy h2{overflow-wrap:anywhere}
+}
+.roster img{display:none}.fan a svg text:last-child{paint-order:stroke;stroke:#0002;stroke-width:1px}
+@media(min-width:951px){.roster a{grid-template-columns:7% 22% 1fr 6%;column-gap:1%}.roster img{display:block;grid-column:2;grid-row:1/3;width:86%;height:clamp(50px,5vw,83px);object-fit:cover;transition:transform .4s}.roster a:hover img{transform:rotate(-5deg) scale(1.14)}.roster span{grid-column:3}.roster em{grid-column:4}.roster strong{font-size:clamp(18px,1.75vw,40px)}}
+.albumbook .paper.layout3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.layout3 figure:first-child{grid-column:span 2}
+#photography .paper .dog img{background:#fffefa}.albumbook .spread3 .dog img{object-fit:contain}
+@media(max-width:600px){.albumbook .paper.layout3{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}.layout3 figure:first-child{grid-column:auto}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -355,13 +403,68 @@ Array.from({length:16},(_,j)=>'<g transform="translate('+(j*4)+' '+(-j*4)+')" fi
 let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540" width="1000" height="1080"><rect width="500" height="540" fill="'+(moon?'#481918':game?'#201d1b':'#222833')+'"/>'+art+'<g fill="#fff9ec" font-family="Arial,sans-serif"><text x="28" y="357" font-size="32" letter-spacing="-1" font-weight="700">'+(moon?'MOONWALK':game?'BEYOND THE LOGO':'RACE CONTROL')+'</text>'+rows.map((r,j)=>'<path stroke="#ffffff66" d="M30 '+(378+j*48)+'H470"/><text x="30" y="'+(409+j*48)+'" font-size="18">0'+(j+1)+'　 '+t(r)+'</text>').join('')+'</g></svg>'
 return '<button class=plate onclick="enlarge(this)"><img alt="'+t(pieces[i][2])+' · '+t('Portfolio edition|作品集重绘')+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></button>'
 }
-function exhibit(i){
-let old=$('#portfolio .readout'),v=pieces[i],custom=[1,3,6].includes(i)
-choices('.volumes',pieces.map(x=>x[2]),'portfolio',i)
-let note=custom?t(['','Case comparison · redrawn|案例对照 · 根据研究稿重绘','','Event route · redrawn|策划动线 · 根据原方案重绘','','','My project recap · redrawn|个人项目复盘 · 根据工作记录重绘'][i]):t(['Research slides|研究原页','','Research slides|研究原页','','Work record|工作记录','On screen|出镜作品'][i])
-let figures=custom?artwork(i):v[4].map((n,k)=>shot(n,t(v[5][k]))).join('')
-$('.exhibit').innerHTML='<div class="readout folio" data-index="'+i+'"><div class=copy><small>'+v[1]+'　/　'+h(i+1)+'</small><h3>'+t(v[2])+'</h3><p>'+t(v[3]).replace("点开下方原页，可以分别看两种口径。","")+'</p>'+(i===5?projects[4][4]:i===3?'<button class=source onclick="enlarge(this)">'+t('View original proposal|查看策划原稿')+' ↗<img hidden src="film/70.webp" alt="'+t('Event proposal|中秋活动策划原稿')+'"></button>':'')+'<small>'+note+'　⤢</small></div><div class="prints p'+i+'">'+figures+'</div></div>'
-leaf(old,i,$('#portfolio .readout'))
+const careers=[
+[['70%','More exposure|内容曝光提升'],['16','Posts planned|海内外图文'],['20+','Test rounds|赛前测试轮次']],
+[['3','Summer Games|届夏奥数据'],['4','Sports in focus|个新锐项目'],['8','Markets compared|个市场奖牌对比']],
+[['100K+','Viewers reached|累计触达'],['25%','Paid conversion lift|付费转化率提升'],['23%','Monthly diamond growth|月度钻石量增长']],
+[['4 → 3','Weeks to onboard|平均入驻周期（周）'],['7 → 5','Process steps|入驻步骤'],['2 / 3','Proposals adopted|拓展建议获采纳']],
+[['2','Short films presented|支英文短片出镜'],['10+','Bilingual campaigns|场双语传播活动']]]
+const names=['Ant Group|蚂蚁集团','TCL','TikTok US|TikTok 美区','LianLian Global|连连支付','HZICC']
+const heads=['Robotics, from launch to rehearsal|一场机器人比赛的台前幕后','Which sports travel best?|哪些项目值得区域团队投入？','Beyond the view count|直播间里，谁留下来付费？','One week faster|帮欧洲商户省下一周','A city through its objects|让海外观众从文物认识杭州']
+function metrics(i){return '<div class=results>'+careers[i].map(([x,y],j)=>'<div style="--n:'+j+'"><b>'+x+'</b><span>'+t(y)+'</span></div>').join('')+'</div>'}
+function job(i){
+let r=projects[i],links=[[6],[0,1,2],[4],[],[5]][i]
+$('.roster').innerHTML=names.map((n,j)=>'<a href="#works/'+j+'" '+(j===i?'aria-current="page"':'')+'><small>'+h(j+1)+'</small><img alt="" '+(j===3?'onerror="llError(this)"':'')+' src="'+pic(projects[j][3][0])+'"><strong>'+t(n)+'</strong><span>'+t(summary[j])+'</span><em>↗</em></a>').join('')
+$('.record').innerHTML='<div class=kicker>'+t(r[1])+'</div><h3>'+t(heads[i])+'</h3>'+metrics(i)+'<div class=account>'+t(r[2]).replace(/<b>[^<]*[?？]<\/b>/,'').replace(/<br><br>/g,'</div><div class=account>')+'</div><div class=prooflinks>'+links.map(j=>'<a href="#portfolio/'+j+'">'+t(pieces[j][2])+' ↗</a>').join('')+(i===3?'<button onclick="this.nextElementSibling.hidden=!this.nextElementSibling">'+t('See process comparison|查看流程对比')+' ＋</button><div class=steps hidden>'+[7,5].map((k,j)=>'<div>'+[4,3][j]+t(' weeks| 周')+' '+('<i></i>'.repeat(k))+'</div>').join('')+'</div>':'')+'</div>'
+}
+let center=3
+function coverArt(i){
+let shapes='',tone=['#b83218','#13111e','#f4cf45','#932637','#f5b5c7','#132d4a','#e2e1db'][i],ink=['#fff2d5','#f399dc','#1b1924','#ffd586','#251622','#fcf1da','#211f1d'][i]
+if(i===0)for(let j=0;j<9;j++)shapes+='<rect x="'+(-165+j*12)+'" y="'+(62+j*12)+'" width="'+(440-j*24)+'" height="'+(340-j*24)+'" rx="150" stroke-width="4" transform="rotate(-38 150 210)"/>'
+if(i===1)for(let j=0;j<26;j++)shapes+='<path d="M-15 '+(122+j*5)+'L105 '+(265-j*3)+'L195 '+(88+j*4)+'L333 '+(205+j*3)+'" stroke-width="2"/>'
+if(i===2){for(let k=0;k<13;k++){let pts=Array.from({length:5},(_,j)=>[150+Math.cos(j*1.257-1.57)*(130-k*8),187+Math.sin(j*1.257-1.57)*(130-k*8)].join(',')).join(' ');shapes+='<polygon points="'+pts+'" stroke-width="2"/>'}}
+if(i===3){shapes='<circle cx="176" cy="180" r="102" fill="#ffd593"/>';for(let j=0;j<38;j++)shapes+='<path stroke="#e97743" stroke-width="1.6" d="M-20 '+(201+j*4)+'Q64 '+(131+j*3)+' 129 '+(206+j*3)+'T330 '+(133+j*4)+'"/>'}
+if(i===4)for(let j=0;j<36;j++){let v=8+Math.abs(90*Math.sin(j*.36)*Math.cos(j*.13));shapes+='<path stroke-width="5" d="M'+(10+j*8)+' '+(200-v)+'v'+v*2+'"/>'}
+if(i===5)shapes='<image href="'+pic(42)+'" width="300" height="420" preserveAspectRatio="xMidYMid slice"/><rect width="300" height="420" fill="#100b0680"/>'
+if(i===6)for(let j=0;j<15;j++)shapes+='<g transform="translate('+j*4+' '+(-j*5)+')"><rect x="20" y="158" width="207" height="137" rx="50" fill="'+tone+'"/><circle cx="83" cy="226" r="18"/><circle cx="162" cy="226" r="18"/></g>'
+return '<svg aria-hidden="true" viewBox="0 0 300 420" style="background:'+tone+';color:'+(ink)+'"><g fill="none" stroke="'+ink+'">'+shapes+'</g><g fill="currentColor" font-family="Arial"><text x="18" y="34" font-size="14" letter-spacing="2">'+pieces[i][1]+'</text><text x="16" y="358" font-weight="900" font-size="'+[72,67,60,56,70,60,60][i]+'" letter-spacing="-3">'+['LA28','PLAY','TEAM','MOON','LIVE','吴越','ROBOT'][i]+'</text><text x="19" y="394" font-size="17">'+t(pieces[i][2])+'</text></g></svg>'
+}
+function fan(){
+let row=$('.fan')
+row.innerHTML=pieces.map((x,j)=>'<a aria-label="'+t(x[2])+'" href="#portfolio/'+j+'">'+coverArt(j)+'</a>').join('')
+setCenter(center)
+let origin=null,last=0
+row.onpointerdown=e=>{origin=e.clientX;last=0}
+row.onpointermove=e=>{if(origin===null||!e.buttons)return
+let k=Math.trunc((origin-e.clientX)/Math.min(115,innerWidth*.2))
+if(k!==last){row.setPointerCapture(e.pointerId);setCenter(center+k-last);last=k}}
+row.onpointerup=row.onpointercancel=()=>{origin=null}
+row.onclick=e=>{if(last){e.preventDefault();last=0}}
+row.ondragstart=e=>e.preventDefault()
+}
+function setCenter(i){
+center=(i+70)%7
+Array.from($('.fan').children).forEach((el,j)=>{
+let d=(j-center+10)%7-3
+el.style.setProperty('--d',d);el.style.setProperty('--a',Math.abs(d));el.style.zIndex=10-Math.abs(d);el.toggleAttribute('data-front',!d)})
+$('.focusTitle').innerHTML='<a href="#portfolio/'+center+'">'+h(center+1)+' / 07　 '+t(pieces[center][2])+' ↗</a>'
+}
+const analysisRows=[
+['Medals|看赛绩','Which markets consistently win? Compare three editions using the same scale.|统一三届夏奥的统计口径，对照各市场稳定夺牌的项目。','Attention|看关注','Compare the medal chart with spectator interest before picking a sport.|用项目热度矩阵交叉看，区分夺牌优势和观众兴趣。'],
+['Professional teams|职业战队','Faker’s fan matches put players on the same stage as professionals.|Faker 粉丝对抗赛让观众从看比赛转为与职业选手同场竞技。','Open tournaments|大众赛事','Open entry in G-League puts the display in the hands of players.|G-League 开放报名，让普通玩家在真实对战中体验大屏与延迟表现。'],
+['First pass|市场初筛','Start with the sports people follow locally, then compare athletes within that audience.|先找出当地观众持续关注的项目，再圈定运动员研究范围。','Second pass|人物复核','Read recent results alongside public sentiment and regional relevance.|把近期赛绩、区域影响力与舆情放在同一页，便于跨区团队对照。'],
+['18:45 → 19:30','Meet at Tin Hau A2, visit the lanterns and allow 15 minutes to reach Tai Hang.|天后站 A2 集合后结伴逛维园，预留约 15 分钟步行到大坑。','21:00','Stay for the dragon or return to the park. Group leaders coordinate the split.|留在大坑跟随火龙，或回维园赏月。分流前由组长确认去向。'],
+['Acquisition|先看获客','Compare views, new followers and time slots across seven creators.|横向对比 7 位主播各时段的观看与涨粉，拆解开播时间和选题影响。','Conversion|再看付费','Compare engagement with gifts before redesigning audience prompts.|把互动与钻石量放在一起看，找出有人看、少人送礼的场次，再调整互动设计。'],
+['01　Wuyue|01　吴越往事','The first film gives viewers the history behind the drama.|第一支从剧集背后的吴越历史讲起，给海外观众补足故事背景。','02　Yijin|02　衣锦城','The second starts with an object inside Yijin City Museum.|第二支把镜头移到衣锦城博物馆，从具体文物讲到当时的生活。'],
+['Commerce|赛事商城','Five memoranda and three contracts tracked across finance, tax and legal review.|跟进 5 份备忘录和 3 份合同，协调财务、税务与法务审核。','Rehearsals|赛前联调','Two test events, over 20 rounds and three issues reported to the technical team.|参与两场线下测试赛，经过 20 多轮测试，记录并反馈 3 项环境和运行问题。']]
+function caseView(i){
+let section=$('#portfolio'),detail=$('.caseview'),open=Number.isInteger(i)&&!!pieces[i]
+section.classList.toggle('expanded',open)
+if(!open){detail.innerHTML='';return}
+setCenter(i)
+let v=pieces[i],a=analysisRows[i],visual=[1,3,6].includes(i)?artwork(i):v[4].map((n,j)=>shot(n,t(v[5][j]))).join('')
+let note=t(['Original charts|研究图表原页','Adapted from my research|根据电竞研究重绘','Market analysis · original slide|市场研究原页','Route study · redrawn|方案动线重绘','Creator operations · work record|主播运营工作记录','Film stills|出镜画面','Personal project recap|个人工作复盘重绘'][i])
+detail.innerHTML='<div class=casebar><a href="#portfolio">↖ '+t('All projects|全部作品')+'</a><span>'+v[1]+'　/　'+h(i+1)+'</span><a href="#works/'+[1,1,1,1,2,4,0][i]+'" '+(i===3?'hidden':'')+'>'+t('Experience|相关经历')+' ↗</a></div><div class=casebody><div class=casecopy><h2>'+t(v[2])+'</h2><p>'+t(v[3]).replace('点开下方原页，可以分别看两种口径。','')+'</p><dl>'+[0,2].map(j=>'<dt>'+t(a[j])+'</dt><dd>'+t(a[j+1])+'</dd>').join('')+'</dl>'+(i===5?projects[4][4]:i===3?'<button onclick="enlarge(this)">'+t('View proposal|查看策划原稿')+' ↗<img hidden src="film/70.webp" alt="HKSU"></button>':'')+'</div><div><div class="showcase sample'+i+'">'+visual+'</div><small>'+note+'　 /　'+t('Click to zoom|点击放大')+'</small></div></div>'
 }
 const spreads=[[55,47],[53,54,56,57],[46,45,52],[50,51,48,49],[64,62],[58,59,60],[61,63]]
 const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
@@ -369,11 +472,11 @@ function wall(i){
 let old=$('#photography .readout'),target=$('.album'),personal=i>=4&&i<7
 const link=(j,n,active)=>'<a href="#photography/'+j+'" '+(active?'aria-current="page"':'')+'>'+t(n)+'</a>'
 $('#photography .tags').innerHTML=link(0,'Behind the lens · 13|我拍的 · 13',i<4)+link(4,'In the frame · 07|镜头里的我 · 07',personal)+link(7,'All · 20|全览 · 20',i===7)
-function frame(n){let r=diary.find(x=>x[3][0]===n);return '<figure>'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
+function frame(n){let r=diary.find(x=>x[3][0]===n);return '<figure class="'+(n===49?'dog':'')+'">'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
 if(i===7){target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
 let a=spreads[i],base=personal?4:0,count=personal?3:4
 let half=(arr,k)=>'<div class="paper layout'+arr.length+'">'+arr.map(frame).join('')+'<small>'+h((i-base)*2+k)+'　 /　'+h(count*2)+'</small></div>'
-let cut=a.length===4?2:1
+let cut=i===3?3:a.length===4?2:1
 target.innerHTML='<div class="readout albumbook spread'+i+'" data-index="'+i+'">'+half(a.slice(0,cut),1)+half(a.slice(cut),2)+'</div><div class=turn><a href="#photography/'+((i+6)%7)+'" aria-label="Previous">←</a>'+chapters.map((c,j)=>j>=base&&j<base+count?link(j,c,j===i):'').join('')+'<a href="#photography/'+((i+1)%7)+'" aria-label="Next">→</a></div>'
 leaf(old,i,$('.albumbook'))
 }
@@ -381,7 +484,10 @@ let startX
 main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.folio')?e.touches[0].clientX:null},{passive:true})
 main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>55)turnBook(Math.sign(d))}startX=null},{passive:true})
 function turnBook(d){
-let b=$('main>section:not([hidden]) .readout')
+if(box.open)return
+if(main.dataset.scene==='portfolio'&&!$('#portfolio').classList.contains('expanded')){setCenter(center+d);return}
+if(main.dataset.scene!=='photography')return
+let b=$('.albumbook')
 if(!b||box.open)return
 let album=b.classList.contains('albumbook'),n=album?spreads.length:7
 location.hash=(album?'photography/':'portfolio/')+((+b.dataset.index+d+n)%n)
@@ -403,8 +509,8 @@ ${[21,58,14].map(n=>'<img draggable=false alt="Emma Teng" src="'+pic(n)+'">').jo
 <svg viewBox="0 0 260 95" aria-hidden="true"><path pathLength="1" d="M88 19 C111 -8 37 19 34 36 Q30 44 67 35 C10 52 0 91 80 56 L95 38 L78 65 Q117 25 106 46 L99 60 Q138 25 126 50 Q106 82 153 36 L137 60 Q176 18 160 53 Q200 16 181 48 Q166 75 200 44 Q215 26 221 36 C216 21 188 53 198 54 Q204 57 224 33 Q203 66 253 34 M53 83 Q138 60 235 60"/></svg>
 </button></div><button class=nextpic onclick="shuffle()">01 / 05　${t('Shuffle photos|换张照片')}　↻</button></div>
 <div class=jumps>${projects.map((r,i)=>'<a href="#works/'+i+'"><sup>0'+(i+1)+'</sup> '+t(r[0])+' ↗</a>').join('')}</div></div>
-<section class=work id=works>${title(0,'Experience|实习经历','Choose a company|选择公司查看项目')}<div class=tags></div><div class=job></div></section>
-<section class=studio id=portfolio>${title(0,'Selected <i>work</i>|作品集','Select a project · Zoom in ↗|选项目 · 点击内页放大 ↗')}<div class=volumes></div><div class=exhibit aria-live=polite></div></section>
+<section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
+<section class=studio id=portfolio><div class=gallery><small class=kicker>${t('07 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|七个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','12 assignments · Pick a scene|12 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 滑动翻页或使用 ← →')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
@@ -415,7 +521,7 @@ ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究与论文'],[6,'Ho
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 let turning=false,dx=null
 main.addEventListener('pointermove',e=>{
-if(still.matches||e.pointerType!=='mouse'||$('#hero').hidden)return
+if(still.matches||e.pointerType!=='mouse'||main.dataset.scene!=='hero')return
 let g=$('.galaxy')
 g.style.setProperty('--rx',(e.clientX/innerWidth-.5)*22+'deg')
 g.style.setProperty('--ry',(.5-e.clientY/innerHeight)*17+'deg')
@@ -456,33 +562,50 @@ face.append(page);flip.append(face)
 sheet.inert=true
 flip.animate([{transform:'rotateY(0)'},{transform:'rotateY('+(-180*dir)+'deg)'}],{duration:670,easing:'cubic-bezier(.36,.06,.15,1)',fill:'both'}).onfinish=()=>sheet.remove()
 }
-function translatePage(){pos=0;zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';paint();route()}
-function route(){
-let [id,n,m]=location.hash.slice(1).split('/'),i=Number(n)||0
+function translatePage(){if(main.dataset.scene&&main.dataset.scene!==location.hash.slice(1).split('/')[0])history.replaceState(null,'','#'+main.dataset.scene);pos=0;zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';init()}
+const reduced=()=>still.matches
+let watcher
+function navigate(id,n,m){
+let i=Number(n)||0
 if(id==='experience'){id='works';i=[1,0,3,4][i]||0}
 if(id==='life'||id==='racing'){i=id==='life'?4:0;id='photography'}
 let sub=['skills','research','recognition'].includes(id)?id:id==='profile'&&n==='1'?'skills':''
 if(sub)id='profile'
 if(!nav.some(a=>a[0]===id))id='hero'
-for(let el of main.children)el.hidden=el.id!==id
-document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+id))
-if(id==='portfolio')exhibit(pieces[i]?i:0)
+if(id==='portfolio')caseView(n==null?-1:i)
+if(id==='works')job(projects[i]?i:0)
 if(id==='field')stage(scenes[i]?i:0,Number(m)||0)
-if(id==='photography')wall(i>=0&&i<=7&&Number.isInteger(i)?i:7)
-if(id==='works'){
-if(!projects[i])i=0
-choices('#works .tags',projects.map(r=>r[0]),'works',i)
-let r=projects[i]
-$('.job').innerHTML='<div class=visual>'+light(r[3],t(r[0]))+'</div><div><small class=label>'+t(r[1])+'</small><h3>'+t(summary[i])+'</h3><p>'+t(r[2])+'</p>'+(r[4]||'')+'</div>'
-}
+if(id==='photography')wall(spreads[i]?i:7)
 if(sub)document.getElementById(sub).open=true
-document.querySelectorAll('.mosaic figure').forEach((el,j)=>el.style.setProperty('--j',j%6))
-if(!still.matches&&main.dataset.scene!==id){
-let pane=document.getElementById(id)
-pane.animate([{opacity:.4,clipPath:'inset(0 0 14% 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:460,easing:'cubic-bezier(.18,.8,.3,1)'})
+let dest=document.getElementById(sub||id)
+if(!sub&&Math.abs(dest.getBoundingClientRect().top-$('header').offsetHeight)<12)return
+dest.scrollIntoView({block:'start',behavior:reduced()||!main.dataset.ready?'instant':'smooth'})
 }
+function route(){navigate(...location.hash.slice(1).split('/'))}
+function init(){
+paint();fan();job(0);stage(0,0);wall(0)
+watcher?.disconnect()
+watcher=new IntersectionObserver(entries=>entries.forEach(e=>{
+if(!e.isIntersecting)return
+let id=e.target.id
 main.dataset.scene=id
-window.scrollTo(0,0)
+document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+id))
+e.target.classList.add('revealed')
+}),{rootMargin:'-26% 0px -40% 0px'})
+for(let el of main.children)watcher.observe(el)
+delete main.dataset.ready
+route();main.dataset.ready='1'
 }
-onhashchange=route;document.documentElement.lang=zh?'zh':'en';paint();route()
+document.addEventListener('click',e=>{
+let a=e.target.closest('a[href^="#"]')
+if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return
+e.preventDefault()
+if(location.hash!==a.hash)history.pushState(null,'',a.hash)
+if(a.closest('.fan'))setCenter(Number(a.hash.split('/')[1]))
+let target=a.hash.startsWith('#portfolio')&&main.dataset.scene==='portfolio'
+if(target&&document.startViewTransition&&!reduced())document.startViewTransition(route)
+else route()
+})
+history.scrollRestoration='manual'
+onhashchange=route;document.documentElement.lang=zh?'zh':'en';init()
 </script></html>
