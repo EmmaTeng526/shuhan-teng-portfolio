@@ -100,7 +100,7 @@ main .line{margin-bottom:2vh}main .line h2{font-size:clamp(42px,min(7vw,9vh),114
 .stage,.stage article,.job{display:grid;grid-template-columns:22% 1fr;gap:3vw;align-items:center}
 .stage article,.job{grid-template-columns:1.35fr 1fr;animation:enter .35s}
 .events{counter-reset:event}.events a{display:flex;align-items:center;gap:12px;border-top:1px solid #ffffff36;padding:.82vh 0;font:italic clamp(16px,1.55vw,32px)/1.25 Georgia}
-.events a:before{counter-increment:event;content:counter(event,decimal-leading-zero);font:12px monospace;opacity:.7}
+.events a:before{display:none;content:none;font:12px monospace;opacity:.7}
 .events a[aria-current],.events a:hover,.aside a{color:var(--acid)}.aside a,.job a{display:inline-block;margin:10px 10px 0 0;text-decoration:underline}
 .aside h3,.job h3,.readout h3{font-size:clamp(26px,3vw,54px);margin:12px 0;line-height:1.06}
 .spot button,.spot img,.visual img{width:100%;height:62svh;object-fit:contain}
@@ -306,15 +306,12 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 #hero .world h1{position:absolute;inset:22% 0 auto;display:flex;justify-content:space-between;font:normal 14.8cqw/.95 'Times New Roman',serif;letter-spacing:-.085em;margin:0;color:#251d1d;text-transform:none;animation:rise .75s both}
 .world em{padding-right:5%;font-weight:400}
 .muse{position:absolute;inset:0;margin:auto;width:27%;height:100%;perspective:800px;z-index:1}
-.muse svg,.muse img{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s,opacity .4s;backface-visibility:hidden}
-.muse img{object-fit:cover;border-radius:50%;border:6px solid white;transform:rotateY(-180deg);box-shadow:0 10px 28px #431a0022}
-.real svg{transform:rotateY(180deg)}.real img{transform:none}
+.muse .sketch,.muse>img{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s,opacity .4s;backface-visibility:hidden}
+.muse>img{object-fit:cover;border-radius:50%;border:6px solid white;transform:rotateY(-180deg);box-shadow:0 10px 28px #431a0022}
+.real .sketch{transform:rotateY(180deg)}.real>img{transform:none}
 .muse span,.token{position:absolute;background:#ffda83;box-shadow:0 5px 12px #39190722;color:#261915;transition:.45s cubic-bezier(.2,.9,.25,1.35)}
 .muse span{bottom:6%;left:77%;white-space:nowrap;border-radius:30px;padding:6px 14px;rotate:-9deg;font-size:14px}
 .real span{font-size:0}.real span:after{content:'↻';font-size:18px}
-.nod,.face,.pupil{transition:transform .22s ease-out;transform-origin:160px 214px}
-.nod{transform:rotate(calc(var(--x,0)*7deg)) translateY(calc(var(--y,0)*5px))}.face{transform:translateX(calc(var(--x,0)*7px))}.pupil{transform:translate(calc(var(--x,0)*6px),calc(var(--y,0)*5px))}
-.blink{transform-origin:160px 150px;animation:wink 4.6s infinite}@keyframes wink{47%,52%{transform:scaleY(1)}49%,50%{transform:scaleY(.04)}}
 .token{font:1cqw monospace;animation:bob 5s ease-in-out infinite alternate;translate:calc(var(--x,0)*-12px) calc(var(--y,0)*-9px)}
 .race{left:14%;bottom:3%;rotate:-11deg;border:2px dashed;border-radius:7px;padding:.5em 1.1em}.race b{display:block;font:italic 900 2cqw Arial}
 .print{right:9%;top:-5%;rotate:11deg;background:white;padding:.5em;font:italic 1.3cqw Georgia;animation-delay:-3s}.print img{height:6.3cqw;margin:0 auto .3em}
@@ -342,6 +339,9 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 .prop{opacity:0;transform:translateY(12px);transition:.26s}
 #hero:has(.proof a:is(:hover,:focus-visible)) .camera{opacity:0}
 #hero:has(.proof a:nth-child(1):is(:hover,:focus-visible)) .bot{opacity:1;transform:none}#hero:has(.proof a:nth-child(2):is(:hover,:focus-visible)) .podium{opacity:1;transform:none}#hero:has(.proof a:nth-child(3):is(:hover,:focus-visible)) .live{opacity:1;transform:none}
+.sketch svg,.sketch .emmaArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;overflow:visible}
+.sketch .emmaArt{transform-origin:50% 90%;transform:rotate(calc(var(--x,0)*4deg)) rotateY(calc(var(--x,0)*16deg)) translateY(calc(var(--y,0)*4px));transition:transform .3s ease-out;filter:drop-shadow(0 6px 4px #582c1312)}
+#photography .albumbook figure.portrait{grid-template-rows:minmax(0,1fr)}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -354,8 +354,7 @@ const data=[
 [
 ['A city on screen|从吴越到世界','Hangzhou · Swords into Plowshares|杭州 ·《太平年》','How do you introduce the kingdom of Wuyue to someone who has never heard of it? I presented two English films for the global premiere, moving from a dynasty’s history to the objects inside Yijin City Museum.|向第一次听说吴越的海外观众讲这段历史，可以从一座城、一件文物开始。我为《太平年》全球首播出镜主持两支英文短片，分别讲述吴越往事和衣锦城博物馆的故事。',[25,42],'<a target=_blank href="https://www.youtube.com/watch?v=HYRS8K8MRqI">▶ '+ '吴越 · Wuyue</a><a target=_blank href="https://www.youtube.com/watch?v=fI2PvBlt06Q">▶ 衣锦城 · Yijin</a>'],
 ['The road to LA28|洛杉矶奥运研究','TCL · Sports marketing|TCL 总部 · 体育营销','Which sports deserve a closer look in each market? I compared medal results across three Summer Games, then looked at athletes in skateboarding, climbing, flag football and baseball. The shortlist paired sporting potential with local relevance and public sentiment.|同一个运动员，在不同市场的号召力有多大？我梳理三届夏奥奖牌表现，研究滑板、攀岩、腰旗橄榄球和棒球，结合夺牌潜力、当地关注度与舆情，协助筛选运动员。',[65]],
-['Seventeen shows|17 场直播','TikTok · US creators|TikTok · 美国主播运营','With seven US creators, I planned 17 themed streams. I compared views, new followers, interactions and gifts across hosts and over time to decide which openings and audience prompts to try next.|我为七位美区主播策划了 17 场主题直播。复盘时把观看、新增关注、互动和礼物收入放在一起，既对比不同主播，也跟踪同一主播的变化，再调整下一场的开场与互动。',[23]],
-['Poetry in Dream of the Red Chamber|《红楼梦》诗歌翻译对比研究','Published research · Sole author|独立撰写并发表','I compared ChatGPT’s English translations of poems from Dream of the Red Chamber with David Hawkes’ published versions, reading the two translations alongside the original Chinese.|我以《红楼梦》中的诗歌为研究对象，将中文原诗、霍克斯英译本与 ChatGPT 译文逐篇对读，独立完成并发表比较研究。',[]]
+['Seventeen shows|17 场直播','TikTok · US creators|TikTok · 美国主播运营','With seven US creators, I planned 17 themed streams. I compared views, new followers, interactions and gifts across hosts and over time to decide which openings and audience prompts to try next.|我为七位美区主播策划了 17 场主题直播。复盘时把观看、新增关注、互动和礼物收入放在一起，既对比不同主播，也跟踪同一主播的变化，再调整下一场的开场与互动。',[23]]
 ],
 [
 ['F1 · Red Bull Racing|F1 红牛车队','Shanghai · Formula 1 / 2026','I interpreted for Red Bull Racing at the Chinese Grand Prix in Shanghai.|在上海举行的 F1 中国大奖赛上，我为红牛车队担任翻译。',[21,18,19,20]],
@@ -385,7 +384,7 @@ const projects=[
 ['LianLian Global|连连支付','07 — 08 / 2026　·　European merchant operations|2026.07 — 08　·　海外业务部 · 商户运营','<b>Where did merchants lose time during onboarding?</b> I mapped the seven steps and worked with risk, compliance, product and other teams to reduce them to five. Average onboarding fell from four weeks to three. Four European merchants joined.<br><br>I also compared monthly payment volumes across merchants and tracked changes over time. Business development adopted two of my three proposals.|<b>欧洲商户入驻为什么要花四周？</b>我把入驻流程逐步拆开，与风控、合规、产品等团队逐项核对，把 7 个步骤压缩至 5 个，平均周期从 4 周缩短到 3 周，推动 4 家欧洲商户完成入驻。<br><br>我还用 Excel 对比商户月度支付交易额，跟踪交易变化。提交的 3 项业务拓展建议中，2 项获商务团队采纳。',[12]],
 ['HZICC|杭州国际传播中心 HZICC','12 / 2025 — 03 / 2026　·　Global social media|2025.12 — 2026.03　·　海外社媒与双语内容','<b>How do you introduce a city through a TV drama?</b> For the global premiere of Swords into Plowshares, I presented two short films in English. One traces the history of Wuyue, the other takes viewers inside Yijin City Museum.<br><br>Alongside my on-camera work, I supported more than ten bilingual campaigns and adapted stories for overseas social channels.|<b>怎样用一部剧让海外观众认识杭州？</b>借《太平年》全球首播，我出镜主持了两支英文短片。一支从吴越的历史讲起，另一支把镜头带进衣锦城博物馆，让观众从文物看这段历史。<br><br>在杭州国际传播中心，我还参与了十余次双语传播活动，根据不同平台受众调整选题和表达。',[25,42,13],data[0][0][4]]
 ]
-data[5]=[['Huawei Cloud|华为云','DevRun · NLP / 2023','I compared AI and human poetry translations on 39 bilingual samples using BLEU scores and blind human review. I documented missing imagery and problems with complex sentences in three reports.|在全国青年人工智能社会实践项目中，我整理 39 首双语诗歌，结合 BLEU 分数和人工双盲评价，对照人工与 AI 译文。针对意象丢失、长句处理等问题，整理 3 篇报告和十余条优化建议。',[35]],data[0][3]]
+data[5]=[['Huawei Cloud|华为云','DevRun · NLP / 2023','I compared AI and human poetry translations on 39 bilingual samples using BLEU scores and blind human review. I documented missing imagery and problems with complex sentences in three reports.|在全国青年人工智能社会实践项目中，我整理 39 首双语诗歌，结合 BLEU 分数和人工双盲评价，对照人工与 AI 译文。针对意象丢失、长句处理等问题，整理 3 篇报告和十余条优化建议。',[35]]]
 data[0]=projects
 keys[5]='research'
 data[6][0][3]=[22,33,34]
@@ -412,7 +411,7 @@ const nav=[['works','Experience|经历'],['portfolio','Portfolio|作品集'],['f
 const title=(id,s,h)=>`<div class=line><h2>${t(s)}</h2><span>${t(h)}</span></div>`
 const sizes=[[1248, 1437], [1080, 1440], [1264, 1560], [1448, 1100], [1560, 878], [1179, 774], [1025, 1560], [1560, 1040], [1560, 1040], [1560, 886], [1326, 1294], [1170, 1560], [1179, 1559], [1560, 1041], [1170, 1560], [1560, 878], [1560, 1003], [1560, 1003], [1560, 1170], [1560, 1170], [1080, 1440], [1170, 1560], [1560, 1171], [1035, 1036], [1560, 1474], [1560, 878], [1022, 765], [1326, 1294], [1265, 1560], [1560, 1040], [1560, 1040], [1134, 1067], [1560, 1040], [953, 698], [1254, 871], [1560, 1097], [1560, 1040], [1560, 1146], [1040, 1560], [1179, 1094], [1024, 693], [918, 1560], [1560, 878], [1035, 997], [1560, 1040], [1170, 1560], [1560, 1170], [1560, 1170], [1170, 1560], [1170, 1560], [1170, 1560], [1560, 1170], [1257, 1560], [1170, 1560], [1560, 1170], [1170, 1560], [1560, 1170], [1560, 1170], [1560, 1170], [1170, 1560], [1560, 1137], [1560, 1170], [1066, 1273], [1170, 1560], [1040, 1560], [1560, 1170]];const shot=(n,caption)=>`<button onclick="enlarge(this)" aria-label="${t('View|放大')} · ${caption}"><img referrerpolicy="no-referrer" ${n===12?'onerror="llError(this)"':''} draggable=false width="${sizes[n]?.[0]||650}" height="${sizes[n]?.[1]||760}" loading=lazy alt="${caption}" src="${pic(n)}"></button>`
 const light=(a,label)=>a.map((n,i)=>shot(n,label+(a.length>1?' · '+(i+1):''))).join('')
-function enlarge(b){box.className='';box.innerHTML='<button aria-label="Close" onclick="box.close()">×</button><img alt=""><p></p>';$('dialog img').src=b.querySelector('img').src;$('dialog p').textContent=b.querySelector('img').alt;box.showModal()}
+function enlarge(b){box.className='';box.innerHTML='<button aria-label="Close" onclick="box.close()">×</button><img alt=""><p></p>';$('dialog img').src=b.querySelector('img').src;if(b.hasAttribute('data-portrait')){$('dialog p').remove();$('dialog img').alt=b.querySelector('img').alt}else $('dialog p').textContent=b.querySelector('img').alt;box.showModal()}
 box.onclick=e=>{if(e.target.tagName==='IMG'){box.classList.toggle('big');box.scrollLeft=0;box.scrollTop=0}else if(e.target===box)box.close()}
 let filter=0
 data[3].unshift(data[3].splice(8,1)[0]);data[3][0][0]='Horse racing · Hong Kong|香港 · 赛马';data[3][0][2]='A tight pack of riders cuts across the green between two white rails.|白色栏杆框住草地，几匹马挤在一起冲过镜头，骑手的彩衣在绿色里格外醒目。'
@@ -527,7 +526,7 @@ function wall(i){
 let old=$('#photography .readout'),target=$('.album'),personal=i>=4&&i<7
 const link=(j,n,active)=>'<a href="#photography/'+j+'" '+(active?'aria-current="page"':'')+'>'+t(n)+'</a>'
 $('#photography .tags').innerHTML=link(0,'Behind the lens · 13|我拍的 · 13',i<4)+link(4,'In the frame · 07|镜头里的我 · 07',personal)+link(7,'All · 20|全览 · 20',i===7)
-function frame(n){let r=diary.find(x=>x[3][0]===n);return '<figure class="'+(n===49?'dog':'')+'">'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
+function frame(n){let r=diary.find(x=>x[3][0]===n);if(n>=58&&n<=64)return '<figure class="portrait">'+shot(n,t(r[0])).replace('<button','<button data-portrait')+'</figure>';return '<figure class="'+(n===49?'dog':'')+'">'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
 if(i===7){target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
 let a=spreads[i],base=personal?4:0,count=personal?3:4
 let half=(arr,k)=>'<div class="paper layout'+arr.length+'">'+arr.map(frame).join('')+'<small>'+h((i-base)*2+k)+'　 /　'+h(count*2)+'</small></div>'
@@ -556,27 +555,10 @@ main.innerHTML=`<div id=hero class=atelier>
 <div class=world><h1>Emma <em>Teng</em></h1>
 <button class=muse onclick="this.classList.toggle('real')" aria-label="${t('Switch illustration and portrait|切换插画与本人照片')}">
 <img src="${pic(14)}" alt="滕舒涵">
-<svg viewBox="0 0 320 350" aria-hidden=true stroke="#30201e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<defs><linearGradient id=hair x2=".7" y2="1"><stop stop-color="#764531"/><stop offset="1" stop-color="#321e20"/></linearGradient></defs>
-<g class=nod>
-<path fill="url(#hair)" d="M159 29C98 7 48 67 49 129S0 186 36 226Q8 252 53 268C92 310 242 304 276 268Q315 237 282 205C319 175 270 159 272 120Q265 20 159 29Z"/>
-<path fill="none" stroke="#a46a46" d="M71 89Q60 166 44 168M83 77Q73 88 72 111M241 86Q258 163 274 170M70 182Q40 218 74 233"/>
-<g class=face><path fill="#ffdbbc" d="M75 139Q50 121 59 155Q64 170 80 168C102 243 218 247 241 168Q268 165 263 139Q254 130 245 139L240 115Q187 105 156 54Q142 98 76 118Z"/>
-<g fill="#ec9778" stroke="none"><ellipse cx="101" cy="173" rx="17" ry="9"/><ellipse cx="218" cy="173" rx="17" ry="9"/></g>
-<path fill="none" d="M99 126Q110 117 122 122M193 122Q204 117 216 126M148 186Q160 198 174 185"/>
-<g class=blink>${[116,202].map(x=>'<g transform="translate('+x+' 150)"><ellipse fill="white" rx="19" ry="20"/><g class=pupil><ellipse fill="#32211e" rx="11" ry="14"/><circle cx="3" cy="-5" r="4" fill="white" stroke="none"/></g></g>').join('')}</g>
-<g fill="#ffd269"><circle cx="68" cy="173" r="7"/><circle cx="252" cy="173" r="7"/></g></g>
-<path fill="#f7bf57" d="M79 49Q69 4 106 29Q147 3 129 44Q156 78 109 61Q72 91 79 49Z"/><circle cx="106" cy="46" r="9" fill="#fff4df"/>
-</g>
-<path fill="#dfa344" d="M62 315Q71 225 132 227L160 244L190 227Q250 226 258 315Q160 353 62 315Z"/>
-<path fill="#fff7e6" d="M160 244L130 219L107 236Q123 283 160 244Q197 283 213 236L190 219Z"/>
-<g transform="rotate(-7 160 300)" class=camera><path fill="#322620" d="M106 327V272H137L144 261H178L186 272H213V327Z"/><circle cx="160" cy="300" r="28" fill="#efe4ca"/><circle cx="160" cy="300" r="20" fill="#352a30"/><circle cx="166" cy="294" r="7" fill="#fff"/><path stroke="#fff" d="M118 281h9"/></g>
-<g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
+<div class=sketch><img class=emmaArt alt="" src="film/emma-ink.svg" fetchpriority=high><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
 <g class="prop podium" fill="#ffdc81"><path d="M125 264h-17q0 36 34 33m53-33h17q0 36-34 33"/><path d="M122 255h76Q195 300 166 307v12h21v12h-54v-12h21v-12Q125 300 122 255Z"/><path fill="white" d="M160 262l5 11 11 1-9 8 3 11-10-6-10 6 3-11-9-8 11-1Z"/></g>
 <g class="prop live"><rect x="98" y="269" width="124" height="60" rx="16" fill="#332421"/><circle cx="117" cy="298" r="7" fill="#ffa4ab"/><text x="134" y="308" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="white">LIVE</text></g>
-<path fill="#ffdbbc" d="M84 307Q72 278 111 279Q128 280 116 293Q128 300 116 307Q101 323 84 307M231 298Q244 269 209 268Q193 271 204 281Q189 288 204 297Q221 311 231 298Z"/>
-<path fill="#ffd061" d="M286 47q0 24 21 25q-20 1-21 25q-2-24-21-25q21-2 21-25M26 102q0 15 14 16q-14 0-14 17q-1-17-14-17q14-1 14-16"/>
-</svg><span>${t('Meet me|看看本人')} ↻</span></button>
+</g></svg></div><span>${t('Meet me|看看本人')} ↻</span></button>
 <a class="token race" href="#field/0"><b>F1　▞▞▞</b>SHANGHAI　↗</a>
 <a class="token print" href="#photography/0"><img src="${pic(55)}" alt="">Photo diary ↗</a>
 </div>
@@ -589,7 +571,7 @@ main.innerHTML=`<div id=hero class=atelier>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 滑动翻页或使用 ← →')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
 <div><h3>${t('Shuhan Teng|滕舒涵')}</h3><p>${t(data[2][0][2])}</p>
-${[[2,'Languages & tools|语言与工具'],[5,'Research|研究与论文'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
+${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
 const still=matchMedia('(prefers-reduced-motion: reduce)')
