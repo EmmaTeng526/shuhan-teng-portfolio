@@ -294,6 +294,11 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 .albumbook .paper.layout3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.layout3 figure:first-child{grid-column:span 2}
 #photography .paper .dog img{background:#fffefa}.albumbook .spread3 .dog img{object-fit:contain}
 @media(max-width:600px){.albumbook .paper.layout3{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}.layout3 figure:first-child{grid-column:auto}}
+#contact>a{max-width:100%;font-size:min(6.1vw,105px);overflow-wrap:anywhere}
+#contact .line{flex-wrap:wrap;margin:0}.featuretitle{overflow-wrap:anywhere}
+.fan svg{transform-origin:center 72%}.fan a:hover svg{transform:perspective(800px) translateY(-6%) rotateY(var(--tx,0deg)) rotateX(var(--ty,0deg))}
+@media(prefers-reduced-motion:no-preference){.roster a{transition:color .3s,background .3s,padding .4s}.record .results b{display:block;animation:unfold .72s both}}
+@media(max-width:950px){#contact .line{font-size:14px}#contact>a{font-size:6vw}.fan a{touch-action:pan-y}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -435,7 +440,14 @@ row.innerHTML=pieces.map((x,j)=>'<a aria-label="'+t(x[2])+'" href="#portfolio/'+
 setCenter(center)
 let origin=null,last=0
 row.onpointerdown=e=>{origin=e.clientX;last=0}
-row.onpointermove=e=>{if(origin===null||!e.buttons)return
+row.onpointermove=e=>{
+if(!still.matches&&e.pointerType==='mouse'&&!e.buttons){
+let target=e.target.closest('a')
+if(target){let b=target.getBoundingClientRect()
+target.style.setProperty('--tx',((e.clientX-b.left)/b.width-.5)*22+'deg')
+target.style.setProperty('--ty',(.5-(e.clientY-b.top)/b.height)*18+'deg')}
+}
+if(origin===null||!e.buttons)return
 let k=Math.trunc((origin-e.clientX)/Math.min(115,innerWidth*.2))
 if(k!==last){row.setPointerCapture(e.pointerId);setCenter(center+k-last);last=k}}
 row.onpointerup=row.onpointercancel=()=>{origin=null}
