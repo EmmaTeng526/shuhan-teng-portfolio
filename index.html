@@ -299,6 +299,49 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 .fan svg{transform-origin:center 72%}.fan a:hover svg{transform:perspective(800px) translateY(-6%) rotateY(var(--tx,0deg)) rotateX(var(--ty,0deg))}
 @media(prefers-reduced-motion:no-preference){.roster a{transition:color .3s,background .3s,padding .4s}.record .results b{display:block;animation:unfold .72s both}}
 @media(max-width:950px){#contact .line{font-size:14px}#contact>a{font-size:6vw}.fan a{touch-action:pan-y}}
+
+#hero.atelier{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:2.5svh;padding:4svh 0;overflow:hidden;background:radial-gradient(ellipse at center,#fff2d6,transparent 66%),#fcfaf6}
+.passport{font:12px monospace;letter-spacing:.15em}
+.world{position:relative;width:min(94vw,169svh);height:min(31vw,53svh);container-type:inline-size}
+#hero .world h1{position:absolute;inset:22% 0 auto;display:flex;justify-content:space-between;font:normal 14.8cqw/.95 'Times New Roman',serif;letter-spacing:-.085em;margin:0;color:#251d1d;text-transform:none;animation:rise .75s both}
+.world em{padding-right:5%;font-weight:400}
+.muse{position:absolute;inset:0;margin:auto;width:27%;height:100%;perspective:800px;z-index:1}
+.muse svg,.muse img{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s,opacity .4s;backface-visibility:hidden}
+.muse img{object-fit:cover;border-radius:50%;border:6px solid white;transform:rotateY(-180deg);box-shadow:0 10px 28px #431a0022}
+.real svg{transform:rotateY(180deg)}.real img{transform:none}
+.muse span,.token{position:absolute;background:#ffda83;box-shadow:0 5px 12px #39190722;color:#261915;transition:.45s cubic-bezier(.2,.9,.25,1.35)}
+.muse span{bottom:6%;left:77%;white-space:nowrap;border-radius:30px;padding:6px 14px;rotate:-9deg;font-size:14px}
+.real span{font-size:0}.real span:after{content:'↻';font-size:18px}
+.nod,.face,.pupil{transition:transform .22s ease-out;transform-origin:160px 214px}
+.nod{transform:rotate(calc(var(--x,0)*7deg)) translateY(calc(var(--y,0)*5px))}.face{transform:translateX(calc(var(--x,0)*7px))}.pupil{transform:translate(calc(var(--x,0)*6px),calc(var(--y,0)*5px))}
+.blink{transform-origin:160px 150px;animation:wink 4.6s infinite}@keyframes wink{47%,52%{transform:scaleY(1)}49%,50%{transform:scaleY(.04)}}
+.token{font:1cqw monospace;animation:bob 5s ease-in-out infinite alternate;translate:calc(var(--x,0)*-12px) calc(var(--y,0)*-9px)}
+.race{left:14%;bottom:3%;rotate:-11deg;border:2px dashed;border-radius:7px;padding:.5em 1.1em}.race b{display:block;font:italic 900 2cqw Arial}
+.print{right:9%;top:-5%;rotate:11deg;background:white;padding:.5em;font:italic 1.3cqw Georgia;animation-delay:-3s}.print img{height:6.3cqw;margin:0 auto .3em}
+@keyframes bob{to{transform:translateY(-9px) rotate(4deg)}}.token:hover,.muse:hover span{scale:1.18;rotate:0deg;z-index:2}
+.hello{font-weight:bold;font-size:clamp(18px,1.6vw,28px)}.hello i{font:normal .78em Georgia,serif}
+.proof{display:flex;align-items:center;font-size:clamp(14px,1.08vw,21px)}.proof a{padding:0 3vw;transition:.3s}.proof a+a{border-left:1px solid #cfbc9c}.proof b{display:block;font-size:1.28em;margin-bottom:.25em}.proof a:hover{transform:translateY(-6px);color:#905213}
+.folioGo{background:#231e1b;color:white;padding:12px 30px;border-radius:40px;transition:.3s}.folioGo:hover{color:#ffda83;scale:1.06}
+@media(max-width:760px){
+#hero.atelier{gap:3svh}.world{height:86vw;width:95vw}#hero .world h1{top:0;font-size:21cqw;justify-content:center;gap:.18em}.muse{width:57%;top:18%;height:78%}.token{font-size:2.35cqw}.race{left:3%;bottom:13%}.race b{font-size:4cqw}.print{right:2%;top:31%}.print img{height:17cqw}.proof{font-size:12px;line-height:1.5;width:96%;text-wrap:balance}.proof a{flex:1;padding:0 1vw}.proof b{font-size:13px}.muse span{font-size:12px;padding:5px 9px}.passport{font-size:10px}}
+#photography .album figure{min-height:0;min-width:0;background:none;overflow:hidden}
+#photography .album figure button{width:100%;height:100%;display:block}
+#photography .album figure img{width:100%;height:100%;object-fit:contain!important;object-position:center;scale:1;transform:none;transition:filter .3s}
+#photography .album figure:hover img{filter:brightness(1.06)}
+#photography .albumbook figure{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#photography .albumbook figcaption{position:static;background:none;padding:4px 0;color:#493525;text-align:center}
+#photography .spread3 .layout3{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+#photography .layout3 figure:first-child{grid-row:2;grid-column:span 2}
+#photography .spread3 .layout3 figure:first-child{grid-row:1;grid-column:span 2}
+#photography .albumbook .paper{grid-auto-columns:minmax(0,1fr)}
+#photography .n20{display:block;columns:5;height:auto;column-gap:1vw}
+#photography .n20 figure{margin:0 0 1vw;break-inside:avoid}
+#photography .n20 figure :is(button,img){height:auto}
+@media(max-width:700px){#photography .n20{columns:3}}
+@media(prefers-reduced-motion:reduce){#hero *{animation:none!important;transition:none!important}}
+.prop{opacity:0;transform:translateY(12px);transition:.26s}
+#hero:has(.proof a:is(:hover,:focus-visible)) .camera{opacity:0}
+#hero:has(.proof a:nth-child(1):is(:hover,:focus-visible)) .bot{opacity:1;transform:none}#hero:has(.proof a:nth-child(2):is(:hover,:focus-visible)) .podium{opacity:1;transform:none}#hero:has(.proof a:nth-child(3):is(:hover,:focus-visible)) .live{opacity:1;transform:none}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -478,7 +521,7 @@ let v=pieces[i],a=analysisRows[i],visual=[1,3,6].includes(i)?artwork(i):v[4].map
 let note=t(['Original charts|研究图表原页','Adapted from my research|根据电竞研究重绘','Market analysis · original slide|市场研究原页','Route study · redrawn|方案动线重绘','Creator operations · work record|主播运营工作记录','Film stills|出镜画面','Personal project recap|个人工作复盘重绘'][i])
 detail.innerHTML='<div class=casebar><a href="#portfolio">↖ '+t('All projects|全部作品')+'</a><span>'+v[1]+'　/　'+h(i+1)+'</span><a href="#works/'+[1,1,1,1,2,4,0][i]+'" '+(i===3?'hidden':'')+'>'+t('Experience|相关经历')+' ↗</a></div><div class=casebody><div class=casecopy><h2>'+t(v[2])+'</h2><p>'+t(v[3]).replace('点开下方原页，可以分别看两种口径。','')+'</p><dl>'+[0,2].map(j=>'<dt>'+t(a[j])+'</dt><dd>'+t(a[j+1])+'</dd>').join('')+'</dl>'+(i===5?projects[4][4]:i===3?'<button onclick="enlarge(this)">'+t('View proposal|查看策划原稿')+' ↗<img hidden src="film/70.webp" alt="HKSU"></button>':'')+'</div><div><div class="showcase sample'+i+'">'+visual+'</div><small>'+note+'　 /　'+t('Click to zoom|点击放大')+'</small></div></div>'
 }
-const spreads=[[55,47],[53,54,56,57],[46,45,52],[50,51,48,49],[64,62],[58,59,60],[61,63]]
+const spreads=[[55,47],[53,54,56,57],[45,46,52],[51,50,48,49],[64,62],[59,58,60],[61,63]]
 const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
 function wall(i){
 let old=$('#photography .readout'),target=$('.album'),personal=i>=4&&i<7
@@ -508,19 +551,38 @@ document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e
 function paint(){
 $('header').innerHTML=`<nav><a href="#hero">${t('Home|首页')}</a>${nav.map(([id,n])=>'<a href="#'+id+'">'+t(n)+'</a>').join('')}</nav><div class=flex><button class=cvtop onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><button onclick="translatePage()">${zh?'EN':'中文'}</button><button class=menu onclick="$('nav').classList.toggle('open')">☰</button></div>`
 $('nav').onclick=()=>$('nav').classList.remove('open')
-main.innerHTML=`<div class=hero id=hero>
-<div class=intro><small>HANGZHOU　↔　HONG KONG　 /　 HKU</small>
-<h1><span>EMMA</span><span>TENG<span class=dot>.</span></span></h1>
-<div class=byline>滕舒涵 <i>Seek more, live more.</i></div>
-<p>${t('I study at the University of Hong Kong. I’ve interpreted for Red Bull Racing at the Chinese Grand Prix, researched Olympic sports at TCL and planned 17 US livestreams reaching 100,000+ viewers.|香港大学硕士在读。在 F1 中国大奖赛为红牛车队做口译，在 TCL 研究奥运项目，也为美区主播策划了 17 场主题直播，触达 10 万余人。')}</p>
-<a class=enter href="#portfolio">${t('Explore my work|打开作品集')} <span>↗</span></a></div>
-<div class=sky><div class=galaxy>
-<div class=rings aria-hidden=true><u></u><u></u><u></u></div>
-<button class=deck onclick="shuffle()" aria-label="${t('Change portrait|换张照片')}">
-${[21,58,14].map(n=>'<img draggable=false alt="Emma Teng" src="'+pic(n)+'">').join('')}
-<svg viewBox="0 0 260 95" aria-hidden="true"><path pathLength="1" d="M88 19 C111 -8 37 19 34 36 Q30 44 67 35 C10 52 0 91 80 56 L95 38 L78 65 Q117 25 106 46 L99 60 Q138 25 126 50 Q106 82 153 36 L137 60 Q176 18 160 53 Q200 16 181 48 Q166 75 200 44 Q215 26 221 36 C216 21 188 53 198 54 Q204 57 224 33 Q203 66 253 34 M53 83 Q138 60 235 60"/></svg>
-</button></div><button class=nextpic onclick="shuffle()">01 / 05　${t('Shuffle photos|换张照片')}　↻</button></div>
-<div class=jumps>${projects.map((r,i)=>'<a href="#works/'+i+'"><sup>0'+(i+1)+'</sup> '+t(r[0])+' ↗</a>').join('')}</div></div>
+main.innerHTML=`<div id=hero class=atelier>
+<div class=passport>HANGZHOU　✈　HONG KONG　 ·　 HKU</div>
+<div class=world><h1>Emma <em>Teng</em></h1>
+<button class=muse onclick="this.classList.toggle('real')" aria-label="${t('Switch illustration and portrait|切换插画与本人照片')}">
+<img src="${pic(14)}" alt="滕舒涵">
+<svg viewBox="0 0 320 350" aria-hidden=true stroke="#30201e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id=hair x2=".7" y2="1"><stop stop-color="#764531"/><stop offset="1" stop-color="#321e20"/></linearGradient></defs>
+<g class=nod>
+<path fill="url(#hair)" d="M159 29C98 7 48 67 49 129S0 186 36 226Q8 252 53 268C92 310 242 304 276 268Q315 237 282 205C319 175 270 159 272 120Q265 20 159 29Z"/>
+<path fill="none" stroke="#a46a46" d="M71 89Q60 166 44 168M83 77Q73 88 72 111M241 86Q258 163 274 170M70 182Q40 218 74 233"/>
+<g class=face><path fill="#ffdbbc" d="M75 139Q50 121 59 155Q64 170 80 168C102 243 218 247 241 168Q268 165 263 139Q254 130 245 139L240 115Q187 105 156 54Q142 98 76 118Z"/>
+<g fill="#ec9778" stroke="none"><ellipse cx="101" cy="173" rx="17" ry="9"/><ellipse cx="218" cy="173" rx="17" ry="9"/></g>
+<path fill="none" d="M99 126Q110 117 122 122M193 122Q204 117 216 126M148 186Q160 198 174 185"/>
+<g class=blink>${[116,202].map(x=>'<g transform="translate('+x+' 150)"><ellipse fill="white" rx="19" ry="20"/><g class=pupil><ellipse fill="#32211e" rx="11" ry="14"/><circle cx="3" cy="-5" r="4" fill="white" stroke="none"/></g></g>').join('')}</g>
+<g fill="#ffd269"><circle cx="68" cy="173" r="7"/><circle cx="252" cy="173" r="7"/></g></g>
+<path fill="#f7bf57" d="M79 49Q69 4 106 29Q147 3 129 44Q156 78 109 61Q72 91 79 49Z"/><circle cx="106" cy="46" r="9" fill="#fff4df"/>
+</g>
+<path fill="#dfa344" d="M62 315Q71 225 132 227L160 244L190 227Q250 226 258 315Q160 353 62 315Z"/>
+<path fill="#fff7e6" d="M160 244L130 219L107 236Q123 283 160 244Q197 283 213 236L190 219Z"/>
+<g transform="rotate(-7 160 300)" class=camera><path fill="#322620" d="M106 327V272H137L144 261H178L186 272H213V327Z"/><circle cx="160" cy="300" r="28" fill="#efe4ca"/><circle cx="160" cy="300" r="20" fill="#352a30"/><circle cx="166" cy="294" r="7" fill="#fff"/><path stroke="#fff" d="M118 281h9"/></g>
+<g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
+<g class="prop podium" fill="#ffdc81"><path d="M125 264h-17q0 36 34 33m53-33h17q0 36-34 33"/><path d="M122 255h76Q195 300 166 307v12h21v12h-54v-12h21v-12Q125 300 122 255Z"/><path fill="white" d="M160 262l5 11 11 1-9 8 3 11-10-6-10 6 3-11-9-8 11-1Z"/></g>
+<g class="prop live"><rect x="98" y="269" width="124" height="60" rx="16" fill="#332421"/><circle cx="117" cy="298" r="7" fill="#ffa4ab"/><text x="134" y="308" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="white">LIVE</text></g>
+<path fill="#ffdbbc" d="M84 307Q72 278 111 279Q128 280 116 293Q128 300 116 307Q101 323 84 307M231 298Q244 269 209 268Q193 271 204 281Q189 288 204 297Q221 311 231 298Z"/>
+<path fill="#ffd061" d="M286 47q0 24 21 25q-20 1-21 25q-2-24-21-25q21-2 21-25M26 102q0 15 14 16q-14 0-14 17q-1-17-14-17q14-1 14-16"/>
+</svg><span>${t('Meet me|看看本人')} ↻</span></button>
+<a class="token race" href="#field/0"><b>F1　▞▞▞</b>SHANGHAI　↗</a>
+<a class="token print" href="#photography/0"><img src="${pic(55)}" alt="">Photo diary ↗</a>
+</div>
+<div class=hello>滕舒涵　<i>${t('Master’s student at the University of Hong Kong|香港大学硕士在读')}</i></div>
+<div class=proof>${[['Ant Group|蚂蚁集团','Event content reach +70%|赛事内容曝光 +70%'],['TCL','3 Olympic Games analysed|三届奥运项目研究'],['TikTok US','100K+ reached in 17 lives|17 场直播触达 10 万+']].map(([a,b],i)=>'<a href="#works/'+i+'"><b>'+t(a)+' ↗</b>'+t(b)+'</a>').join('')}</div>
+<a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('07 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|七个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','12 assignments · Pick a scene|12 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
@@ -531,28 +593,16 @@ ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究与论文'],[6,'Ho
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
 const still=matchMedia('(prefers-reduced-motion: reduce)')
-let turning=false,dx=null
+function look(x,y){
+let m=$('.world')
+m.style.setProperty('--x',x);m.style.setProperty('--y',y)
+}
 main.addEventListener('pointermove',e=>{
-if(still.matches||e.pointerType!=='mouse'||main.dataset.scene!=='hero')return
-let g=$('.galaxy')
-g.style.setProperty('--rx',(e.clientX/innerWidth-.5)*22+'deg')
-g.style.setProperty('--ry',(.5-e.clientY/innerHeight)*17+'deg')
+if(still.matches||!e.target.closest('#hero'))return
+let r=$('.world').getBoundingClientRect()
+look(Math.tanh(4*(e.clientX/innerWidth-.5)),Math.tanh(3*((e.clientY-r.top)/r.height-.5)))
 })
-main.addEventListener('pointerdown',e=>{dx=e.target.closest('.deck')?e.clientX:null})
-main.addEventListener('pointerup',e=>{if(dx!==null&&Math.abs(dx-e.clientX)>35)shuffle();dx=null})
-function shuffle(){
-if(turning)return
-let d=$('.deck'),top=d.querySelector('img:last-of-type')
-turning=true
-let a=top.animate([{transform:'none'},{transform:'translate(85%,-12%) rotate(22deg)',opacity:0}],{duration:still.matches?0:300,easing:'ease-in',fill:'forwards'})
-a.onfinish=()=>{
-pos=(pos+1)%5
-d.prepend(top);top.src=pic([14,58,21,64,62][(pos+2)%5]);a.cancel()
-d.querySelector('img:last-of-type').animate([{transform:'translate(16%,1%) rotate(9deg)'},{transform:'none'}],{duration:still.matches?0:400})
-$('.nextpic').textContent='0'+(pos+1)+' / 05　'+t('Shuffle photos|换张照片')+'　↻'
-setTimeout(()=>turning=false,100)
-}
-}
+main.addEventListener('pointerout',e=>{if(e.target.closest('#hero')&&!e.relatedTarget?.closest?.('#hero'))look(0,0)})
 function leaf(old,i,book){
 if(!old||still.matches)return
 let dir=i>Number(old.dataset.index)?1:-1
