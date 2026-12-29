@@ -130,6 +130,35 @@ main>section{padding:16px 4vw;min-height:calc(100svh - 78px)}main .line{gap:2px;
 }
 @media(max-width:650px){h1{font-size:22vw;margin:4vh 0;flex-wrap:wrap}.portrait{width:27vw;height:35vw}.hero .jumps{margin-top:3vh}}
 .readout .sheets figure{flex:none}.sheets button{background:white}main .work{padding-top:3vh;border-radius:0}
+
+:root{--cream:#f7f5ee;--ink:#211b20;--red:#e74522}
+header{background:#f7f5eef5}header>a span{display:inline-block;transition:transform .6s}header>a:hover span{transform:rotate(180deg)}
+#hero{display:grid;grid-template-columns:54% 46%;min-height:calc(100svh - 72px);align-items:center;text-align:left;padding:3svh 5vw 0;background:linear-gradient(90deg,#4c352109 1px,transparent 1px) 0 0/10vw 100%,radial-gradient(ellipse at 78% 50%,#f3b3a5,transparent 42%)}
+.intro{z-index:1;pointer-events:none}.intro a{pointer-events:auto}.intro small,#hero p{background:none}
+#hero h1{display:block;padding:0;margin:3vh 0 2vh;font:1000 min(13.7vw,18svh)/.81 Arial,sans-serif;letter-spacing:-.085em}
+#hero h1>span{display:block;width:max-content;transform:scaleX(1.06);transform-origin:left;animation:rise .86s cubic-bezier(.2,.8,.25,1) both}
+#hero h1>span+span{color:transparent;-webkit-text-stroke:.012em var(--ink);animation-delay:.1s}
+.dot{color:var(--red);-webkit-text-stroke:0}.byline{font-size:clamp(21px,2.6vw,46px);font-weight:700;display:flex;align-items:center;gap:2vw}.byline i{font:italic .72em Georgia}
+#hero p{padding:0;margin:1.5vh 0 2.5vh;max-width:41vw;font-size:clamp(15px,1.18vw,21px);text-wrap:pretty}
+.enter{background:var(--ink);color:white;display:inline-flex;gap:34px;padding:11px 22px;align-items:center;border-radius:60px;transition:.35s}.enter:hover{background:var(--red);transform:translateY(-3px)}
+.sky{text-align:center;position:relative}.galaxy{display:grid;place-items:center;position:relative;height:min(37vw,57svh);perspective:1100px;transition:transform .55s ease-out;transform:rotateY(var(--rx,0deg)) rotateX(var(--ry,0deg));transform-style:preserve-3d}
+.deck{width:min(23vw,34svh);aspect-ratio:.77;position:relative;transform:rotate(5deg);touch-action:pan-y}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:6px solid #fffefa;box-shadow:0 12px 30px #25121838;transition:transform .6s cubic-bezier(.22,.9,.3,1);pointer-events:none}
+.deck img:first-child{transform:translate(-19%,2%) rotate(-18deg)}.deck img:nth-child(2){transform:translate(16%,1%) rotate(9deg)}
+.deck:hover img:first-child{transform:translate(-34%,1%) rotate(-25deg)}.deck:hover img:nth-child(2){transform:translate(32%,2%) rotate(16deg)}
+.deck svg{position:absolute;width:94%;bottom:-7%;left:23%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(1px 2px 3px #23101788);transform:rotate(-12deg);stroke-dasharray:1;animation:sign 1.6s .3s both}
+.rings{position:absolute;inset:0;pointer-events:none;animation:float 6s ease-in-out infinite alternate}.rings u{position:absolute;inset:28% -9%;border-radius:100%;border:1px solid #53231970;transform:rotate(-28deg)}.rings u:nth-child(2){transform:rotate(27deg)}.rings u:nth-child(3){transform:rotate(-48deg)}.rings u:after{content:'✳';font:3vw/1 Arial;color:var(--red);position:absolute;left:50%;top:0;transform:translate(-50%,-50%);offset-path:ellipse(50% 50% at 50% 50%);top:0;left:0;animation:orbit 16s linear infinite}.rings u:nth-child(2):after{animation-delay:-9s}.rings u:nth-child(3):after{display:none}
+.nextpic{position:relative;font:600 13px monospace;letter-spacing:.06em;padding:10px}
+#hero .jumps{grid-column:1/-1;align-self:end;border-top:1px solid #211b2040;margin:2vh 0 0;justify-content:space-between;padding:2.6vh 0;font-size:clamp(14px,1.3vw,25px)}#hero .jumps a{border:0}sup{color:var(--red);font:11px monospace}
+#portfolio{background:#211c22;color:#fff6e9}.studio .shelf{border-color:#fff4}.readout{color:var(--ink);animation:none;position:relative}.studio .shelf button:hover{transform:perspective(600px) rotateY(-14deg) translateY(-5%)}.studio .shelf button[aria-pressed=true]{box-shadow:0 8px 24px #0009}
+#field{background:#28211f}#works{background:#efe3d9}.events a{transition:.35s}.events a:hover{padding-left:8px}.spot img,.visual img{animation:reveal .63s both}.mosaic figure{animation:reveal .55s both;animation-delay:calc(var(--j)*35ms)}
+@keyframes orbit{to{offset-distance:100%}}@keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes float{to{transform:translateY(-3%) rotate(8deg)}}@keyframes rise{from{clip-path:inset(100% -20% -10% 0);translate:0 30%}to{clip-path:inset(-20%);translate:0}}@keyframes reveal{from{clip-path:inset(0 0 100%);scale:1.07}to{clip-path:inset(0);scale:1}}
+@media(max-width:800px){
+#hero{grid-template-columns:1fr;min-height:calc(100svh - 74px);padding-top:2vh;background:radial-gradient(ellipse at 68% 35%,#ffcaba,transparent 48%)}
+.intro{display:contents}#hero h1{font-size:16.5vw;margin:1.8vh 0 1vh}#hero small{font-size:10px}.byline{font-size:22px;gap:16px}.sky{grid-row:4}.galaxy{height:min(57vw,30svh)}.deck{width:min(34vw,18svh)}.deck img{border-width:3px}.rings u{inset:26% 8%}.rings u:after{font-size:26px}
+#hero p{max-width:100%;font-size:14px;margin:1vh 0 1.5vh}.enter{justify-self:start;padding:7px 17px;font-size:14px}#hero .jumps{gap:8px 14px;justify-content:flex-start;font-size:13px;padding:1.5vh 0}#hero sup{display:none}.nextpic{font-size:11px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -225,20 +254,29 @@ let [name,loc,desc,imgs,links]=scenes[i]
 $('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+t(name)+' '+(k+1)+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
 }
 function exhibit(i){
+let old=$(".readout")
 selected=i
 document.querySelectorAll('.shelf button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 let [mark,type,name,body,imgs,labs]=pieces[i]
-$('.exhibit').innerHTML=`<div class=readout><div><small class=label>${type}　/　0${i+1}</small><h3>${t(name)}</h3><p>${t(body)}</p>${i===5?projects[4][4]:''}</div><div class="${imgs.length?'sheets':'flow'}">${labs.map((l,j)=>imgs.length?`<figure>${shot(imgs[j],t(l))}<figcaption>${t(l)} ⤢</figcaption></figure>`:`<span><b>0${j+1}</b> ${t(l)}</span>`).join('')}</div></div>`
+$('.exhibit').innerHTML=`<div class=readout data-index="${i}"><div><small class=label>${type}　/　0${i+1}</small><h3>${t(name)}</h3><p>${t(body)}</p>${i===5?projects[4][4]:''}</div><div class="${imgs.length?'sheets':'flow'}">${labs.map((l,j)=>imgs.length?`<figure>${shot(imgs[j],t(l))}<figcaption>${t(l)} ⤢</figcaption></figure>`:`<span><b>0${j+1}</b> ${t(l)}</span>`).join('')}</div></div>`
+leaf(old,i)
 }
 function paint(){
 $('header').innerHTML=`<a href="#hero">et<span>✳</span></a><nav>${nav.map(([id,n])=>'<a href="#'+id+'">'+t(n)+'</a>').join('')}</nav><div class=flex><button class=cvtop onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><button onclick="translatePage()">${zh?'EN':'中文'}</button><button class=menu onclick="$('nav').classList.toggle('open')">☰</button></div>`
 $('nav').onclick=()=>$('nav').classList.remove('open')
-main.innerHTML=`<div class=hero id=hero><small>滕舒涵　✳　HANGZHOU　↔　HONG KONG</small>
-<svg class=thread viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden=true><path pathLength="1" d="M-22 100 Q160 -28 337 76 T750 69 Q1020 -40 1200 81 C1400 203 1510 40 1370 48 S1490 375 1290 399 Q1100 451 914 371 T398 392 Q60 506 -8 341"/></svg>
-<h1>Emma<button class=portrait onclick="shuffle()" aria-label="${t('Change portrait|换张照片')}"><img alt="Shuhan Teng" src="film/14.webp"><span class=stamp>${t('Hi! ↻|你好 ↻')}</span></button><i>Teng</i></h1>
-<p>${t('I’m Emma, a master’s student at the University of Hong Kong. I’ve interpreted for Red Bull Racing at the Chinese Grand Prix and planned 17 livestreams for US creators that reached over 100,000 people.|我是滕舒涵，香港大学硕士在读。我在 F1 中国大奖赛为红牛车队做口译，也为美区主播独立策划了 17 场主题直播，累计覆盖 10 万余人。')}</p>
-<div class=jumps><a href="#portfolio">${t('Portfolio ✳|作品集 ✳')}</a>${projects.map((r,i)=>'<a href="#works/'+i+'">'+t(r[0])+' ↘</a>').join('')}</div></div>
-
+main.innerHTML=`<div class=hero id=hero>
+<div class=intro><small>HANGZHOU　↔　HONG KONG　 /　 HKU</small>
+<h1><span>EMMA</span><span>TENG<span class=dot>.</span></span></h1>
+<div class=byline>滕舒涵 <i>Seek more, live more.</i></div>
+<p>${t('I study at the University of Hong Kong. I’ve interpreted for Red Bull Racing at the Chinese Grand Prix, researched Olympic sports at TCL and planned 17 US livestreams reaching 100,000+ viewers.|香港大学硕士在读。在 F1 中国大奖赛为红牛车队做口译，在 TCL 研究奥运项目，也为美区主播策划了 17 场主题直播，触达 10 万余人。')}</p>
+<a class=enter href="#portfolio">${t('Explore my work|打开作品集')} <span>↗</span></a></div>
+<div class=sky><div class=galaxy>
+<div class=rings aria-hidden=true><u></u><u></u><u></u></div>
+<button class=deck onclick="shuffle()" aria-label="${t('Change portrait|换张照片')}">
+${[21,58,14].map(n=>'<img draggable=false alt="Emma Teng" src="'+pic(n)+'">').join('')}
+<svg viewBox="0 0 260 95" aria-hidden="true"><path pathLength="1" d="M88 19 C111 -8 37 19 34 36 Q30 44 67 35 C10 52 0 91 80 56 L95 38 L78 65 Q117 25 106 46 L99 60 Q138 25 126 50 Q106 82 153 36 L137 60 Q176 18 160 53 Q200 16 181 48 Q166 75 200 44 Q215 26 221 36 C216 21 188 53 198 54 Q204 57 224 33 Q203 66 253 34 M53 83 Q138 60 235 60"/></svg>
+</button></div><button class=nextpic onclick="shuffle()">01 / 05　${t('Shuffle photos|换张照片')}　↻</button></div>
+<div class=jumps>${projects.map((r,i)=>'<a href="#works/'+i+'"><sup>0'+(i+1)+'</sup> '+t(r[0])+' ↗</a>').join('')}</div></div>
 <section class=work id=works>${title(0,'Selected <i>work</i>|做过的事','Choose a company|选择公司查看项目')}<div class=tags></div><div class=job></div></section>
 <section class=studio id=portfolio>${title(0,'The <i>portfolio</i>|作品集','Pick a cover · Click a page to zoom|选一本展开，点击内页放大')}
 <div class=shelf>${pieces.map((v,j)=>`<button style="--paper:${['#e93328','#2f2035','#fdbbc2','#fbb43f','#d9f58a','#692731','#e95732'][j]};--type:${[0,1,5,6].includes(j)?'#fff6de':'#401b29'}" onclick="location.hash='portfolio/${j}'"><small>${v[1]}</small><b>${v[0]}</b><strong>${t(v[2])} ↗</strong></button>`).join('')}</div><div class=exhibit aria-live=polite></div></section>
@@ -250,12 +288,52 @@ main.innerHTML=`<div class=hero id=hero><small>滕舒涵　✳　HANGZHOU　↔�
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究与论文'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+let turning=false,dx=null
+main.addEventListener('pointermove',e=>{
+if(still.matches||e.pointerType!=='mouse'||$('#hero').hidden)return
+let g=$('.galaxy')
+g.style.setProperty('--rx',(e.clientX/innerWidth-.5)*22+'deg')
+g.style.setProperty('--ry',(.5-e.clientY/innerHeight)*17+'deg')
+})
+main.addEventListener('pointerdown',e=>{dx=e.target.closest('.deck')?e.clientX:null})
+main.addEventListener('pointerup',e=>{if(dx!==null&&Math.abs(dx-e.clientX)>35)shuffle();dx=null})
 function shuffle(){
-let portrait=$('.portrait img')
-pos=(pos+1)%5;portrait.src=pic([14,58,61,64,62][pos])
-portrait.animate([{transform:'rotateY(85deg)'},{transform:'rotateY(0)'}],{duration:370})
+if(turning)return
+let d=$('.deck'),top=d.querySelector('img:last-of-type')
+turning=true
+let a=top.animate([{transform:'none'},{transform:'translate(85%,-12%) rotate(22deg)',opacity:0}],{duration:still.matches?0:300,easing:'ease-in',fill:'forwards'})
+a.onfinish=()=>{
+pos=(pos+1)%5
+d.prepend(top);top.src=pic([14,58,21,64,62][(pos+2)%5]);a.cancel()
+d.querySelector('img:last-of-type').animate([{transform:'translate(16%,1%) rotate(9deg)'},{transform:'none'}],{duration:still.matches?0:400})
+$('.nextpic').textContent='0'+(pos+1)+' / 05　'+t('Shuffle photos|换张照片')+'　↻'
+setTimeout(()=>turning=false,100)
 }
-function translatePage(){zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';paint();route()}
+}
+function leaf(old,i){
+let book=$('.readout')
+if(!old||still.matches)return
+let dir=i>Number(old.dataset.index)?1:-1
+if(innerWidth<=950){book.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:330});return}
+let sheet=document.createElement('div')
+sheet.style.cssText='position:absolute;inset:0;pointer-events:none;perspective:1550px;z-index:3'
+book.append(sheet)
+let flip=document.createElement('div')
+flip.style.cssText='position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;'+(dir>0?'left:50%;transform-origin:left':'left:0;transform-origin:right')
+sheet.append(flip)
+for(let side of [0,1]){
+let face=document.createElement('div')
+face.style.cssText='position:absolute;inset:0;overflow:hidden;background:#fffaf0;backface-visibility:hidden;transform:rotateY('+180*side+'deg);box-shadow:0 3px 16px #321c1830'
+let page=(side?book:old).cloneNode(false)
+page.style.cssText='position:absolute;top:0;margin:0;width:200%;max-width:none;height:100%;padding:3vh 6%;'+((dir>0)!==!!side?'right:0':'left:0')
+page.append(...[...(side?book:old).children].slice(0,2).map(x=>x.cloneNode(true)))
+face.append(page);flip.append(face)
+}
+sheet.inert=true
+flip.animate([{transform:'rotateY(0)'},{transform:'rotateY('+(-180*dir)+'deg)'}],{duration:670,easing:'cubic-bezier(.36,.06,.15,1)',fill:'both'}).onfinish=()=>sheet.remove()
+}
+function translatePage(){pos=0;zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';paint();route()}
 function route(){
 let [id,n,m]=location.hash.slice(1).split('/'),i=Number(n)||0
 if(id==='experience'){id='works';i=[1,0,3,4][i]||0}
@@ -275,6 +353,12 @@ let r=projects[i]
 $('.job').innerHTML='<div class=visual>'+light(r[3],t(r[0]))+'</div><div><small class=label>'+t(r[1])+'</small><h3>'+t(summary[i])+'</h3><p>'+t(r[2])+'</p>'+(r[4]||'')+'</div>'
 }
 if(sub)document.getElementById(sub).open=true
+document.querySelectorAll('.mosaic figure').forEach((el,j)=>el.style.setProperty('--j',j%6))
+if(!still.matches&&main.dataset.scene!==id){
+let pane=document.getElementById(id)
+pane.animate([{opacity:.4,clipPath:'inset(0 0 14% 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:460,easing:'cubic-bezier(.18,.8,.3,1)'})
+}
+main.dataset.scene=id
 window.scrollTo(0,0)
 }
 onhashchange=route;document.documentElement.lang=zh?'zh':'en';paint();route()
