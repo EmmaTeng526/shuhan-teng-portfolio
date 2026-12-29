@@ -342,7 +342,46 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 .sketch svg,.sketch .emmaArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;overflow:visible}
 .sketch .emmaArt{transform-origin:50% 90%;transform:rotate(calc(var(--x,0)*4deg)) rotateY(calc(var(--x,0)*16deg)) translateY(calc(var(--y,0)*4px));transition:transform .3s ease-out;filter:drop-shadow(0 6px 4px #582c1312)}
 #photography .albumbook figure.diaryPerson{grid-template-rows:minmax(0,1fr)}
-</style>
+
+#overture{position:fixed;inset:0;z-index:9999;width:100%;height:100%;display:grid;grid-template-columns:55% 45%;align-items:center;padding:6vw;color:#ffedbe;background:radial-gradient(ellipse at 80% 70%,#443122,transparent 45%),#181513;isolation:isolate;overflow:hidden;cursor:pointer;transition:clip-path .56s cubic-bezier(.72,0,.16,1);clip-path:inset(0)}
+#overture.exit{clip-path:inset(0 0 100%);pointer-events:none}
+#overture:before,.world:before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");opacity:.11}
+.prologue{position:relative;text-align:center;rotate:-6deg;z-index:2}
+.prologue b{display:inline-block;font:bold 5.5vw/1.1 Georgia;color:#231d16;background:linear-gradient(135deg,#fff2c9,#ca984a 76%,#ffe7a7);padding:.03em .055em;margin:.03em;box-shadow:0 3px 0 #705123;rotate:-5deg;animation:toss .46s both;animation-delay:calc(var(--i)*24ms)}
+.prologue b:nth-child(even){rotate:6deg;background:#fff6df;font-style:italic}
+.prologue b:nth-child(3n){background:#302720;color:#ffe2a1;outline:1px solid #d8b471}
+.prologue i{display:inline-block;width:.25em;font-size:5vw}
+@keyframes toss{from{opacity:0;transform:translateY(40px) rotate(-18deg)}}
+.desk{position:relative;width:min(39vw,66svh);aspect-ratio:1;margin:auto}
+.desk:before{content:'';position:absolute;inset:6%;border-radius:50%;background:linear-gradient(145deg,#a66b29,#fff1bf 50%,#cb934d);box-shadow:10px 12px 0 #100e0d,0 0 0 1px #f4d28b,0 0 0 10px #191717,0 0 0 11px #99733f}
+.desk img{position:absolute;width:100%;height:100%;object-fit:contain;animation:bob 2s ease-in-out infinite alternate}
+.meter{position:absolute;bottom:10%;left:12%;width:31%;text-align:left;font:12px monospace;letter-spacing:.12em}
+.meter output{float:right}.meter:after{display:block;content:'';height:5px;border-radius:6px;margin-top:12px;background:linear-gradient(90deg,#e5b55d,#fff1c6) left/var(--progress,0%) 100% no-repeat,#ffffff25}
+.skip{position:absolute;right:5%;top:5%;font:13px monospace;letter-spacing:.1em}
+.spark{position:absolute;color:#dda841;font:normal 2.4vw Georgia;animation:glint 2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glint{to{scale:.6;rotate:30deg;opacity:.6}}
+#hero .real .sketch,#hero .muse:not(.real)>img{display:none!important}
+#hero .muse>img,#hero .sketch{transform:none;animation:appearArt .45s ease-out}
+@keyframes appearArt{from{opacity:0;transform:rotateY(65deg) scale(.94)}}
+#hero .muse span,#hero .real span{width:36px;height:36px;display:grid;place-items:center;padding:0;background:#211d19;color:#f7d798;border:1px solid #daba79;font:22px Georgia;left:83%;bottom:4%}
+#hero .real span:after{display:none}
+.sketch .doll{position:absolute;inset:0;margin:auto;max-width:100%;height:100%;width:auto;transform-origin:50% 90%;transform:rotate(calc(var(--x,0)*2deg));transition:transform .24s}
+.orbit{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+.world{isolation:isolate}.world:after{content:'';position:absolute;inset:2% 31%;background:radial-gradient(ellipse,#efc97570,transparent 70%);z-index:-2;pointer-events:none}
+.token.pass{top:1%;left:18%;rotate:-9deg;background:#28211d;color:#f8dfa4;border-radius:.35em;padding:.6em 1em;border:1px solid #be9256;box-shadow:0 0 0 3px #2b221d,0 8px 15px #49372133;display:flex;align-items:center;gap:.65em;font:bold 1.45cqw Georgia}
+.pass img{width:2.2em;border-radius:45%}
+.token.skills{right:16%;bottom:1%;rotate:8deg;background:none;box-shadow:none;color:#372716;font:italic bold 2.35cqw Georgia;padding:.35em .75em;border:2px solid #97692b;border-radius:50%}
+.skills:before{content:'';position:absolute;inset:4% -5%;border:1px solid #af7c37;border-radius:50%;rotate:-15deg}
+.skills:after{content:'✦';position:absolute;right:0;top:-.4em;color:#d3962d}
+#hero .race{background:linear-gradient(120deg,#c49548,#ffecb7,#d6a253)}
+@media(max-width:760px){
+#overture{grid-template-columns:100%;grid-template-rows:auto auto;align-content:center;gap:6svh;padding:4vw 4vw 12svh}
+.prologue b{font-size:10vw}.desk{width:min(73vw,41svh)}.meter{width:64%;left:18%;bottom:8%}
+.token.pass{font-size:3cqw;top:30%;left:3%;padding:.5em}.token.skills{font-size:4.3cqw;right:4%;bottom:17%}
+.world .print{right:3%;top:29%}.world .muse span{left:74%!important;bottom:0!important}
+.world .orbit{height:80%;top:20%;width:170%;left:-35%}.spark{font-size:5vw}
+}
+.sketch .doll{aspect-ratio:2/3}.sketch .doll .emmaArt{transform:none}.iris{transition:transform .09s ease-out}.sketch .eyes{width:100%;height:100%}.eyes g{transform-box:fill-box;transform-origin:center;animation:blinkEye 5s infinite}@keyframes blinkEye{48%,52%{scale:1}50%{scale:1 .09}}</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -552,13 +591,18 @@ $('header').innerHTML=`<nav><a href="#hero">${t('Home|首页')}</a>${nav.map(([i
 $('nav').onclick=()=>$('nav').classList.remove('open')
 main.innerHTML=`<div id=hero class=atelier>
 <div class=passport>HANGZHOU　✈　HONG KONG　 ·　 HKU</div>
-<div class=world><h1>Emma <em>Teng</em></h1>
+<div class=world><svg class=orbit aria-hidden=true viewBox="0 0 1200 400" fill="none" stroke="#bd9144">
+<g opacity=".75"><ellipse cx="600" cy="202" rx="245" ry="130" transform="rotate(-36 600 202)" stroke-dasharray="6 6"/><ellipse cx="600" cy="202" rx="266" ry="134" transform="rotate(24 600 202)"/>
+<path d="M312 43Q365 5 423 73C451 116 385 103 422 60T527 34M715 352Q770 316 771 358T867 350" stroke-width="2" stroke-dasharray="5 6"/></g>
+<g transform="translate(401 119) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2s infinite alternate"/></g><g transform="translate(736 71) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.2s infinite alternate"/></g><g transform="translate(810 282) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.4s infinite alternate"/></g><g transform="translate(453 325) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.6s infinite alternate"/></g><g transform="translate(347 77) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.8s infinite alternate"/></g><g transform="translate(694 333) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 3s infinite alternate"/></g><g transform="translate(839 100) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 3.2s infinite alternate"/></g><g transform="translate(349 289) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 3.4000000000000004s infinite alternate"/></g></svg>
+<button class="token pass" onclick="resume()"><img alt="" src="${pic(14)}">Résumé ↓</button>
+<a class="token skills" href="#skills">Skills ↗</a><h1>Emma <em>Teng</em></h1>
 <button class=muse onclick="this.classList.toggle('real')" aria-label="${t('Switch illustration and portrait|切换插画与本人照片')}">
 <img src="${pic(14)}" alt="滕舒涵">
-<div class=sketch><img class=emmaArt alt="" src="film/emma-ink.svg" fetchpriority=high><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
+<div class=sketch><div class=doll><img class=emmaArt alt="" src="film/emma-gold.svg" fetchpriority=high><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><defs><clipPath id="eye0"><ellipse cx="174" cy="237" rx="18" ry="20"/></clipPath></defs><ellipse cx="174" cy="237" rx="19" ry="21" fill="#422117"/><g clip-path="url(#eye0)"><ellipse cx="174" cy="237" rx="18" ry="20" fill="#fff7ef"/><g class=iris><ellipse cx="174" cy="237" rx="12" ry="17" fill="#462418" stroke="#21120f" stroke-width="2"/><ellipse cx="174" cy="234" rx="8" ry="11" fill="#261610"/><circle cx="179" cy="231" r="3.6" fill="white"/><circle cx="171" cy="246" r="2" fill="#d99955"/></g></g><defs><clipPath id="eye1"><ellipse cx="260" cy="251" rx="21" ry="19"/></clipPath></defs><ellipse cx="260" cy="251" rx="22" ry="20" fill="#422117"/><g clip-path="url(#eye1)"><ellipse cx="260" cy="251" rx="21" ry="19" fill="#fff7ef"/><g class=iris><ellipse cx="260" cy="251" rx="12" ry="17" fill="#462418" stroke="#21120f" stroke-width="2"/><ellipse cx="260" cy="248" rx="8" ry="11" fill="#261610"/><circle cx="265" cy="245" r="3.6" fill="white"/><circle cx="257" cy="260" r="2" fill="#d99955"/></g></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
 <g class="prop podium" fill="#ffdc81"><path d="M125 264h-17q0 36 34 33m53-33h17q0 36-34 33"/><path d="M122 255h76Q195 300 166 307v12h21v12h-54v-12h21v-12Q125 300 122 255Z"/><path fill="white" d="M160 262l5 11 11 1-9 8 3 11-10-6-10 6 3-11-9-8 11-1Z"/></g>
 <g class="prop live"><rect x="98" y="269" width="124" height="60" rx="16" fill="#332421"/><circle cx="117" cy="298" r="7" fill="#ffa4ab"/><text x="134" y="308" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="white">LIVE</text></g>
-</g></svg></div><span>${t('Meet me|看看本人')} ↻</span></button>
+</g></svg></div><span>↻</span></button>
 <a class="token race" href="#field/0"><b>F1　▞▞▞</b>SHANGHAI　↗</a>
 <a class="token print" href="#photography/0"><img src="${pic(55)}" alt="">Photo diary ↗</a>
 </div>
@@ -578,13 +622,16 @@ const still=matchMedia('(prefers-reduced-motion: reduce)')
 function look(x,y){
 let m=$('.world')
 m.style.setProperty('--x',x);m.style.setProperty('--y',y)
+m.querySelectorAll('.iris').forEach(p=>p.style.transform='translate('+x*8+'px,'+y*5+'px)')
 }
-main.addEventListener('pointermove',e=>{
-if(still.matches||!e.target.closest('#hero'))return
-let r=$('.world').getBoundingClientRect()
-look(Math.tanh(4*(e.clientX/innerWidth-.5)),Math.tanh(3*((e.clientY-r.top)/r.height-.5)))
+document.addEventListener('pointermove',e=>{
+if(still.matches)return
+let r=$('.doll').getBoundingClientRect()
+if(!r.width||r.bottom<0)return
+let x=e.clientX-r.left-.434*r.width,y=e.clientY-r.top-.325*r.height,d=Math.max(42,Math.hypot(x,y))
+look(x/d,y/d)
 })
-main.addEventListener('pointerout',e=>{if(e.target.closest('#hero')&&!e.relatedTarget?.closest?.('#hero'))look(0,0)})
+document.addEventListener('pointerleave',()=>look(0,0))
 function leaf(old,i,book){
 if(!old||still.matches)return
 let dir=i>Number(old.dataset.index)?1:-1
@@ -652,4 +699,33 @@ else route()
 })
 history.scrollRestoration='manual'
 onhashchange=route;document.documentElement.lang=zh?'zh':'en';init()
+
+function welcome(){
+if(still.matches||location.hash&&location.hash!=='#hero')return
+const el=document.createElement('button')
+el.id='overture'
+el.setAttribute('aria-label',t('Welcome To My World! Skip intro|Welcome To My World! 跳过开场'))
+el.innerHTML='<div class=prologue>'+['Welcome To','My World!'].map((line,j)=>Array.from(line,(c,i)=>c===' '?'<i></i>':'<b style="--i:'+(i+10*j)+'">'+c+'</b>').join('')).join('<br>')+'</div><div class=desk><img alt="" fetchpriority=high src="film/desk-gold.svg"></div><div class=meter>EMMA TENG　 /　 <output>0%</output></div><div class=skip>'+t('SKIP|跳过')+' ↗</div>'+[[6,21],[28,16],[58,23],[51,75],[89,84],[7,68],[77,10]].map(([x,y],j)=>'<i class=spark style="left:'+x+'%;top:'+y+'%;animation-delay:-'+j*.3+'s">✦</i>').join('')
+document.body.prepend(el)
+main.inert=true;$('header').inert=true
+const start=performance.now()
+function finish(){
+if(el.classList.contains('exit'))return
+el.classList.add('exit');el.style.pointerEvents='none'
+main.inert=false;$('header').inert=false
+document.removeEventListener('keydown',key);window.removeEventListener('scroll',finish)
+setTimeout(()=>el.remove(),600)
+}
+function key(e){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish()}}
+el.onclick=finish
+document.addEventListener('keydown',key);window.addEventListener('scroll',finish,{passive:true})
+function step(now){
+if(el.classList.contains('exit'))return
+let p=Math.min(100,Math.floor((now-start)/23))
+el.style.setProperty('--progress',p+'%');el.querySelector('output').value=p+'%'
+if(p<100)requestAnimationFrame(step);else finish()
+}
+requestAnimationFrame(step)
+}
+welcome()
 </script></html>
