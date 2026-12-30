@@ -828,7 +828,7 @@ e.preventDefault()
 if(location.hash!==a.hash)history.pushState(null,'',a.hash)
 if(a.closest('.fan'))setCenter(order.indexOf(Number(a.hash.split('/')[1])))
 let target=a.hash.startsWith('#portfolio')&&main.dataset.scene==='portfolio'
-if(target&&document.startViewTransition&&!reduced())document.startViewTransition(route)
+if(target&&a.closest('.fan,.focusTitle')&&document.startViewTransition&&!reduced())document.startViewTransition(route)
 else route()
 })
 history.scrollRestoration='manual'
