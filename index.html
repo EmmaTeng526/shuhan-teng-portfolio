@@ -547,7 +547,30 @@ function toggleShow(){
  btn.setAttribute('aria-pressed',playing)
  roll()
 }
+const routes=[['Sport|国际赛事',[0,2,3]],['On stage|镜头与舞台',[1,6]],['Delegations|外事交流',[4,7]],['Business|商务现场',[5,8,9,10]]]
+function cueScene(i){
+$('.routes').innerHTML=routes.map(([name,list])=>{
+let k=list.indexOf(i),next=list[(k+1)%list.length]
+return '<button aria-pressed="'+(k>=0)+'" onclick="jumpScene('+next+')" title="'+t(scenes[next][0])+'">'+t(name)+' <sup>'+(k<0?list.length:(k+1)+'/'+list.length)+'</sup> ↗</button>'
+}).join('')
+}
+function jumpScene(n){history.replaceState(null,'','#field/'+n);stage(n,0);$('.routes [aria-pressed=true]').focus({preventScroll:true})}
+function markBook(i){
+$('.album').insertAdjacentHTML('beforeend','<div class="bookmarks" aria-label="'+t('Jump to spread|画册书签')+'">'+spreads.map(([n],k)=>'<a href="#photography/'+k+'" title="'+t(chapters[k])+'" style="--tilt:'+(k%2?3:-3)+'deg" '+(i===k?'aria-current="page"':'')+'><img src="'+pic(n)+'" alt="'+t(chapters[k])+'">'+(i===k?'<i></i>':'')+'</a>').join('')+'</div>')
+}
+const answers=[
+['Market choice|市场判断','Which sport deserves a local campaign?|奖牌多，就值得投吗？','For LA28, I compared medal results across three Games with local viewing preferences. Where the two diverge, a strong medal prospect still needs a story that local fans follow.|做 LA28 区域提案时，把三届夏奥的奖牌表现和当地观众关注度分开看。一个项目即使有夺金优势，也要看当地观众是否持续关注，才能判断它适合做全国传播，还是面向核心圈层。','LA28  /  Market selection'],
+['Storytelling|跨文化叙事','Where does a story begin?|怎样让海外观众看懂吴越？','Start with an object viewers can see. For the English shorts, I used a museum object to introduce the people behind it, matching the narration to details in the shot.|讲吴越历史，先让观众看见一件文物。英文出镜时，从镜头里的细节讲到使用它的人，再带出时代背景。陌生的文化名词，放进具体的生活场景里解释。','Hangzhou  /  On camera'],
+['Growth|增长分析','Where did viewers drop off?|直播表现下滑，先看什么？','Across 90+ streams for seven US creators, I compared views, follows, engagement and diamonds. Weak reach points to timing. A busy room with little spending calls for a closer look at interaction during the live battle.|复盘 7 位美区主播的 90 余场直播时，先对照观看量、涨粉和互动，再看钻石收入。进房人数少，回查开播时段；观众活跃却付费少，重点复盘连麦节奏和互动设计。','TikTok US  /  Creator call']]
+function proof(k){
+let [label,q,body,cap]=answers[k],el=$('.portraitProof'),a=$('.answer')
+el.innerHTML=(k===2?'<button onclick="enlarge(this)"><img src="'+usVideoCall+'" alt="'+t('Creator call|主播视频沟通')+'"></button>':shot(k===0?0:42,k===0?'Emma':t(label)))+'<figcaption>'+ (k===0?'Emma Teng':cap)+'</figcaption>'
+a.innerHTML='<b>'+t(q)+'</b><p>'+t(body)+'</p><a href="#'+(k===0?'portfolio/0':k===1?'portfolio/5':'portfolio/4')+'">'+t(valueStories[k][3])+' ↗</a>'
+document.querySelectorAll('.proofNav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
+if(!still.matches)for(let x of [el,a])x.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:390})
+}
 function stage(i,j){
+cueScene(i)
 sceneAt=i;roll()
 choices('.events',scenes.map(r=>r[0]),'field',i)
 document.querySelectorAll('.events a').forEach((a,k)=>a.insertAdjacentHTML('afterbegin','<img alt="" src="'+pic(scenes[k][3][0])+'">'))
@@ -759,6 +782,8 @@ const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|
 let auto=true, timer, observer
 function schedule(){
  clearTimeout(timer)
+ let line=$('.bookmarks i')
+ if(line){line.getAnimations().forEach(x=>x.cancel());if(auto&&!still.matches&&!document.hidden&&!box.open)line.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],5100)}
  let b=$('.albumbook')
  let btn=$('#playDiary')
  if(btn){btn.textContent=auto?t('Ⅱ Pause|Ⅱ 暂停'):t('▷ Play|▷ 自动翻页');btn.setAttribute('aria-pressed',auto)}
@@ -793,7 +818,7 @@ let a=spreads[i],base=personal?4:0,count=personal?3:4
 let half=(arr,k)=>'<div class="paper layout'+arr.length+'">'+arr.map(frame).join('')+'<small>'+h((i-base)*2+k)+'　 /　'+h(count*2)+'</small></div>'
 let cut=i===3?3:a.length===4?2:1
 target.innerHTML='<div class="readout albumbook spread'+i+'" data-index="'+i+'">'+half(a.slice(0,cut),1)+half(a.slice(cut),2)+'</div><div class=turn><a href="#photography/'+((i+6)%7)+'" aria-label="Previous">←</a>'+chapters.map((c,j)=>j>=base&&j<base+count?link(j,c,j===i):'').join('')+'<a href="#photography/'+((i+1)%7)+'" aria-label="Next">→</a></div>'
-leaf(old,i,$('.albumbook'));bindDiary()
+markBook(i);leaf(old,i,$('.albumbook'));bindDiary()
 }
 let startX
 main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.folio')?e.touches[0].clientX:null},{passive:true})
@@ -838,11 +863,11 @@ main.innerHTML=`<div id=hero class=atelier>
 <div class=deskNav><button onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><a href="#skills">${t('Skills|技能')} ↗</a><a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a><a href="#portfolio/5">${t('On camera|英文出镜')} ↗</a><a href="#photography/0">${t('Photo diary|影像日记')} ↗</a></div></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
-<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 左右滑动或点选照片')}<div class=stage><div class=events></div><article></article></div></section>
+<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 左右滑动或点选照片')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
-<section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
+<section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2><figure class=portraitProof></figure></div>
 <div class=why><small class=kicker>EMMA TENG　 /　 滕舒涵</small><h3>${t('Audience insight, bilingual storytelling and a way to measure both.|从受众判断到双语表达，再到效果验证')}</h3><p>${t(data[2][0][2])}</p>
-${valueStories.map(([url,title,body,cta])=>`<article><a href="#${url}">${t(cta)} ↗</a><b>${t(title)}</b><p>${t(body)}</p></article>`).join('')}
+<div class=proofNav>${answers.map(([label],k)=>'<button onclick="proof('+k+')">'+t(label)+'</button>').join('')}</div><article class=answer aria-live=polite></article>
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=phone><a href="tel:+8613867893458">+86 138 6789 3458</a><button onclick="copyContact(this)">${t('WeChat · Same number · Copy|微信同号 · 点击复制')}</button></div><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
@@ -890,7 +915,7 @@ dest.scrollIntoView({block:'start',behavior:reduced()||!main.dataset.ready?'inst
 }
 function route(){navigate(...location.hash.slice(1).split('/'))}
 function init(){
-paint();fan();job(0);stage(0,0);wall(0)
+paint();proof(0);fan();job(0);stage(0,0);wall(0)
 watcher?.disconnect()
 watcher=new IntersectionObserver(entries=>entries.forEach(e=>{
 if(!e.isIntersecting)return
