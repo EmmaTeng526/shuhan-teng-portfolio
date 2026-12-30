@@ -414,7 +414,12 @@ main .filmLinks a:hover{transform:translateY(-3px);box-shadow:0 6px 15px #352309
 @media(min-width:951px){.casebody>.brief{display:grid;grid-template-columns:max-content 1fr 54%;column-gap:8px;align-items:center}.brief small,.brief h4{grid-column:1/3}.brief p{grid-column:3;grid-row:1/4;border-left:1px solid #836f54;padding-left:2vw;margin-left:1vw}.brief button{justify-self:start}.casecopy dd{line-height:1.6}.casecopy dt{padding-top:12px}.casebody .showcase img{max-height:47vh}.sample0 img{max-height:25vh!important}}
 @media(max-width:950px){.workline{display:block}.workline b{display:block;margin-bottom:4px}.markets>div{font-size:12px}.brief p{margin-top:12px}.casebody .brief button{padding:7px 11px}}
 .why>h3{font:normal clamp(25px,2.15vw,43px)/1.33 Georgia;margin:12px 0}.why>p,.why article p{font-size:clamp(15px,1.12vw,20px);line-height:1.77}.why article{padding:16px 0;border-top:1px solid #b49763}.why article p{margin:6px 0 0;clear:both}.why article b{font-size:clamp(17px,1.3vw,23px)}.why article a{float:right;margin:2px 0 5px 10px;color:#73501e;font-size:13px}.why details summary{font-size:17px}#photography .paper{backface-visibility:hidden;animation:none!important}#photography .albumbook{isolation:isolate;overflow:hidden;animation:none!important}#score{position:fixed;right:16px;bottom:18px;z-index:60;border-radius:30px;background:#251f1a;color:#efd69a;padding:10px 16px;font-size:13px}@media(max-width:600px){.why article a{float:none;display:block;width:fit-content;margin:0 0 7px}}
-</style>
+.halo{position:absolute;pointer-events:none;inset:2% 0;margin:auto;height:93%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle at 38% 32%,#ffefc2,#eec67380 68%,#cb8a2d44);border:1px solid #c4985055;box-shadow:0 0 0 9px #fff8e287,0 0 0 10px #c5985040}.halo:after{content:"";position:absolute;inset:-21px;border-radius:50%;background:repeating-conic-gradient(#b38135aa 0 .35deg,transparent .35deg 4deg);mask:radial-gradient(closest-side,transparent 97%,black 98%);animation:orbitDial 110s linear infinite}@keyframes orbitDial{to{rotate:1turn}}
+.dispatch{position:absolute;z-index:2;display:grid;gap:4px;font:clamp(11px,.92cqw,17px)/1.25 Arial;color:#523517;border-left:2px solid #ae782c;padding-left:10px;transition:.3s}.dispatch b{font:bold 1.5em Georgia;color:#231a12}.dispatch:hover{transform:translateY(-5px);border-color:#201914}.leftD{left:30%;bottom:7%}.rightD{left:65%;top:4%}
+.casebar{align-items:center;gap:12px}.casebar .backShelf{display:flex;align-items:center;gap:12px;padding:10px 20px;border-radius:32px;background:#241e19;color:#ffe4ab;font:600 17px Arial;transition:.3s}.backShelf i{font:26px Georgia;transition:.4s}.backShelf:hover i{transform:rotate(-17deg) scale(1.15)}.casebar .backShelf:hover{background:#714a18;transform:translateX(-4px)}.quickShelf{display:flex;align-items:end;justify-content:center;gap:4px;margin-right:auto}.quickShelf a{width:32px;transition:.35s;transform-origin:bottom}.quickShelf svg{width:100%;display:block}.quickShelf a[aria-current]{outline:2px solid #99692b;outline-offset:2px;translate:0 -4px}.quickShelf a:is(:hover,:focus-visible){transform:translateY(-4px) scale(1.55) rotate(-6deg);z-index:2}.casebar>a:last-child{font-size:14px}
+#field .spot{touch-action:pan-y;perspective:950px}#field .spot button{transform:rotateY(var(--lean,0deg));transition:transform .4s}#field .spot .second{rotate:3deg;box-shadow:0 10px 24px #42230e20}#field .spot .second img{object-fit:contain;background:#fffdfa;padding:5px}.reel{display:flex;align-items:center;gap:12px;margin-top:16px;font:13px monospace}#field .reel a,.reel button{margin:0;border-radius:30px;border:1px solid #aa8c5c;display:grid;place-items:center;width:42px;height:42px;font-size:21px;transition:.25s}.reel button{width:auto;padding:0 16px;background:#251f18;color:#ffe3a2;font:14px Arial}#field .reel a:hover,.reel button:hover{background:#e6c387;color:#251f18}.track{height:2px;background:#e6dac4;margin-top:15px}.track i{display:block;background:#986c29;height:100%;transform-origin:left;animation:meter .6s ease-out}@keyframes meter{from{transform:scaleX(0)}}#field .events a:has(+a:hover),#field .events a:hover+a{transform:translateY(-5px) rotate(0)}
+.phone{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 5vh}.phone a{font:normal clamp(25px,3vw,55px) Georgia}.phone button{padding:11px 20px;border-radius:32px;border:1px solid #ceb27b;color:#ffe4ab;font-size:16px}
+@media(max-width:950px){.halo{height:68%;top:15%}.dispatch{display:none}.casebar{flex-wrap:wrap;gap:10px}.casebar .backShelf{font-size:14px;padding:8px 12px;gap:5px}.quickShelf{order:4;width:100%;gap:8px;margin-top:6px}.quickShelf a{width:min(9vw,33px)}.casebar span{display:none}.reel{gap:8px}.reel button{padding:0 12px}.phone{gap:10px}}@media(prefers-reduced-motion:reduce){.halo:after,.track i{animation:none}}</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -500,7 +505,27 @@ pieces[6][3]='I planned 16 posts for domestic and overseas channels. Exposure ro
 const F=data[1],scenes=[F[0],['HZICC|太平年出镜','HZICC · Hangzhou',pieces[5][3],[42,25],projects[4][4]],['Asian Games|杭州亚运会','Hangzhou · Esports','I coordinated with six delegations and officials at the digital sports demonstration, interpreting in 30+ technical sessions and answering over 80 questions. I later helped proofread the English official report.|数智竞技表演赛上，我对接 6 支代表队和裁判，承担 30 多场技术口译，解答 80 多个问题。赛后参与《官方报告》英文校对。',[9]],['CFS Finals|CFS 总决赛','Esports · Backstage','At the grand finals I switched between interpreting for stage technicians and translating backstage interviews.|总决赛后台，我一边为舞台技术团队做口译，一边承担幕后采访翻译。',[17]],F[3],['Dubai Tourism|迪拜旅游局','Hangzhou · Roadshow','I interpreted seven meetings between Hilton Dubai and Chinese businesses, noting over 20 requests. Three discussions continued after the event.|在迪拜希尔顿与国内企业的 7 场一对一洽谈中，我负责口译、梳理 20 多项需求，其中 3 场洽谈进入后续跟进。',[44]],['The Sound of Music|音乐之声','Musical · Backstage','Behind the curtain on the touring production of The Sound of Music, I interpreted for the technical crew.|原版音乐剧《音乐之声》巡演期间，我在幕后为舞台技术团队做口译。',[5]],['MOFCOM|商务部研修','International exchange','I welcomed visiting delegations and supported exchanges at the Academy for International Business Officials.|我在商务部国际商务官员研修学院参与来访代表团接待与交流工作。',[36,37,38]],['Trade talks|一带一路','Hangzhou · Business matching','I interpreted for Hangzhou businesses meeting potential partners from Belt and Road countries and regions.|在杭州民营企业与“一带一路”国家和地区对接交流会上，为双方商务洽谈提供口译。',[24]],['Trade fair|杭州羽交会','Hangzhou · Exhibitions','I worked on the exhibition floor, interpreting conversations between exhibitors and visitors.|在杭州羽交会参与展会运营，为参展方和来访者的现场交流提供口译。',[40,41]],['Land Rover|路虎越野','Huzhou · Land Rover','I interpreted technical training and supported six off-road test drives, collecting more than 20 comments from participants.|在湖州路虎越野体验中心，我为技术培训提供口译，协助 6 场越野试驾，收集 20 多条体验反馈。',[43]]]
 const groups=[[55,47,49,48,50],[53,54,56,57],[46,51,52,45],[64,62,60,61,58,59,63]],diary=[...data[3],...data[4]]
 function choices(q,labels,id,i){$(q).innerHTML=labels.map((n,j)=>'<a href="#'+id+'/'+j+'" '+(j===i?'aria-current="page"':'')+'>'+t(n)+'</a>').join('')}
+async function copyContact(b){
+try{await navigator.clipboard.writeText('13867893458');b.textContent=t('WeChat ID copied ✓|微信号已复制 ✓')}catch{b.textContent='13867893458';let r=document.createRange();r.selectNodeContents(b);getSelection().removeAllRanges();getSelection().addRange(r)}}
+let playing=false,showTimer,sceneAt=0
+function roll(){
+ clearTimeout(showTimer)
+ if(playing)showTimer=setTimeout(()=>{if(!document.hidden&&!box.open&&main.dataset.scene==='field')moveScene(1);else roll()},6200)
+}
+function moveScene(d){
+ let n=(sceneAt+d+scenes.length)%scenes.length
+ history.replaceState(null,'','#field/'+n)
+ stage(n,0)
+}
+function toggleShow(){
+ playing=!playing
+ let btn=$('.reel button')
+ btn.textContent=playing?t('Ⅱ Pause|Ⅱ 暂停'):t('▶ Play all|▶ 连续浏览')
+ btn.setAttribute('aria-pressed',playing)
+ roll()
+}
 function stage(i,j){
+sceneAt=i;roll()
 choices('.events',scenes.map(r=>r[0]),'field',i)
 document.querySelectorAll('.events a').forEach((a,k)=>a.insertAdjacentHTML('afterbegin','<img alt="" src="'+pic(scenes[k][3][0])+'">'))
 let strip=$('#field .events'),active=strip.querySelector('[aria-current]')
@@ -510,6 +535,20 @@ $('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+
 let other=imgs[(j+1)%imgs.length]
 if(imgs.length>1&&[0,4].includes(i))$('.spot').insertAdjacentHTML('beforeend',shot(other,t(name)).replace('<button','<button class=second'))
 $('.thumbs').children[j]?.setAttribute('aria-current','true')
+let spot=$('.stage .spot'),aside=$('.stage .aside')
+aside.insertAdjacentHTML('beforeend','<div class=reel><a href="#field/'+((i+10)%11)+'" aria-label="'+t('Previous scene|上一段现场')+'">←</a><span>'+h(i+1)+' / 11</span><a href="#field/'+((i+1)%11)+'" aria-label="'+t('Next scene|下一段现场')+'">→</a><button aria-pressed="'+playing+'" onclick="toggleShow()">'+(playing?t('Ⅱ Pause|Ⅱ 暂停'):t('▶ Play all|▶ 连续浏览'))+'</button></div><div class=track><i style="width:'+((i+1)*100/11)+'%"></i></div>')
+let start
+spot.onpointerdown=e=>{start=[e.clientX,e.clientY]}
+spot.onpointercancel=()=>start=null
+spot.ondragstart=()=>false
+spot.onpointerup=e=>{if(!start)return;let dx=start[0]-e.clientX,dy=start[1]-e.clientY;start=null;if(Math.abs(dx)>45&&Math.abs(dy)<Math.abs(dx))moveScene(dx>0?1:-1)}
+spot.onpointermove=e=>{if(still.matches||e.pointerType!=='mouse')return;let r=spot.getBoundingClientRect();spot.style.setProperty('--lean',((e.clientX-r.left)/r.width-.5)*9+'deg')}
+spot.onpointerleave=()=>spot.style.setProperty('--lean','0deg')
+if(!still.matches){
+spot.animate([{clipPath:'inset(0 95% 0 0)'},{clipPath:'inset(0 -5% 0 -5%)'}],{duration:540,easing:'cubic-bezier(.2,.8,.2,1)'})
+aside.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420})
+}
+
 }
 const edit=[
 ['Arenas|电竞场景','How does a screen earn a place in esports? I compared three routes in my TCL research. A pro team puts the hardware in daily use, a game partnership makes image quality visible and a public tournament lets players try it themselves.|屏幕品牌如何让玩家感受到产品差异？我在 TCL 的研究里，把职业战队、游戏合作和大众赛事放在一起比较。战队看设备能否进入日常训练，游戏看画质差异能否被看见，大众赛事则看普通玩家有没有机会亲手体验。'],
@@ -543,7 +582,8 @@ let r=projects[i],links=[[6],[0,1,2],[4],[],[5]][i]
 $('.roster').innerHTML=names.map((n,j)=>'<a href="#works/'+j+'" '+(j===i?'aria-current="page"':'')+'><small>'+h(j+1)+'</small><img alt="" '+(j===3?'onerror="llError(this)"':'')+' src="'+pic(projects[j][3][0])+'"><strong>'+t(n)+'</strong><span>'+t(summary[j])+'</span><em>↗</em></a>').join('')
 $('.record').innerHTML='<div class=kicker>'+t(r[1])+'</div><h3>'+t(heads[i])+'</h3>'+ (i===4?films():'')+metrics(i)+[1,3,5].map(k=>'<div class=workline><b>'+t(stories[i][k])+'</b><span>'+t(stories[i][k+1])+'</span></div>').join('')+'<div class=prooflinks>'+links.map(j=>'<a href="#portfolio/'+j+'">'+t(pieces[j][2])+' ↗</a>').join('')+(i===3?'<button onclick="this.nextElementSibling.hidden=!this.nextElementSibling">'+t('See process comparison|查看流程对比')+' ＋</button><div class=steps hidden>'+[7,5].map((k,j)=>'<div>'+[4,3][j]+t(' weeks| 周')+' '+('<i></i>'.repeat(k))+'</div>').join('')+'</div>':'')+'</div>'
 }
-let center=3
+const order=[0,4,6,2,1,5,3]
+let center=0
 function coverArt(i){
 let shapes='',tone=['#b83218','#13111e','#f4cf45','#932637','#f5b5c7','#47242b','#e2e1db'][i],ink=['#fff2d5','#f399dc','#1b1924','#ffd586','#251622','#f4d29e','#211f1d'][i]
 if(i===0)for(let j=0;j<9;j++)shapes+='<rect x="'+(-165+j*12)+'" y="'+(62+j*12)+'" width="'+(440-j*24)+'" height="'+(340-j*24)+'" rx="150" stroke-width="4" transform="rotate(-38 150 210)"/>'
@@ -578,9 +618,9 @@ row.ondragstart=e=>e.preventDefault()
 function setCenter(i){
 center=(i+70)%7
 Array.from($('.fan').children).forEach((el,j)=>{
-let d=(j-center+10)%7-3
+let d=(order.indexOf(j)-center+10)%7-3
 el.style.setProperty('--d',d);el.style.setProperty('--a',Math.abs(d));el.style.zIndex=10-Math.abs(d);el.toggleAttribute('data-front',!d)})
-$('.focusTitle').innerHTML='<a href="#portfolio/'+center+'">'+h(center+1)+' / 07　 '+t(pieces[center][2])+' ↗</a>'
+$('.focusTitle').innerHTML='<a href="#portfolio/'+order[center]+'">'+h(center+1)+' / 07　 '+t(pieces[order[center]][2])+' ↗</a>'
 }
 pieces[0][3]='I built an eight-market planning deck for LA28. I compared medal performance across three Games with local viewing interest so regional teams could distinguish a strong medal prospect from a strong audience opportunity.|为洛杉矶奥运营销规划，我把 8 个市场的奖牌表现和观众兴趣分开呈现。区域团队可以先看哪些项目有稳定的本地观众，再判断该把传播重点放在明星冲金、项目普及还是参与体验。'
 pieces[1][3]='For the esports marketing deck I mapped three partner types to three goals. Clubs build credibility with players, game partnerships show picture quality in context, and open tournaments give fans a hands-on trial.|我为电竞 IP 营销方案梳理了三条合作路径。职业战队提供训练场景，游戏联名让画质差异进入具体关卡，大众赛事把围观的玩家带到体验位。合作对象取决于品牌希望玩家做出什么动作。'
@@ -615,14 +655,25 @@ parent.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===b
 let p=parent.querySelector('p')
 p.textContent=t(briefs[i][k+1]);if(!still.matches)p.animate([{opacity:.2,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280})
 }
+pieces[0][3]='For TCL’s LA28 planning, I built an eight-market comparison that separated competitive strength from audience demand. I used three editions of medal results, local viewing preferences and four emerging sports to identify where regional teams could build a campaign around an athlete or a participation experience.|为支持 TCL 洛杉矶奥运营销规划，我整理 8 个市场的项目优先级对照表，将三届夏奥的奖牌表现与当地观众偏好分开评估，并为滑板、攀岩、腰旗橄榄球和棒球梳理品牌参与场景。'
+analysisRows[0]=['Market prioritisation|区域优先级','Compare sports that stay in the local top three across Games with medal prospects. Strong results alone can overstate a sport’s local appeal.|先筛选连续两届进入当地关注度前三的项目，再核对奖牌表现，避免用夺牌数量代替观众规模。','Campaign choice|传播资源分配','Where audience interest and results align, evaluate athlete partners. For less familiar sports, test participation formats before investing in a face.|关注度和竞技优势重合时，优先评估运动员合作。规则陌生的新项目，可先用线下体验降低参与门槛。']
+pieces[3][2]='Festival logistics|中秋活动运营方案'
+pieces[3][3]='For 30–40 newcomers to Hong Kong, I designed a Mid-Autumn route through Victoria Park and Tai Hang. The proposal sets out group sizes, checkpoints and fallback routes so first-time visitors can navigate festival crowds.|「月满港城」面向 30–40 名初到香港的新生。针对节庆人流密集、参与者不熟悉路线的情况，我把维园至大坑的行程拆成集合、转场、分流三个节点，在策划案中明确组长职责、时间窗口和备选路线。'
+analysisRows[3]=['Group design|分组与转场','Groups of eight meet at Tin Hau A2. Leaders confirm attendance and allow 15 minutes for the walk to Tai Hang.|天后站 A2 出口集合，每组约 8 人。组长出发前核对人数，转场预留 15 分钟步行至大坑。','Contingency plan|分流与应急','At 21:00 leaders confirm who stays and who returns. If the fire dragon is cancelled, finish at the lantern festival instead.|21:00 由组长确认留在大坑与返回维园的两组名单。若舞火龙取消，改在维园赏灯收尾。']
+pieces[4][2]='US creator growth|美区直播增长'
+pieces[4][3]='I built a dashboard for seven US creators at Shiyin Shiguang. I compared 90+ livestreams to diagnose traffic and conversion issues, then planned 17 themed streams reaching over 100,000 viewers. Paid conversion rose 25% and monthly diamonds grew 23%.|在杭州拾音时光传媒负责 TikTok 美区主播运营期间，我为 7 位主播搭建经营看板，复盘 90 余场直播，独立策划 17 场主题直播，累计触达 10 万余人。项目付费转化率提升 25%，月度钻石量增长 23%。'
+pieces[6][2]='Event operations|机器人赛事运营'
+analysisRows[6]=['Channel strategy|分平台传播','I adapted product features and match highlights for domestic and overseas audiences. The 16 planned posts saw a 70% increase in exposure.|从机器人产品特性与赛事看点提炼选题，按海内外受众调整文案。共策划 16 条图文，相关内容曝光提升 70%。','Launch readiness|商城上线与赛前联调','I coordinated review of five memoranda and three contracts and raised three technical issues across 20+ test rounds.|跟进 5 份备忘录及 3 份合同的财税、法务审核。在 2 场测试赛、20 余轮联调中记录并反馈 3 项运行与环境问题。']
+pieces[6][3]='At Ant Group I worked across three parts of a robotics competition. I planned audience-facing content, checked product information and partner terms for the event store, and helped test the venue before launch.|在蚂蚁集团，我同时跟进机器人赛事的内容传播、商城筹备与赛前测试。对外将技术信息转化为观众能理解的赛事看点，对内与合作企业核对商品信息及合作条款，协调审核与现场问题反馈。'
+analysisRows[1]=['Club partnerships|战队合作与粉丝参与','A fan match with a professional player brings training equipment into a real match. The audience can see what the player watches during a replay.|以 T1 粉丝对抗赛为例，职业选手与玩家同场竞技，可把设备从舞台陈列转为实战与赛后复盘工具。','Game and tournament partnerships|游戏联名与赛事体验','Compare title-specific image tuning with open-entry events. One demonstrates a visual difference, the other enables hands-on trials.|《影之刃零》专属画质适合用同一关卡对比画面细节。G-League 开放参赛，则能把产品试用嵌入玩家的真实对战。']
 function caseView(i){
 let section=$('#portfolio'),detail=$('.caseview'),open=Number.isInteger(i)&&!!pieces[i]
 section.classList.toggle('expanded',open)
 if(!open){detail.innerHTML='';return}
-setCenter(i)
+setCenter(order.indexOf(i))
 let v=pieces[i],a=analysisRows[i],visual=[1,3,6].includes(i)?artwork(i):v[4].map((n,j)=>shot(n,t(v[5][j]))).join('')
 let note=t(['Original charts|区域营销提案原页','Partnership scenarios|电竞合作场景重绘','Market analysis · original slide|市场热度原页','Route study · redrawn|方案动线重绘','Creator operations · work record|主播运营工作记录','Film stills|出镜画面','Personal project recap|个人工作复盘重绘'][i])
-detail.innerHTML='<div class=casebar><a href="#portfolio">↖ '+t('All projects|全部作品')+'</a><span>'+v[1]+'　/　'+h(i+1)+'</span><a href="#works/'+[1,1,1,1,2,4,0][i]+'" '+(i===3?'hidden':'')+'>'+t('Experience|相关经历')+' ↗</a></div><div class=casebody><div class=casecopy><h2>'+t(v[2])+'</h2>'+(i===5?films():'')+'<p>'+t(v[3]).replace('点开下方原页，可以分别看两种口径。','')+'</p><dl>'+[0,2].map(j=>'<dt>'+t(a[j])+'</dt><dd>'+t(a[j+1])+'</dd>').join('')+'</dl>'+(i===3?'<button onclick="enlarge(this)">'+t('View proposal|查看策划原稿')+' ↗<img hidden src="film/70.webp" alt="HKSU"></button>':'')+'</div><div><div class="showcase sample'+i+'">'+visual+'</div><small>'+note+'　 /　'+t('Click to zoom|点击放大')+'</small>'+(i===2?markets():'')+'</div>'+sample(i)+'</div>'
+detail.innerHTML='<div class=casebar><a class=backShelf href="#portfolio"><i aria-hidden=true>▥</i> '+t('All projects|作品集总览')+' ↗</a><div class=quickShelf>'+order.map((k,p)=>'<a href="#portfolio/'+k+'" aria-label="'+t(pieces[k][2])+'" title="'+t(pieces[k][2])+'" '+(i===k?'aria-current="page"':'')+'>'+coverArt(k)+'</a>').join('')+'</div><span>'+v[1]+'　/　'+h(order.indexOf(i)+1)+'</span><a href="#works/'+[1,1,1,1,2,4,0][i]+'" '+(i===3?'hidden':'')+'>'+t('Experience|相关经历')+' ↗</a></div><div class=casebody><div class=casecopy><h2>'+t(v[2])+'</h2>'+(i===5?films():'')+'<p>'+t(v[3]).replace('点开下方原页，可以分别看两种口径。','')+'</p><dl>'+[0,2].map(j=>'<dt>'+t(a[j])+'</dt><dd>'+t(a[j+1])+'</dd>').join('')+'</dl>'+(i===3?'<button onclick="enlarge(this)">'+t('View proposal|查看策划原稿')+' ↗<img hidden src="film/70.webp" alt="HKSU"></button>':'')+'</div><div><div class="showcase sample'+i+'">'+visual+'</div><small>'+note+'　 /　'+t('Click to zoom|点击放大')+'</small>'+(i===2?markets():'')+'</div>'+sample(i)+'</div>'
 }
 const spreads=[[55,47],[53,54,56,57],[45,46,52],[51,50,48,49],[64,62],[59,58,60],[61,63]]
 const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
@@ -640,7 +691,7 @@ function schedule(){
  timer=setTimeout(()=>{if(!auto||document.hidden||box.open||!b.isConnected||b.getBoundingClientRect().bottom<72||b.getBoundingClientRect().top>innerHeight)return
  wall(next)
  if(location.hash.startsWith('#photography'))history.replaceState(null,'','#photography/'+next)
- },6500)
+ },5100)
 }
 document.addEventListener('visibilitychange',schedule)
 box.addEventListener('close',schedule)
@@ -670,6 +721,8 @@ main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.foli
 main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>55)turnBook(Math.sign(d))}startX=null},{passive:true})
 function turnBook(d){
 if(box.open)return
+if(main.dataset.scene==='field'){moveScene(d);return}
+if(main.dataset.scene==='portfolio'&&$('#portfolio').classList.contains('expanded')){let k=order[(center+d+7)%7];history.pushState(null,'','#portfolio/'+k);route();return}
 if(main.dataset.scene==='portfolio'&&!$('#portfolio').classList.contains('expanded')){setCenter(center+d);return}
 if(main.dataset.scene!=='photography'&&!document.activeElement.closest('#photography'))return
 let b=$('.albumbook')
@@ -683,7 +736,7 @@ $('header').innerHTML=`<nav><a href="#hero">${t('Home|首页')}</a>${nav.map(([i
 $('nav').onclick=()=>$('nav').classList.remove('open')
 main.innerHTML=`<div id=hero class=atelier>
 <div class=passport>HANGZHOU　✈　HONG KONG　 ·　 HKU</div>
-<div class=world><svg class=orbit aria-hidden=true viewBox="0 0 1200 400" fill="none" stroke="#bd9144">
+<div class=world><div class=halo></div><a class="dispatch leftD" href="#portfolio/0"><b>LA28 ↗</b>${t('8 markets|8 个区域市场')}</a><a class="dispatch rightD" href="#portfolio/5"><b>HZICC ↗</b>${t('2 films in English|2 支英文短片')}</a><svg class=orbit aria-hidden=true viewBox="0 0 1200 400" fill="none" stroke="#bd9144">
 <g opacity=".75"><ellipse cx="600" cy="202" rx="245" ry="130" transform="rotate(-36 600 202)" stroke-dasharray="6 6"/><ellipse cx="600" cy="202" rx="266" ry="134" transform="rotate(24 600 202)"/>
 <path d="M312 43Q365 5 423 73C451 116 385 103 422 60T527 34M715 352Q770 316 771 358T867 350" stroke-width="2" stroke-dasharray="5 6"/></g>
 <g transform="translate(401 119) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2s infinite alternate"/></g><g transform="translate(736 71) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.2s infinite alternate"/></g><g transform="translate(810 282) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.4s infinite alternate"/></g><g transform="translate(453 325) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.6s infinite alternate"/></g><g transform="translate(347 77) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 2.8s infinite alternate"/></g><g transform="translate(694 333) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 3s infinite alternate"/></g><g transform="translate(839 100) scale(1)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 3.2s infinite alternate"/></g><g transform="translate(349 289) scale(0.65)"><path d="M0-21Q2-2 14 0Q2 2 0 21Q-2 2-14 0Q-2-2 0-21" fill="#ebbc59" stroke="#493216" stroke-width="2" style="animation:glint 3.4000000000000004s infinite alternate"/></g></svg>
@@ -691,7 +744,7 @@ main.innerHTML=`<div id=hero class=atelier>
 <a class="token skills" href="#skills">Skills ↗</a><h1>Emma <em>Teng</em></h1>
 <button class=muse onclick="this.classList.toggle('real')" aria-label="${t('Switch illustration and portrait|切换插画与本人照片')}">
 <img src="${pic(14)}" alt="滕舒涵">
-<div class=sketch><div class=doll><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><defs><image id="standing" href="film/emma-hello.svg" width="500" height="750"/><clipPath id="bodyCut"><path d="M0 0H500V750H0V270H160V213H96V270H0Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath><clipPath id="waveCut"><path d="M96 213H160V275H96Z"/></clipPath><clipPath id="glance"><ellipse cx="196" cy="173" rx="20" ry="19"/><ellipse cx="257" cy="187" rx="22" ry="18"/></clipPath></defs><use href="#standing" clip-path="url(#bodyCut)"/><g class="gesture"><use href="#standing" clip-path="url(#waveCut)"/></g><g class="iris"><use href="#standing" clip-path="url(#glance)"/></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
+<div class=sketch><div class=doll><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><defs><image id="standing" href="film/emma-bun.svg" width="500" height="750"/><clipPath id="bodyCut"><path d="M0 0H500V750H0V270H160V213H96V270H0Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath><clipPath id="waveCut"><path d="M96 213H160V275H96Z"/></clipPath><clipPath id="glance"><ellipse cx="209" cy="169" rx="23" ry="19"/><ellipse cx="278" cy="169" rx="22" ry="18"/></clipPath></defs><use href="#standing" clip-path="url(#bodyCut)"/><g class="gesture"><use href="#standing" clip-path="url(#waveCut)"/></g><g class="iris"><use href="#standing" clip-path="url(#glance)"/></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
 <g class="prop podium" fill="#ffdc81"><path d="M125 264h-17q0 36 34 33m53-33h17q0 36-34 33"/><path d="M122 255h76Q195 300 166 307v12h21v12h-54v-12h21v-12Q125 300 122 255Z"/><path fill="white" d="M160 262l5 11 11 1-9 8 3 11-10-6-10 6 3-11-9-8 11-1Z"/></g>
 <g class="prop live"><rect x="98" y="269" width="124" height="60" rx="16" fill="#332421"/><circle cx="117" cy="298" r="7" fill="#ffa4ab"/><text x="134" y="308" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="white">LIVE</text></g>
 </g></svg></div><span>↻</span></button>
@@ -703,13 +756,13 @@ main.innerHTML=`<div id=hero class=atelier>
 <a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('07 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|七个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
-<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
+<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 左右滑动或点选照片')}<div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
 <div class=why><small class=kicker>EMMA TENG　 /　 滕舒涵</small><h3>${t('Audience insight, bilingual storytelling and a way to measure both.|从受众判断到双语表达，再到效果验证')}</h3><p>${t(data[2][0][2])}</p>
 ${valueStories.map(([url,title,body,cta])=>`<article><a href="#${url}">${t(cta)} ↗</a><b>${t(title)}</b><p>${t(body)}</p></article>`).join('')}
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
-<footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
+<footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=phone><a href="tel:+8613867893458">+86 138 6789 3458</a><button onclick="copyContact(this)">${t('WeChat · Same number · Copy|微信同号 · 点击复制')}</button></div><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 function look(x,y){
@@ -773,7 +826,7 @@ let a=e.target.closest('a[href^="#"]')
 if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return
 e.preventDefault()
 if(location.hash!==a.hash)history.pushState(null,'',a.hash)
-if(a.closest('.fan'))setCenter(Number(a.hash.split('/')[1]))
+if(a.closest('.fan'))setCenter(order.indexOf(Number(a.hash.split('/')[1])))
 let target=a.hash.startsWith('#portfolio')&&main.dataset.scene==='portfolio'
 if(target&&document.startViewTransition&&!reduced())document.startViewTransition(route)
 else route()
