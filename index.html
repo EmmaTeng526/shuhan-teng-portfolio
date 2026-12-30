@@ -465,6 +465,60 @@ main .filmLinks a:hover{transform:translateY(-3px);box-shadow:0 6px 15px #352309
 #profile .why .answer a{float:none;margin:12px 0 0;color:#805622;font-size:15px}
 #profile .why .answer p{margin:7px 0}
 @media(max-width:760px){.routes button{font-size:12px;padding:8px 1px}.routes sup{display:none}#profile .portraitProof{margin-top:10px;width:95%}#profile .portraitProof img{height:24svh}.proofNav{gap:10px}.proofNav button{font-size:13px}.portraitProof figcaption{padding:12px 0 0}}
+ 
+main section.parcel{position:relative}
+main section.parcel.sealed{display:block!important;padding:0!important;overflow:hidden;isolation:isolate}
+main section.parcel.sealed>:not(.unwrap),.parcel:not(.sealed)>.unwrap{display:none!important}
+.parcel>.unwrap{position:relative;width:100%;min-height:calc(100svh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,46px);padding:46px 0;background:radial-gradient(ellipse at 50% 38%,#fffdf6,#e9dfcf);color:#2e2319;overflow:hidden;font:14px system-ui}
+#field>.unwrap{background:radial-gradient(ellipse at 50% 40%,#463933,#1f1a18 80%);color:#f3dfb4}
+#photography>.unwrap{background:radial-gradient(ellipse at center,#fffdf7,#f1e9db)}
+.unwrap:before,.relic:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' opacity='.34' d='M0 0h160v160H0z'/%3E%3C/svg%3E");opacity:.45;z-index:4}
+.unwrap .editionNo{font:12px Georgia;letter-spacing:.27em;text-transform:uppercase}
+.unwrap .prompt{font:500 15px system-ui;letter-spacing:.12em;border-bottom:1px solid #b29456;padding:8px 2px}
+.unwrap .prompt span{display:inline-block;margin-left:14px;transition:transform .35s}
+.unwrap:hover .prompt span{transform:translateX(7px)}
+.unwrap .relic{font-size:min(1vw,1.45svh);position:relative;display:block;width:38em;height:25em;box-shadow:0 2em 3em -1em #20120570,0 .4em .6em #40281026;transform:rotate(-4deg);transition:transform .65s cubic-bezier(.2,.8,.2,1);perspective:110em;margin:4em 0 2em;border-radius:.5em}
+.unwrap:is(:hover,:focus-visible) .relic{transform:translateY(-.6em) rotate(-1deg)}
+.unwrap .relic>*{position:absolute;display:block}
+.unwrap .peek{background:#fffcf6;padding:.65em;box-shadow:0 .4em .9em #24180638;width:46%;top:-10%;left:42%;transform:rotate(9deg);transition:.6s}
+.unwrap .peek img{width:100%;height:12em;object-fit:cover}
+.unwrap:hover .peek{transform:translateY(-12%) rotate(12deg)}
+#field .relic{background:#bba171;border-top:4px solid #ceb58d}
+#field .relic:before{content:"";position:absolute;left:0;top:-8%;background:#ceb58d;width:39%;height:10%;border-radius:.5em .8em 0 0}
+.unwrap .jacket{inset:0;z-index:2;border-radius:.45em;transition:transform .88s cubic-bezier(.5,.02,.25,1);box-shadow:inset 0 0 0 1px #ffffff40;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7da98}
+#field .jacket{background:linear-gradient(115deg,#7a3830,#50211f);top:8%;transform-origin:bottom}
+.unwrap .jacket:after{content:"";position:absolute;inset:5%;border:1px solid #e7c78a87;pointer-events:none}
+.unwrap .jacket strong{font:italic 5.4em/.98 Georgia,serif;letter-spacing:-.055em}
+.unwrap .jacket small{font:1em Georgia;letter-spacing:.29em;margin:1.4em 0}
+.unwrap .jacket b{font:500 1.45em serif;letter-spacing:.35em;margin-top:1em}
+.unwrap .seal{z-index:5;width:5.3em;height:5.3em;border-radius:50%;background:radial-gradient(circle at 30% 20%,#ffecaf,#c4974d 56%,#956323);border:3px double #906024;box-shadow:0 .3em .4em #30190955,inset 0 0 0 2px #f7de96;color:#65401e;display:grid;place-items:center;left:43%;top:36%;transition:.4s}
+.unwrap .seal i{font:italic 2.5em Georgia}
+#field .seal{left:86%;top:66%}
+#photography .relic{width:25em;height:32em;background:#f8efdc;border-right:.5em double #d0bd93;border-bottom:.5em double #c2a775;margin:1em 0;transform:rotate(5deg)}
+#photography .jacket{background:linear-gradient(90deg,#302924,#151310 4%,#3b322a 6%,#241f1c 11%,#372e26);transform-origin:left;gap:1.2em}
+#photography .jacket strong{font-size:3.15em}
+#photography .jacket img{width:65%;height:42%;object-fit:cover;outline:1px solid #b29456;outline-offset:.4em}
+#photography .jacket b{margin:0}
+#photography .jacket small{margin:.5em 0}
+#photography .relic:before{content:"";position:absolute;inset:5%;background:url(film/55.webp) center/contain no-repeat}
+#photography .unwrap:hover .jacket{transform:rotateY(-13deg)}
+#profile .relic{background:#d2bf9b;transform:rotate(3deg)}
+.unwrap .letter{inset:5%;background:#fffdf7;color:#513720;padding:1em 0;font:italic 3em Georgia;transition:.65s}
+.unwrap .pocket{inset:0;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#ded0b6,#fff8e8 48%,#dfd0b5 49%,#fff8e7)}
+.unwrap .flap{inset:0;clip-path:polygon(0 0,100% 0,50% 59%);background:linear-gradient(#fff9ec,#e5d6b9);transform-origin:top;transition:.6s}
+#profile .unwrap .relic b{bottom:12%;width:100%;font:normal 1.65em serif;letter-spacing:.24em;color:#684e32}
+#profile .seal{top:44%}
+.unwrap:hover .seal{transform:rotate(-12deg) scale(1.12)}
+.unwrap.opening .seal{transform:scale(1.4);opacity:0}
+#field .opening .jacket{transform:rotateX(-116deg)}
+#field .opening .peek{transform:translate(-25%,-45%) rotate(0) scale(1.4)}
+#photography .unwrap.opening .jacket{transform:rotateY(-151deg)}
+.opening .flap{transform:rotateX(175deg)}
+.opening .letter{transform:translateY(-45%);transition-delay:.3s}
+.unwrap.opening{opacity:0;transition:opacity .32s .73s;pointer-events:none}
+main .parcel>.rewrap{position:absolute;right:4vw;top:6px;color:#78562b;font:13px system-ui;z-index:8;padding:5px 9px;background:#fff9ec;border-radius:18px;border:1px solid #c6a87888}
+@media(max-width:760px){.unwrap .relic{font-size:min(2vw,1.45svh)}#photography .relic{font-size:min(2.6vw,1.42svh)}main section.parcel:not(.sealed){padding-top:48px!important}.unwrap .editionNo{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.parcel .unwrap *{transition:none!important}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -556,7 +610,7 @@ try{await navigator.clipboard.writeText('13867893458');b.textContent=t('WeChat I
 let playing=false,showTimer,sceneAt=0
 function roll(){
  clearTimeout(showTimer)
- if(playing)showTimer=setTimeout(()=>{if(!document.hidden&&!box.open&&main.dataset.scene==='field')moveScene(1);else roll()},6200)
+ if(playing)showTimer=setTimeout(()=>{if(!document.hidden&&!box.open&&main.dataset.scene==='field'&&!$('#field').classList.contains('sealed'))moveScene(1);else roll()},6200)
 }
 function moveScene(d){
  let n=(sceneAt+d+scenes.length)%scenes.length
@@ -810,7 +864,7 @@ function schedule(){
  let b=$('.albumbook')
  let btn=$('#playDiary')
  if(btn){btn.textContent=auto?t('Ⅱ Pause|Ⅱ 暂停'):t('▷ Play|▷ 自动翻页');btn.setAttribute('aria-pressed',auto)}
- if(!auto||!b||document.hidden||box.open)return
+ if(!auto||!b||b.closest(".sealed")||document.hidden||box.open)return
  let r=b.getBoundingClientRect()
  if(Math.min(r.bottom,innerHeight)-Math.max(r.top,72)<r.height*.6)return
  let next=(Number(b.dataset.index)+1)%spreads.length
@@ -847,6 +901,7 @@ let startX
 main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.folio')?e.touches[0].clientX:null},{passive:true})
 main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>55)turnBook(Math.sign(d))}startX=null},{passive:true})
 function turnBook(d){
+if(document.getElementById(main.dataset.scene)?.classList.contains("sealed"))return
 if(box.open)return
 if(main.dataset.scene==='field'){moveScene(d);return}
 if(main.dataset.scene==='portfolio'&&$('#portfolio').classList.contains('expanded')){let k=order[(center+d+11)%11];history.pushState(null,'','#portfolio/'+k);route();return}
@@ -931,14 +986,54 @@ if(id==='portfolio')caseView(n==null?-1:i)
 if(id==='works')job(projects[i]?i:0)
 if(id==='field')stage(i===11?10:scenes[i]?i:0,Number(m)||0)
 if(id==='photography')wall(spreads[i]?i:7)
+if(sub||i>0||m!=null)openParcel(id)
 if(sub)document.getElementById(sub).open=true
 let dest=document.getElementById(sub||id)
 if(!sub&&Math.abs(dest.getBoundingClientRect().top-$('header').offsetHeight)<12)return
 dest.scrollIntoView({block:'start',behavior:reduced()||!main.dataset.ready?'instant':'smooth'})
 }
 function route(){navigate(...location.hash.slice(1).split('/'))}
+const unwrapped=new Set()
+function parcels(){
+const items=[
+['field','01   /   FIELD NOTES','Open the dossier|拆开现场档案','<span class="peek"><img alt="" src="'+pic(scenes[0][3][0])+'"></span><span class="jacket"><small>SHANGHAI　·　HANGZHOU</small><strong>In the field</strong><b>我在现场</b><small>11 STORIES</small></span><span class="seal"><i>✦</i></span>'],
+['photography','02   /   PRIVATE COLLECTION','Open the album|翻开影像日记','<span class="jacket"><small>TWENTY FRAMES</small><img alt="" src="'+pic(47)+'"><strong>Photo Diary</strong><b>影像日记</b></span>'],
+['profile','03   /   FROM EMMA, WITH LOVE','Break the seal|启封来信','<span class="letter">Dear you,</span><span class="pocket"></span><span class="flap"></span><b>再认识一下</b><span class="seal"><i>E</i></span>']]
+for(const [id,label,cta,art] of items){
+const el=document.getElementById(id)
+el.classList.add('parcel')
+el.classList.toggle('sealed',!unwrapped.has(id))
+el.insertAdjacentHTML('beforeend','<button class="unwrap" aria-label="'+t(cta)+'"><span class="editionNo">'+label+'</span><span class="relic" aria-hidden="true">'+art+'</span><span class="prompt">'+t(cta)+'<span>→</span></span></button><button class="rewrap">↶ '+t('Close|合上')+'</button>')
+const btn=el.querySelector('.unwrap'),close=el.querySelector('.rewrap')
+btn.onclick=()=>{
+if(btn.classList.contains('opening'))return
+btn.classList.add('opening')
+setTimeout(()=>{
+if(!el.isConnected)return
+btn.classList.remove('opening')
+const here=el.getBoundingClientRect().bottom>90&&el.getBoundingClientRect().top<innerHeight*.7
+openParcel(id)
+if(here){el.scrollIntoView({behavior:'instant',block:'start'});close.focus({preventScroll:true})}
+if(!still.matches)el.animate([{opacity:.35,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450})
+},still.matches?0:1040)
+}
+close.onclick=()=>{
+unwrapped.delete(id);el.classList.add('sealed')
+history.replaceState(null,'','#'+id)
+el.scrollIntoView({behavior:'instant',block:'start'});btn.focus({preventScroll:true})
+if(id==='photography')schedule()
+}
+}
+}
+function openParcel(id){
+let el=document.getElementById(id)
+if(!el?.classList.contains('sealed'))return
+el.classList.remove('sealed');unwrapped.add(id)
+if(id==='photography')bindDiary()
+if(id==='field')stage(sceneAt,0)
+}
 function init(){
-paint();proof(0);fan();job(0);stage(0,0);wall(0)
+paint();proof(0);fan();job(0);stage(0,0);wall(0);parcels()
 watcher?.disconnect()
 watcher=new IntersectionObserver(entries=>entries.forEach(e=>{
 if(!e.isIntersecting)return
