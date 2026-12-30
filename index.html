@@ -392,7 +392,7 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 #photography .albumbook [inert]>div>div:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#42271320,transparent 18%,#fff4 52%,transparent 85%,#55331314);pointer-events:none}
 @media(max-width:950px){#field .events a{min-width:99px}#field .events{padding-top:23px}#photography .tags{gap:6px 12px}#playDiary{padding:4px 8px}}
 #playDiary[aria-pressed=true]{color:#ffe4ac;background:#211e1c}#playDiary[aria-pressed=false]{background:#fff9ed;color:#493522}
-.sketch .gesture{transform-origin:151px 358px;transform:rotate(calc(var(--x,0)*-3deg + var(--y,0)*-8deg));transition:transform .48s cubic-bezier(.2,.8,.3,1)}
+.sketch .gesture{transform-origin:148px 267px;transform:rotate(calc(var(--x,0)*5deg + var(--y,0)*-4deg));transition:transform .48s cubic-bezier(.2,.8,.3,1)}
 .sketch .doll{transform:perspective(850px) rotateY(calc(var(--x,0)*6deg)) rotate(calc(var(--x,0)*1.3deg));transition:transform .45s ease-out}
 #hero .prop{translate:30px -15px}
 .filmLinks{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
@@ -413,6 +413,7 @@ main .filmLinks a:hover{transform:translateY(-3px);box-shadow:0 6px 15px #352309
 #portfolio .casecopy h2{font-size:clamp(32px,3.45vw,70px);letter-spacing:-.03em;margin-bottom:2vh}.casebody{margin-top:3vh;row-gap:0;align-items:center}.casebody>div{min-width:0}.casebody>.brief{grid-column:1/-1;background:#26211e;color:#fcf5e7;padding:clamp(16px,1.6vw,32px);margin:2vh 0 0}.casebody .brief small{color:#e1bd84}.casebody .brief button{padding:7px 15px;border-radius:30px;color:#fff5de;border:1px solid #ab916b;font-size:14px;margin:3px 6px 3px 0}.casebody .brief button[aria-pressed=true]{background:#eed09a;color:#211d1a}.brief p{font-size:clamp(15px,1.13vw,21px);text-wrap:pretty}.markets{margin-top:14px;padding:14px 0 0;border-top:1px solid #c2a476}.markets>div{display:grid;grid-template-columns:minmax(8em,33%) 1fr 45px;align-items:center;gap:10px;margin:9px 0;font-size:14px}.markets i{height:7px;background:linear-gradient(to right,#98672a var(--pct),#ebe4d8 var(--pct))}.markets small{color:#705234}.markets b{text-align:right}
 @media(min-width:951px){.casebody>.brief{display:grid;grid-template-columns:max-content 1fr 54%;column-gap:8px;align-items:center}.brief small,.brief h4{grid-column:1/3}.brief p{grid-column:3;grid-row:1/4;border-left:1px solid #836f54;padding-left:2vw;margin-left:1vw}.brief button{justify-self:start}.casecopy dd{line-height:1.6}.casecopy dt{padding-top:12px}.casebody .showcase img{max-height:47vh}.sample0 img{max-height:25vh!important}}
 @media(max-width:950px){.workline{display:block}.workline b{display:block;margin-bottom:4px}.markets>div{font-size:12px}.brief p{margin-top:12px}.casebody .brief button{padding:7px 11px}}
+.why>h3{font:normal clamp(25px,2.15vw,43px)/1.33 Georgia;margin:12px 0}.why>p,.why article p{font-size:clamp(15px,1.12vw,20px);line-height:1.77}.why article{padding:16px 0;border-top:1px solid #b49763}.why article p{margin:6px 0 0;clear:both}.why article b{font-size:clamp(17px,1.3vw,23px)}.why article a{float:right;margin:2px 0 5px 10px;color:#73501e;font-size:13px}.why details summary{font-size:17px}#photography .paper{backface-visibility:hidden;animation:none!important}#photography .albumbook{isolation:isolate;overflow:hidden;animation:none!important}#score{position:fixed;right:16px;bottom:18px;z-index:60;border-radius:30px;background:#251f1a;color:#efd69a;padding:10px 16px;font-size:13px}@media(max-width:600px){.why article a{float:none;display:block;width:fit-content;margin:0 0 7px}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -464,7 +465,11 @@ const notes=['Warm light catches the edge of a cloud over Hangzhou.|杭州上空
 data[3].forEach((r,i)=>r[2]=notes[i])
 data[4].forEach((r,i)=>r[2]=['City lights beyond the terrace.|露台外的城市夜景。','A portrait against the green.|绿荫下的定格。','A curtain of water behind me.|身后是一整面水帘。','“Seek more, live more.”|“Seek more, live more.”','Drawing at Hong Kong Disneyland.|在香港迪士尼乐园画画。','At the table.|餐桌前的一刻。','By the snowflake fountain at Hong Kong Disneyland’s World of Frozen.|香港迪士尼乐园，冰雪奇缘小镇的雪花喷泉前。'][i])
 const summary=['Robotics events · 16 posts, 70% more exposure|机器人赛事运营 · 16 条图文，曝光提升 70%','HQ · Global brand marketing · Sports & esports|总部全球品牌管理中心 · 体育与电竞 IP 营销','17 themed streams · Paid conversion up 25%|17 场主题直播 · 付费转化率提升 25%','European onboarding · Four weeks to three|欧洲商户运营 · 入驻周期从 4 周缩至 3 周','10+ bilingual campaigns · Two films presented in English|参与十余场双语传播活动，出镜主持两支英文短片']
-data[2][0][2]="I’m Shuhan Teng, also known as Emma. I study translation at the University of Hong Kong. At TCL headquarters I worked on Olympic athlete partnerships and esports marketing with the Global Brand Management Center. At LianLian Global, I worked with risk, compliance and product teams to cut European merchant onboarding from four weeks to three.|我是滕舒涵，香港大学翻译硕士在读。在 TCL 总部全球品牌管理中心，我参与奥运代言人筛选和电竞 IP 营销策划。在连连支付，我和风控、合规、产品团队一起，把欧洲商户的平均入驻周期从四周缩短到三周。";
+data[2][0][2]="I’m Emma, a translation master’s student at the University of Hong Kong. I work best when a team has a clear goal but needs to decide what to say, to whom, and how to tell whether it worked.|我是滕舒涵，香港大学翻译硕士在读。我最擅长的，是在团队明确目标、还没确定打法时，找到值得争取的受众，想清楚该说什么，再用数据检验判断。"
+const valueStories=[
+['portfolio/2','Choosing a market|判断预算该投向谁','A strong medal prospect may have a small local audience. I compare results with sustained viewing interest before recommending which athletes to consider.|一个项目有夺金希望，当地观众就一定爱看吗？我把三届夏奥的赛绩与观众偏好分开看，再用当地影响力和合作风险缩小代言人范围。','See the shortlist criteria|看代言人筛选依据'],
+['portfolio/5','Making a story travel|让陌生的故事有入口','For an overseas audience, a museum object can introduce a city more vividly than a timeline. I can take that idea from a bilingual brief to an English presentation on camera.|向海外观众讲吴越，我可以从一件馆藏文物讲起，让人先看到当时的生活，再理解这座城。从双语选题到英文出镜，我能把同一个想法讲给不同文化背景的人听。','Watch the two films|看两支英文短片'],
+['works/2','Testing the diagnosis|把问题拆到能行动','I compared 90+ livestreams to separate weak reach from weak conversion. That distinction changed what I tested next, from show times to audience prompts. Paid conversion rose 25% across the project.|直播收入增长慢，先改排期还是改互动？我对照 90 余场直播的观看、互动与礼物数据，分别处理进场不足和付费偏低。项目付费转化率提升了 25%。','See the operating results|看直播运营复盘']]
 let selected=0
 const pieces=[
 ['LA28','TCL · GLOBAL MKT','Olympic marketing|奥运区域营销','Which sports consistently win medals, and which ones draw attention? I separated those questions. Two charts compare medal counts across three Games. A separate matrix tracks spectator interest so the reader can compare the two without conflating them.|夺牌多的项目，观众也最爱看吗？我把这两个问题拆开。先用同一套柱状图比较不同市场三届夏奥的奖牌和优势项目，再用热度矩阵看关注度能否持续。点开下方原页，可以分别看两种口径。',[66,67,68],['Five markets|五国奖牌对照','Three markets|澳、土、巴优势项目','Interest over time|三届项目热度']],
@@ -621,7 +626,7 @@ detail.innerHTML='<div class=casebar><a href="#portfolio">↖ '+t('All projects|
 }
 const spreads=[[55,47],[53,54,56,57],[45,46,52],[51,50,48,49],[64,62],[59,58,60],[61,63]]
 const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
-let auto=!matchMedia("(prefers-reduced-motion: reduce)").matches, timer, observer
+let auto=true, timer, observer
 function schedule(){
  clearTimeout(timer)
  let b=$('.albumbook')
@@ -632,14 +637,11 @@ function schedule(){
  if(Math.min(r.bottom,innerHeight)-Math.max(r.top,72)<r.height*.6)return
  let next=(Number(b.dataset.index)+1)%spreads.length
  spreads[next].forEach(n=>{let im=new Image();im.src=pic(n)})
- timer=setTimeout(()=>{if(!auto||box.open||!b.isConnected)return
+ timer=setTimeout(()=>{if(!auto||document.hidden||box.open||!b.isConnected||b.getBoundingClientRect().bottom<72||b.getBoundingClientRect().top>innerHeight)return
  wall(next)
  if(location.hash.startsWith('#photography'))history.replaceState(null,'','#photography/'+next)
- },5800)
+ },6500)
 }
-function stopDiary(){auto=false;schedule()}
-main.addEventListener('pointerdown',e=>{if(e.target.closest('#photography .album,#photography .tags a'))stopDiary()})
-main.addEventListener('click',e=>{if(e.target.closest('#photography .album,#photography .tags a'))stopDiary()},true)
 document.addEventListener('visibilitychange',schedule)
 box.addEventListener('close',schedule)
 function bindDiary(){
@@ -671,7 +673,7 @@ if(box.open)return
 if(main.dataset.scene==='portfolio'&&!$('#portfolio').classList.contains('expanded')){setCenter(center+d);return}
 if(main.dataset.scene!=='photography'&&!document.activeElement.closest('#photography'))return
 let b=$('.albumbook')
-if(!b||box.open)return;stopDiary()
+if(!b||box.open)return;clearTimeout(timer)
 let next=(+b.dataset.index+d+spreads.length)%spreads.length
 history.pushState(null,'','#photography/'+next);wall(next)
 }
@@ -689,7 +691,7 @@ main.innerHTML=`<div id=hero class=atelier>
 <a class="token skills" href="#skills">Skills ↗</a><h1>Emma <em>Teng</em></h1>
 <button class=muse onclick="this.classList.toggle('real')" aria-label="${t('Switch illustration and portrait|切换插画与本人照片')}">
 <img src="${pic(14)}" alt="滕舒涵">
-<div class=sketch><div class=doll><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><image id="standing" href="film/emma-tailored.svg" width="500" height="750"/><defs><clipPath id="socket0"><path d="M187 181Q185 161 197 164Q208 165 209 182Q208 198 187 181Z"/></clipPath><clipPath id="brown0"><ellipse cx="201" cy="178" rx="8" ry="13" transform="rotate(6 201 178)"/></clipPath></defs><g clip-path="url(#socket0)"><path d="M187 181Q185 161 197 164Q208 165 209 182Q208 198 187 181Z" fill="#fffaf6"/><g class=iris><g transform="translate(-5 0)"><use href="#standing" clip-path="url(#brown0)"/></g></g></g><defs><clipPath id="socket1"><path d="M242 188Q249 166 264 177Q274 184 267 197Q238 205 242 188Z"/></clipPath><clipPath id="brown1"><ellipse cx="250" cy="187" rx="9" ry="13" transform="rotate(18 250 187)"/></clipPath></defs><g clip-path="url(#socket1)"><path d="M242 188Q249 166 264 177Q274 184 267 197Q238 205 242 188Z" fill="#fffaf6"/><g class=iris><g transform="translate(3 0)"><use href="#standing" clip-path="url(#brown1)"/></g></g></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
+<div class=sketch><div class=doll><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><defs><image id="standing" href="film/emma-hello.svg" width="500" height="750"/><clipPath id="bodyCut"><path d="M0 0H500V750H0V270H160V213H96V270H0Z" fill-rule="evenodd" clip-rule="evenodd"/></clipPath><clipPath id="waveCut"><path d="M96 213H160V275H96Z"/></clipPath><clipPath id="glance"><ellipse cx="196" cy="173" rx="20" ry="19"/><ellipse cx="257" cy="187" rx="22" ry="18"/></clipPath></defs><use href="#standing" clip-path="url(#bodyCut)"/><g class="gesture"><use href="#standing" clip-path="url(#waveCut)"/></g><g class="iris"><use href="#standing" clip-path="url(#glance)"/></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
 <g class="prop podium" fill="#ffdc81"><path d="M125 264h-17q0 36 34 33m53-33h17q0 36-34 33"/><path d="M122 255h76Q195 300 166 307v12h21v12h-54v-12h21v-12Q125 300 122 255Z"/><path fill="white" d="M160 262l5 11 11 1-9 8 3 11-10-6-10 6 3-11-9-8 11-1Z"/></g>
 <g class="prop live"><rect x="98" y="269" width="124" height="60" rx="16" fill="#332421"/><circle cx="117" cy="298" r="7" fill="#ffa4ab"/><text x="134" y="308" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="white">LIVE</text></g>
 </g></svg></div><span>↻</span></button>
@@ -704,7 +706,8 @@ main.innerHTML=`<div id=hero class=atelier>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
-<div><h3>${t('Shuhan Teng|滕舒涵')}</h3><p>${t(data[2][0][2])}</p>
+<div class=why><small class=kicker>EMMA TENG　 /　 滕舒涵</small><h3>${t('Audience insight, bilingual storytelling and a way to measure both.|从受众判断到双语表达，再到效果验证')}</h3><p>${t(data[2][0][2])}</p>
+${valueStories.map(([url,title,body,cta])=>`<article><a href="#${url}">${t(cta)} ↗</a><b>${t(title)}</b><p>${t(body)}</p></article>`).join('')}
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
@@ -712,7 +715,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)')
 function look(x,y){
 let m=$('.world')
 m.style.setProperty('--x',x);m.style.setProperty('--y',y)
-m.querySelectorAll('.iris').forEach(p=>p.style.transform='translate('+x*3.7+'px,'+y*1.6+'px)')
+m.querySelectorAll('.iris').forEach(p=>p.style.transform='translate('+x*1.6+'px,'+y*.95+'px)')
 }
 document.addEventListener('pointermove',e=>{
 if(still.matches)return
@@ -723,25 +726,13 @@ look(x/d,y/d)
 })
 document.addEventListener('pointerleave',()=>look(0,0))
 function leaf(old,i,book){
-if(!old||still.matches)return
-let prev=Number(old.dataset.index),dir=(i===0&&prev===6)||(i>prev&&!(i===6&&prev===0))?1:-1
-if(innerWidth<=950&&!book.classList.contains("albumbook")){book.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:330});return}
-let sheet=document.createElement('div')
-sheet.style.cssText='position:absolute;inset:0;pointer-events:none;perspective:1550px;z-index:3'
-book.append(sheet)
-let flip=document.createElement('div')
-flip.style.cssText='position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;'+(dir>0?'left:50%;transform-origin:left':'left:0;transform-origin:right')
-sheet.append(flip)
-for(let side of [0,1]){
-let face=document.createElement('div')
-face.style.cssText='position:absolute;inset:0;overflow:hidden;background:#fffaf0;backface-visibility:hidden;transform:rotateY('+180*side+'deg);box-shadow:0 3px 16px #321c1830'
-let page=(side?book:old).cloneNode(false)
-page.style.cssText='position:absolute;top:0;margin:0;width:200%;max-width:none;height:100%;padding:0;'+((dir>0)!==!!side?'right:0':'left:0')
-page.append(...[...(side?book:old).children].slice(0,2).map(x=>x.cloneNode(true)))
-face.append(page);flip.append(face)
-}
-sheet.inert=true
-flip.animate([{transform:'rotateY(0)'},{transform:'translateZ(24px) rotateY('+(-85*dir)+'deg) skewY('+(-2*dir)+'deg)',filter:'brightness(.89)'},{transform:'rotateY('+(-180*dir)+'deg)'}],{duration:1050,easing:'cubic-bezier(.36,.06,.15,1)',fill:'both'}).onfinish=()=>sheet.remove()
+ if(!old||still.matches||+old.dataset.index===i)return
+ const forward=(i-(+old.dataset.index)+spreads.length)%spreads.length===1||(+old.dataset.index<i&&i!==6)
+ const pages=book.querySelectorAll('.paper')
+ const page=pages[forward?1:0]
+ if(!page)return
+ page.style.transformOrigin=forward?'left center':'right center'
+ page.animate([{transform:'perspective(1350px) rotateY('+(forward?-65:65)+'deg)',filter:'brightness(.84)'},{transform:'perspective(1350px) rotateY(0deg)',filter:'brightness(1)'}],{duration:640,easing:'cubic-bezier(.18,.76,.24,1)'})
 }
 function translatePage(){if(main.dataset.scene&&main.dataset.scene!==location.hash.slice(1).split('/')[0])history.replaceState(null,'','#'+main.dataset.scene);pos=0;zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';init()}
 const reduced=()=>still.matches
@@ -790,6 +781,17 @@ else route()
 history.scrollRestoration='manual'
 onhashchange=route;document.documentElement.lang=zh?'zh':'en';init()
 
+function soundtrack(src){
+ if(!src)return
+ const a=new Audio(src),btn=document.createElement('button')
+ a.volume=.12;a.loop=true;btn.id='score';btn.hidden=true;document.body.append(btn)
+ const label=()=>{btn.textContent=(a.paused?'▶ ':'Ⅱ ')+'Heat Waves';btn.setAttribute('aria-pressed',!a.paused)}
+ a.oncanplay=()=>{label();btn.hidden=false};a.onplay=a.onpause=label
+ const unlock=()=>{document.removeEventListener('click',unlock);document.removeEventListener('keydown',unlock);a.play().catch(label)}
+ btn.onclick=e=>{e.stopPropagation();if(a.paused)unlock();else a.pause()}
+ a.play().catch(err=>{if(err.name==='NotAllowedError'){document.addEventListener('click',unlock);document.addEventListener('keydown',unlock)}})
+}
+soundtrack(document.querySelector('meta[name="soundtrack"]')?.content)
 function welcome(){
 if(still.matches||location.hash&&location.hash!=='#hero')return
 const el=document.createElement('button')
