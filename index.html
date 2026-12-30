@@ -381,7 +381,17 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 .world .print{right:3%;top:29%}.world .muse span{left:74%!important;bottom:0!important}
 .world .orbit{height:80%;top:20%;width:170%;left:-35%}.spark{font-size:5vw}
 }
-.sketch .doll{aspect-ratio:2/3}.sketch .doll .emmaArt{transform:none}.iris{transition:transform .09s ease-out}.sketch .eyes{width:100%;height:100%}.eyes g{transform-box:fill-box;transform-origin:center;animation:blinkEye 5s infinite}@keyframes blinkEye{48%,52%{scale:1}50%{scale:1 .09}}</style>
+.sketch .doll{aspect-ratio:2/3}.sketch .doll .emmaArt{transform:none}.iris{transition:transform .09s ease-out}.sketch .eyes{width:100%;height:100%}.eyes .lids{transform-box:fill-box;transform-origin:center;animation:blinkEye 5s infinite}@keyframes blinkEye{48%,52%{scale:1}50%{scale:1 .09}}#field .events{position:relative;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c6a875 transparent;padding:27px 10px 17px;isolation:isolate}
+#field .events a{flex:1 0 8%;min-width:82px;text-align:center;text-wrap:balance;line-height:1.2;font-size:clamp(11px,.83vw,15px);padding:4px 4px 8px;background:#fffefa;box-shadow:0 2px 7px #321c1830,0 0 1px #583d26;transform:rotate(-4deg) translateY(3px);transition:transform .45s cubic-bezier(.23,1,.32,1)}
+#field .events a:nth-child(even){transform:rotate(4deg) translateY(-2px)}
+#field .events a:nth-child(3n){transform:rotate(-2deg) translateY(6px)}
+#field .events a img{height:clamp(61px,9svh,114px);margin:0 0 7px;outline:0;object-fit:cover}
+#field .events a:is([aria-current],:hover,:focus-visible){transform:translateY(-11px) scale(1.07);background:#231d19;color:#ffe2aa;z-index:3;box-shadow:0 9px 16px #2b140e35}
+#field .events a[aria-current]:after{content:"";position:absolute;background:#d8b36edb;width:48%;height:12px;top:-6px;left:26%;rotate:-5deg}
+#playDiary{font-size:12px;letter-spacing:.03em;padding:6px 12px;border:1px solid #b89761;border-radius:24px;color:#523917}
+#photography .albumbook [inert]>div>div:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#42271320,transparent 18%,#fff4 52%,transparent 85%,#55331314);pointer-events:none}
+@media(max-width:950px){#field .events a{min-width:99px}#field .events{padding-top:23px}#photography .tags{gap:6px 12px}#playDiary{padding:4px 8px}}
+</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -401,7 +411,7 @@ const data=[
 ['Behind the stage|舞台背后','CFS Grand Finals / The Sound of Music','At the CFS finals I moved between stage technology and backstage interviews. On the touring production of The Sound of Music, my place was behind the curtain with the technical crew.|在 CFS 总决赛，我在舞台技术口译和幕后采访之间切换。在原版音乐剧《音乐之声》的后台，我为技术团队翻译。',[17,5]],
 ['China × Serbia|中塞交流营','China × Serbia · Minth','I volunteered as an interpreter at the China–Serbia youth camp, including simultaneous interpreting for the group CEO.|我在敏实集团中塞青年文化交流营担任志愿翻译，为集团 CEO 提供同声传译。',[30,27,28,29,31,32]],
 ['At the table|洽谈桌前','Hangzhou · Trade & tourism','Business interpreting at Dubai Tourism’s roadshow, the Belt and Road matchmaking event and Hangzhou’s feather and down trade fair.|从迪拜旅游局杭州路演到“一带一路”对接交流会、杭州羽交会，我为参展方与来访者提供商务口译。',[44,24,40,41]],
-['In session|研修现场','MOFCOM · International exchange','I worked with visiting delegations at the Academy for International Business Officials. The final frame is feedback from a separate online simultaneous interpreting assignment.|我曾在商务部国际商务官员研修学院参与接待与交流工作。最后一张记录了另一次线上同传收到的反馈。',[36,37,38,39]],
+['In session|研修现场','MOFCOM · International exchange','I worked with visiting delegations at the Academy for International Business Officials.|我曾在商务部国际商务官员研修学院参与接待与交流工作。',[36,37,38]],
 ['Games time|亚运时刻','Hangzhou · 19th Asian Games','I volunteered in Hangzhou, interpreted for the esports demonstration event and later helped proofread the English official report.|我以小青荷志愿者的身份参与杭州亚运会，承担数智竞技表演赛的技术翻译，之后参与《官方报告》英文校对。',[9]]
 ],
 [['Shuhan Teng|滕舒涵','Emma · Hong Kong / Hangzhou','I study translation at the University of Hong Kong. In Shanghai I worked in a Formula 1 paddock. In Hangzhou I stood in front of a camera to tell a story about an ancient kingdom. Both jobs begin with the same question. Who’s listening?|我在香港大学读翻译硕士。上海的 F1 围场里，我为车队做口译。回到杭州，我站在镜头前用英文讲吴越的故事。每次开口前，我都会先想，听我说话的是谁？',[14],cv],
@@ -460,12 +470,14 @@ pieces[3].splice(4,2,[70],['Proposal · Timing and crowd safety|策划原页 · 
 pieces[4].splice(4,2,[23],['Work record · US creators|美区主播运营 · 工作记录'])
 pieces[6].splice(4,2,[11],['Ant Group · At work|蚂蚁集团 · 实习留影'])
 pieces[6][3]='I planned 16 posts for domestic and overseas channels. Exposure rose 70%. For the event store I tracked five memoranda and three contracts through review. At two test events I logged three issues in 20+ rounds.|我为海内外平台策划 16 条图文，相关内容曝光提升 70%。从赛事传播转到商城上线，我跟进 5 份备忘录和 3 份合同的跨部门审核，并在两场测试赛的 20 多轮测试中记录、反馈 3 项问题。'
-const F=data[1],scenes=[F[0],['HZICC|太平年出镜','HZICC · Hangzhou',pieces[5][3],[42,25],projects[4][4]],['Asian Games|杭州亚运会','Hangzhou · Esports','I coordinated with six delegations and officials at the digital sports demonstration, interpreting in 30+ technical sessions and answering over 80 questions. I later helped proofread the English official report.|数智竞技表演赛上，我对接 6 支代表队和裁判，承担 30 多场技术口译，解答 80 多个问题。赛后参与《官方报告》英文校对。',[9]],['CFS Finals|CFS 总决赛','Esports · Backstage','At the grand finals I switched between interpreting for stage technicians and translating backstage interviews.|总决赛后台，我一边为舞台技术团队做口译，一边承担幕后采访翻译。',[17]],F[3],['Dubai Tourism|迪拜旅游局','Hangzhou · Roadshow','I interpreted seven meetings between Hilton Dubai and Chinese businesses, noting over 20 requests. Three discussions continued after the event.|在迪拜希尔顿与国内企业的 7 场一对一洽谈中，我负责口译、梳理 20 多项需求，其中 3 场洽谈进入后续跟进。',[44]],['The Sound of Music|音乐之声','Musical · Backstage','Behind the curtain on the touring production of The Sound of Music, I interpreted for the technical crew.|原版音乐剧《音乐之声》巡演期间，我在幕后为舞台技术团队做口译。',[5]],['MOFCOM|商务部研修','International exchange','I welcomed visiting delegations and supported exchanges at the Academy for International Business Officials.|我在商务部国际商务官员研修学院参与来访代表团接待与交流工作。',[36,37,38]],['Trade talks|一带一路','Hangzhou · Business matching','I interpreted for Hangzhou businesses meeting potential partners from Belt and Road countries and regions.|在杭州民营企业与“一带一路”国家和地区对接交流会上，为双方商务洽谈提供口译。',[24]],['Trade fair|杭州羽交会','Hangzhou · Exhibitions','I worked on the exhibition floor, interpreting conversations between exhibitors and visitors.|在杭州羽交会参与展会运营，为参展方和来访者的现场交流提供口译。',[40,41]],['In the booth|线上同传','Remote · Feedback','A note I received after a remote simultaneous interpreting assignment.|一次线上同声传译结束后，我收到了这段反馈。',[39]],['Land Rover|路虎越野','Huzhou · Land Rover','I interpreted technical training and supported six off-road test drives, collecting more than 20 comments from participants.|在湖州路虎越野体验中心，我为技术培训提供口译，协助 6 场越野试驾，收集 20 多条体验反馈。',[43]]]
+const F=data[1],scenes=[F[0],['HZICC|太平年出镜','HZICC · Hangzhou',pieces[5][3],[42,25],projects[4][4]],['Asian Games|杭州亚运会','Hangzhou · Esports','I coordinated with six delegations and officials at the digital sports demonstration, interpreting in 30+ technical sessions and answering over 80 questions. I later helped proofread the English official report.|数智竞技表演赛上，我对接 6 支代表队和裁判，承担 30 多场技术口译，解答 80 多个问题。赛后参与《官方报告》英文校对。',[9]],['CFS Finals|CFS 总决赛','Esports · Backstage','At the grand finals I switched between interpreting for stage technicians and translating backstage interviews.|总决赛后台，我一边为舞台技术团队做口译，一边承担幕后采访翻译。',[17]],F[3],['Dubai Tourism|迪拜旅游局','Hangzhou · Roadshow','I interpreted seven meetings between Hilton Dubai and Chinese businesses, noting over 20 requests. Three discussions continued after the event.|在迪拜希尔顿与国内企业的 7 场一对一洽谈中，我负责口译、梳理 20 多项需求，其中 3 场洽谈进入后续跟进。',[44]],['The Sound of Music|音乐之声','Musical · Backstage','Behind the curtain on the touring production of The Sound of Music, I interpreted for the technical crew.|原版音乐剧《音乐之声》巡演期间，我在幕后为舞台技术团队做口译。',[5]],['MOFCOM|商务部研修','International exchange','I welcomed visiting delegations and supported exchanges at the Academy for International Business Officials.|我在商务部国际商务官员研修学院参与来访代表团接待与交流工作。',[36,37,38]],['Trade talks|一带一路','Hangzhou · Business matching','I interpreted for Hangzhou businesses meeting potential partners from Belt and Road countries and regions.|在杭州民营企业与“一带一路”国家和地区对接交流会上，为双方商务洽谈提供口译。',[24]],['Trade fair|杭州羽交会','Hangzhou · Exhibitions','I worked on the exhibition floor, interpreting conversations between exhibitors and visitors.|在杭州羽交会参与展会运营，为参展方和来访者的现场交流提供口译。',[40,41]],['Land Rover|路虎越野','Huzhou · Land Rover','I interpreted technical training and supported six off-road test drives, collecting more than 20 comments from participants.|在湖州路虎越野体验中心，我为技术培训提供口译，协助 6 场越野试驾，收集 20 多条体验反馈。',[43]]]
 const groups=[[55,47,49,48,50],[53,54,56,57],[46,51,52,45],[64,62,60,61,58,59,63]],diary=[...data[3],...data[4]]
 function choices(q,labels,id,i){$(q).innerHTML=labels.map((n,j)=>'<a href="#'+id+'/'+j+'" '+(j===i?'aria-current="page"':'')+'>'+t(n)+'</a>').join('')}
 function stage(i,j){
 choices('.events',scenes.map(r=>r[0]),'field',i)
 document.querySelectorAll('.events a').forEach((a,k)=>a.insertAdjacentHTML('afterbegin','<img alt="" src="'+pic(scenes[k][3][0])+'">'))
+let strip=$('#field .events'),active=strip.querySelector('[aria-current]')
+if(active)strip.scrollTo({left:active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:still.matches?'instant':'smooth'})
 let [name,loc,desc,imgs,links]=scenes[i]
 $('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+t(name)+' '+(k+1)+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
 let other=imgs[(j+1)%imgs.length]
@@ -561,17 +573,47 @@ detail.innerHTML='<div class=casebar><a href="#portfolio">↖ '+t('All projects|
 }
 const spreads=[[55,47],[53,54,56,57],[45,46,52],[51,50,48,49],[64,62],[59,58,60],[61,63]]
 const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
+let auto=!still.matches, timer, observer
+function schedule(){
+ clearTimeout(timer)
+ let b=$('.albumbook')
+ let btn=$('#playDiary')
+ if(btn){btn.textContent=auto?t('Ⅱ Pause|Ⅱ 暂停'):t('▷ Play|▷ 自动翻页');btn.setAttribute('aria-pressed',auto)}
+ if(!auto||!b||document.hidden||box.open)return
+ let r=b.getBoundingClientRect()
+ if(Math.min(r.bottom,innerHeight)-Math.max(r.top,72)<r.height*.6)return
+ let next=(Number(b.dataset.index)+1)%spreads.length
+ spreads[next].forEach(n=>{let im=new Image();im.src=pic(n)})
+ timer=setTimeout(()=>{if(!auto||box.open||!b.isConnected)return
+ wall(next)
+ if(location.hash.startsWith('#photography'))history.replaceState(null,'','#photography/'+next)
+ },5800)
+}
+function stopDiary(){auto=false;schedule()}
+main.addEventListener('pointerdown',e=>{if(e.target.closest('#photography .album,#photography .tags a'))stopDiary()})
+main.addEventListener('click',e=>{if(e.target.closest('#photography .album,#photography .tags a'))stopDiary()},true)
+document.addEventListener('visibilitychange',schedule)
+box.addEventListener('close',schedule)
+function bindDiary(){
+ observer?.disconnect()
+ observer=new IntersectionObserver(schedule,{threshold:[0,.6,.8,1],rootMargin:'-72px 0px 0px'})
+ let b=$('.albumbook')
+ if(b)observer.observe(b)
+ schedule()
+}
 function wall(i){
 let old=$('#photography .readout'),target=$('.album'),personal=i>=4&&i<7
 const link=(j,n,active)=>'<a href="#photography/'+j+'" '+(active?'aria-current="page"':'')+'>'+t(n)+'</a>'
 $('#photography .tags').innerHTML=link(0,'Behind the lens · 13|我拍的 · 13',i<4)+link(4,'In the frame · 07|镜头里的我 · 07',personal)+link(7,'All · 20|全览 · 20',i===7)
 function frame(n){let r=diary.find(x=>x[3][0]===n);if(n>=58&&n<=64)return '<figure class="diaryPerson">'+shot(n,t(r[0])).replace('<button','<button data-portrait')+'</figure>';return '<figure class="'+(n===49?'dog':'')+'">'+shot(n,t(r[0])+' · '+t(r[2]))+'<figcaption>'+t(r[0])+'</figcaption></figure>'}
-if(i===7){target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
+if(i===7){clearTimeout(timer);observer?.disconnect();target.innerHTML='<div class="mosaic n20">'+spreads.flat().map(frame).join('')+'</div>';return}
+
+$('#photography .tags').insertAdjacentHTML('beforeend','<button id=playDiary onclick="auto=!auto;schedule()"></button>')
 let a=spreads[i],base=personal?4:0,count=personal?3:4
 let half=(arr,k)=>'<div class="paper layout'+arr.length+'">'+arr.map(frame).join('')+'<small>'+h((i-base)*2+k)+'　 /　'+h(count*2)+'</small></div>'
 let cut=i===3?3:a.length===4?2:1
 target.innerHTML='<div class="readout albumbook spread'+i+'" data-index="'+i+'">'+half(a.slice(0,cut),1)+half(a.slice(cut),2)+'</div><div class=turn><a href="#photography/'+((i+6)%7)+'" aria-label="Previous">←</a>'+chapters.map((c,j)=>j>=base&&j<base+count?link(j,c,j===i):'').join('')+'<a href="#photography/'+((i+1)%7)+'" aria-label="Next">→</a></div>'
-leaf(old,i,$('.albumbook'))
+leaf(old,i,$('.albumbook'));bindDiary()
 }
 let startX
 main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.folio')?e.touches[0].clientX:null},{passive:true})
@@ -581,7 +623,7 @@ if(box.open)return
 if(main.dataset.scene==='portfolio'&&!$('#portfolio').classList.contains('expanded')){setCenter(center+d);return}
 if(main.dataset.scene!=='photography')return
 let b=$('.albumbook')
-if(!b||box.open)return
+if(!b||box.open)return;stopDiary()
 let album=b.classList.contains('albumbook'),n=album?spreads.length:7
 location.hash=(album?'photography/':'portfolio/')+((+b.dataset.index+d+n)%n)
 }
@@ -599,7 +641,15 @@ main.innerHTML=`<div id=hero class=atelier>
 <a class="token skills" href="#skills">Skills ↗</a><h1>Emma <em>Teng</em></h1>
 <button class=muse onclick="this.classList.toggle('real')" aria-label="${t('Switch illustration and portrait|切换插画与本人照片')}">
 <img src="${pic(14)}" alt="滕舒涵">
-<div class=sketch><div class=doll><img class=emmaArt alt="" src="film/emma-gold.svg" fetchpriority=high><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><defs><clipPath id="eye0"><ellipse cx="174" cy="237" rx="18" ry="20"/></clipPath></defs><ellipse cx="174" cy="237" rx="19" ry="21" fill="#422117"/><g clip-path="url(#eye0)"><ellipse cx="174" cy="237" rx="18" ry="20" fill="#fff7ef"/><g class=iris><ellipse cx="174" cy="237" rx="12" ry="17" fill="#462418" stroke="#21120f" stroke-width="2"/><ellipse cx="174" cy="234" rx="8" ry="11" fill="#261610"/><circle cx="179" cy="231" r="3.6" fill="white"/><circle cx="171" cy="246" r="2" fill="#d99955"/></g></g><defs><clipPath id="eye1"><ellipse cx="260" cy="251" rx="21" ry="19"/></clipPath></defs><ellipse cx="260" cy="251" rx="22" ry="20" fill="#422117"/><g clip-path="url(#eye1)"><ellipse cx="260" cy="251" rx="21" ry="19" fill="#fff7ef"/><g class=iris><ellipse cx="260" cy="251" rx="12" ry="17" fill="#462418" stroke="#21120f" stroke-width="2"/><ellipse cx="260" cy="248" rx="8" ry="11" fill="#261610"/><circle cx="265" cy="245" r="3.6" fill="white"/><circle cx="257" cy="260" r="2" fill="#d99955"/></g></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
+<div class=sketch><div class=doll><img class=emmaArt alt="" src="film/emma-gold.svg" fetchpriority=high><svg class=eyes aria-hidden=true viewBox="0 0 500 750"><defs><filter id="feather" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+<path d="M149 229Q168 199 194 222L197 260L178 263L151 248Z M235 233Q266 216 286 246L278 268L241 276Z" fill="#ffc09b" filter="url(#feather)"/>
+<ellipse cx="208" cy="280" rx="6" ry="5" fill="#ffc09b" filter="url(#feather)"/>
+<path d="M197 276 Q206 290 220 280" stroke="#692e23" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<g transform="translate(181 238) rotate(9)"><defs><clipPath id="eye0"><ellipse rx="17" ry="18"/></clipPath></defs>
+<g class=lids><ellipse rx="17" ry="18" fill="#fff8ed"/><g clip-path="url(#eye0)"><g class=iris><ellipse rx="11.5" ry="16" fill="#653622" stroke="#321811" stroke-width="2"/><ellipse cy="-3" rx="8.5" ry="11" fill="#271511"/><circle cx="4" cy="-6" r="3.4" fill="#fff"/><circle cx="-3" cy="9" r="1.7" fill="#ecba7c"/></g></g>
+<path d="M-16 6 C-23 -23 18 -29 17 3 M-17 -3l-5 -4" stroke="#321915" stroke-width="4" stroke-linecap="round" fill="none"/></g></g><g transform="translate(253 250) rotate(9)"><defs><clipPath id="eye1"><ellipse rx="17" ry="18"/></clipPath></defs>
+<g class=lids><ellipse rx="17" ry="18" fill="#fff8ed"/><g clip-path="url(#eye1)"><g class=iris><ellipse rx="11.5" ry="16" fill="#653622" stroke="#321811" stroke-width="2"/><ellipse cy="-3" rx="8.5" ry="11" fill="#271511"/><circle cx="4" cy="-6" r="3.4" fill="#fff"/><circle cx="-3" cy="9" r="1.7" fill="#ecba7c"/></g></g>
+<path d="M-16 6 C-23 -23 18 -29 17 3 M17 -3l5 -4" stroke="#321915" stroke-width="4" stroke-linecap="round" fill="none"/></g></g></svg></div><svg aria-hidden=true viewBox="0 0 320 350" stroke="#30201e" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(-38 -38) scale(.52)"><g class="prop bot" fill="#e1e0fa"><path d="M160 283V254"/><circle cx="160" cy="254" r="6" fill="gold"/><rect x="99" y="269" width="122" height="63" rx="23"/><rect x="112" y="282" width="96" height="37" rx="16" fill="#2c2321"/><path d="M141 296v9m38-9v9" stroke="#fff" stroke-width="7"/></g>
 <g class="prop podium" fill="#ffdc81"><path d="M125 264h-17q0 36 34 33m53-33h17q0 36-34 33"/><path d="M122 255h76Q195 300 166 307v12h21v12h-54v-12h21v-12Q125 300 122 255Z"/><path fill="white" d="M160 262l5 11 11 1-9 8 3 11-10-6-10 6 3-11-9-8 11-1Z"/></g>
 <g class="prop live"><rect x="98" y="269" width="124" height="60" rx="16" fill="#332421"/><circle cx="117" cy="298" r="7" fill="#ffa4ab"/><text x="134" y="308" font-family="Arial" font-weight="bold" font-size="29" stroke="none" fill="white">LIVE</text></g>
 </g></svg></div><span>↻</span></button>
@@ -611,8 +661,8 @@ main.innerHTML=`<div id=hero class=atelier>
 <a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('07 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|七个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
-<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','12 assignments · Pick a scene|12 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
-<section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 滑动翻页或使用 ← →')}<div class=tags></div><div class=album></div></section>
+<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 点选现场')}<div class=stage><div class=events></div><article></article></div></section>
+<section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2>${shot(0,'Emma')}</div>
 <div><h3>${t('Shuhan Teng|滕舒涵')}</h3><p>${t(data[2][0][2])}</p>
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
@@ -622,7 +672,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)')
 function look(x,y){
 let m=$('.world')
 m.style.setProperty('--x',x);m.style.setProperty('--y',y)
-m.querySelectorAll('.iris').forEach(p=>p.style.transform='translate('+x*8+'px,'+y*5+'px)')
+m.querySelectorAll('.iris').forEach(p=>p.style.transform='translate('+x*6+'px,'+y*5+'px)')
 }
 document.addEventListener('pointermove',e=>{
 if(still.matches)return
@@ -634,7 +684,7 @@ look(x/d,y/d)
 document.addEventListener('pointerleave',()=>look(0,0))
 function leaf(old,i,book){
 if(!old||still.matches)return
-let dir=i>Number(old.dataset.index)?1:-1
+let prev=Number(old.dataset.index),dir=(i===0&&prev===6)||(i>prev&&!(i===6&&prev===0))?1:-1
 if(innerWidth<=950&&!book.classList.contains("albumbook")){book.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:330});return}
 let sheet=document.createElement('div')
 sheet.style.cssText='position:absolute;inset:0;pointer-events:none;perspective:1550px;z-index:3'
@@ -651,7 +701,7 @@ page.append(...[...(side?book:old).children].slice(0,2).map(x=>x.cloneNode(true)
 face.append(page);flip.append(face)
 }
 sheet.inert=true
-flip.animate([{transform:'rotateY(0)'},{transform:'rotateY('+(-180*dir)+'deg)'}],{duration:670,easing:'cubic-bezier(.36,.06,.15,1)',fill:'both'}).onfinish=()=>sheet.remove()
+flip.animate([{transform:'rotateY(0)'},{transform:'translateZ(24px) rotateY('+(-85*dir)+'deg) skewY('+(-2*dir)+'deg)',filter:'brightness(.89)'},{transform:'rotateY('+(-180*dir)+'deg)'}],{duration:1050,easing:'cubic-bezier(.36,.06,.15,1)',fill:'both'}).onfinish=()=>sheet.remove()
 }
 function translatePage(){if(main.dataset.scene&&main.dataset.scene!==location.hash.slice(1).split('/')[0])history.replaceState(null,'','#'+main.dataset.scene);pos=0;zh=!zh;localStorage.lang=+zh;document.documentElement.lang=zh?'zh':'en';init()}
 const reduced=()=>still.matches
@@ -665,7 +715,7 @@ if(sub)id='profile'
 if(!nav.some(a=>a[0]===id))id='hero'
 if(id==='portfolio')caseView(n==null?-1:i)
 if(id==='works')job(projects[i]?i:0)
-if(id==='field')stage(scenes[i]?i:0,Number(m)||0)
+if(id==='field')stage(i===11?10:scenes[i]?i:0,Number(m)||0)
 if(id==='photography')wall(spreads[i]?i:7)
 if(sub)document.getElementById(sub).open=true
 let dest=document.getElementById(sub||id)
@@ -705,7 +755,7 @@ if(still.matches||location.hash&&location.hash!=='#hero')return
 const el=document.createElement('button')
 el.id='overture'
 el.setAttribute('aria-label',t('Welcome To My World! Skip intro|Welcome To My World! 跳过开场'))
-el.innerHTML='<div class=prologue>'+['Welcome To','My World!'].map((line,j)=>Array.from(line,(c,i)=>c===' '?'<i></i>':'<b style="--i:'+(i+10*j)+'">'+c+'</b>').join('')).join('<br>')+'</div><div class=desk><img alt="" fetchpriority=high src="film/desk-gold.svg"></div><div class=meter>EMMA TENG　 /　 <output>0%</output></div><div class=skip>'+t('SKIP|跳过')+' ↗</div>'+[[6,21],[28,16],[58,23],[51,75],[89,84],[7,68],[77,10]].map(([x,y],j)=>'<i class=spark style="left:'+x+'%;top:'+y+'%;animation-delay:-'+j*.3+'s">✦</i>').join('')
+el.innerHTML='<div class=prologue>'+['Welcome To','My World!'].map((line,j)=>Array.from(line,(c,i)=>c===' '?'<i></i>':'<b style="--i:'+(i+10*j)+'">'+c+'</b>').join('')).join('<br>')+'</div><div class=desk><img alt="" fetchpriority=high src="film/desk-silver.svg"></div><div class=meter>EMMA TENG　 /　 <output>0%</output></div><div class=skip>'+t('SKIP|跳过')+' ↗</div>'+[[6,21],[28,16],[58,23],[51,75],[89,84],[7,68],[77,10]].map(([x,y],j)=>'<i class=spark style="left:'+x+'%;top:'+y+'%;animation-delay:-'+j*.3+'s">✦</i>').join('')
 document.body.prepend(el)
 main.inert=true;$('header').inert=true
 const start=performance.now()
