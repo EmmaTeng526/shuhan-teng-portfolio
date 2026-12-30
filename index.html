@@ -391,7 +391,7 @@ main>section{min-height:auto;padding-block:7vh}#hero{min-height:calc(100svh - 72
 #playDiary{font-size:12px;letter-spacing:.03em;padding:6px 12px;border:1px solid #b89761;border-radius:24px;color:#523917}
 #photography .albumbook [inert]>div>div:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#42271320,transparent 18%,#fff4 52%,transparent 85%,#55331314);pointer-events:none}
 @media(max-width:950px){#field .events a{min-width:99px}#field .events{padding-top:23px}#photography .tags{gap:6px 12px}#playDiary{padding:4px 8px}}
-</style>
+#playDiary[aria-pressed=true]{color:#ffe4ac;background:#211e1c}#playDiary[aria-pressed=false]{background:#fff9ed;color:#493522}</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -621,11 +621,11 @@ main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouc
 function turnBook(d){
 if(box.open)return
 if(main.dataset.scene==='portfolio'&&!$('#portfolio').classList.contains('expanded')){setCenter(center+d);return}
-if(main.dataset.scene!=='photography')return
+if(main.dataset.scene!=='photography'&&!document.activeElement.closest('#photography'))return
 let b=$('.albumbook')
 if(!b||box.open)return;stopDiary()
-let album=b.classList.contains('albumbook'),n=album?spreads.length:7
-location.hash=(album?'photography/':'portfolio/')+((+b.dataset.index+d+n)%n)
+let next=(+b.dataset.index+d+spreads.length)%spreads.length
+history.pushState(null,'','#photography/'+next);wall(next)
 }
 document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&!e.altKey&&!e.metaKey)turnBook(e.key==='ArrowRight'?1:-1)})
 function paint(){
