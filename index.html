@@ -466,56 +466,48 @@ main .filmLinks a:hover{transform:translateY(-3px);box-shadow:0 6px 15px #352309
 #profile .why .answer p{margin:7px 0}
 @media(max-width:760px){.routes button{font-size:12px;padding:8px 1px}.routes sup{display:none}#profile .portraitProof{margin-top:10px;width:95%}#profile .portraitProof img{height:24svh}.proofNav{gap:10px}.proofNav button{font-size:13px}.portraitProof figcaption{padding:12px 0 0}}
  
-main section.parcel{position:relative}
-main section.parcel.sealed{display:block!important;padding:0!important;overflow:hidden;isolation:isolate}
-main section.parcel.sealed>:not(.unwrap),.parcel:not(.sealed)>.unwrap{display:none!important}
-.parcel>.unwrap{position:relative;width:100%;min-height:calc(100svh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,46px);padding:46px 0;background:radial-gradient(ellipse at 50% 38%,#fffdf6,#e9dfcf);color:#2e2319;overflow:hidden;font:14px system-ui}
-#field>.unwrap{background:radial-gradient(ellipse at 50% 40%,#463933,#1f1a18 80%);color:#f3dfb4}
-#photography>.unwrap{background:radial-gradient(ellipse at center,#fffdf7,#f1e9db)}
-.unwrap:before,.relic:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' opacity='.34' d='M0 0h160v160H0z'/%3E%3C/svg%3E");opacity:.45;z-index:4}
-.unwrap .editionNo{font:12px Georgia;letter-spacing:.27em;text-transform:uppercase}
-.unwrap .prompt{font:500 15px system-ui;letter-spacing:.12em;border-bottom:1px solid #b29456;padding:8px 2px}
-.unwrap .prompt span{display:inline-block;margin-left:14px;transition:transform .35s}
-.unwrap:hover .prompt span{transform:translateX(7px)}
-.unwrap .relic{font-size:min(1vw,1.45svh);position:relative;display:block;width:38em;height:25em;box-shadow:0 2em 3em -1em #20120570,0 .4em .6em #40281026;transform:rotate(-4deg);transition:transform .65s cubic-bezier(.2,.8,.2,1);perspective:110em;margin:4em 0 2em;border-radius:.5em}
-.unwrap:is(:hover,:focus-visible) .relic{transform:translateY(-.6em) rotate(-1deg)}
-.unwrap .relic>*{position:absolute;display:block}
-.unwrap .peek{background:#fffcf6;padding:.65em;box-shadow:0 .4em .9em #24180638;width:46%;top:-10%;left:42%;transform:rotate(9deg);transition:.6s}
-.unwrap .peek img{width:100%;height:12em;object-fit:cover}
-.unwrap:hover .peek{transform:translateY(-12%) rotate(12deg)}
-#field .relic{background:#bba171;border-top:4px solid #ceb58d}
-#field .relic:before{content:"";position:absolute;left:0;top:-8%;background:#ceb58d;width:39%;height:10%;border-radius:.5em .8em 0 0}
-.unwrap .jacket{inset:0;z-index:2;border-radius:.45em;transition:transform .88s cubic-bezier(.5,.02,.25,1);box-shadow:inset 0 0 0 1px #ffffff40;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7da98}
-#field .jacket{background:linear-gradient(115deg,#7a3830,#50211f);top:8%;transform-origin:bottom}
-.unwrap .jacket:after{content:"";position:absolute;inset:5%;border:1px solid #e7c78a87;pointer-events:none}
-.unwrap .jacket strong{font:italic 5.4em/.98 Georgia,serif;letter-spacing:-.055em}
-.unwrap .jacket small{font:1em Georgia;letter-spacing:.29em;margin:1.4em 0}
-.unwrap .jacket b{font:500 1.45em serif;letter-spacing:.35em;margin-top:1em}
-.unwrap .seal{z-index:5;width:5.3em;height:5.3em;border-radius:50%;background:radial-gradient(circle at 30% 20%,#ffecaf,#c4974d 56%,#956323);border:3px double #906024;box-shadow:0 .3em .4em #30190955,inset 0 0 0 2px #f7de96;color:#65401e;display:grid;place-items:center;left:43%;top:36%;transition:.4s}
-.unwrap .seal i{font:italic 2.5em Georgia}
-#field .seal{left:86%;top:66%}
-#photography .relic{width:25em;height:32em;background:#f8efdc;border-right:.5em double #d0bd93;border-bottom:.5em double #c2a775;margin:1em 0;transform:rotate(5deg)}
-#photography .jacket{background:linear-gradient(90deg,#302924,#151310 4%,#3b322a 6%,#241f1c 11%,#372e26);transform-origin:left;gap:1.2em}
-#photography .jacket strong{font-size:3.15em}
-#photography .jacket img{width:65%;height:42%;object-fit:cover;outline:1px solid #b29456;outline-offset:.4em}
-#photography .jacket b{margin:0}
-#photography .jacket small{margin:.5em 0}
-#photography .relic:before{content:"";position:absolute;inset:5%;background:url(film/55.webp) center/contain no-repeat}
-#photography .unwrap:hover .jacket{transform:rotateY(-13deg)}
-#profile .relic{background:#d2bf9b;transform:rotate(3deg)}
-.unwrap .letter{inset:5%;background:#fffdf7;color:#513720;padding:1em 0;font:italic 3em Georgia;transition:.65s}
-.unwrap .pocket{inset:0;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#ded0b6,#fff8e8 48%,#dfd0b5 49%,#fff8e7)}
-.unwrap .flap{inset:0;clip-path:polygon(0 0,100% 0,50% 59%);background:linear-gradient(#fff9ec,#e5d6b9);transform-origin:top;transition:.6s}
-#profile .unwrap .relic b{bottom:12%;width:100%;font:normal 1.65em serif;letter-spacing:.24em;color:#684e32}
-#profile .seal{top:44%}
-.unwrap:hover .seal{transform:rotate(-12deg) scale(1.12)}
-.unwrap.opening .seal{transform:scale(1.4);opacity:0}
-#field .opening .jacket{transform:rotateX(-116deg)}
-#field .opening .peek{transform:translate(-25%,-45%) rotate(0) scale(1.4)}
-#photography .unwrap.opening .jacket{transform:rotateY(-151deg)}
-.opening .flap{transform:rotateX(175deg)}
-.opening .letter{transform:translateY(-45%);transition-delay:.3s}
-.unwrap.opening{opacity:0;transition:opacity .32s .73s;pointer-events:none}
+
+main>[hidden]{display:none!important}
+body>header{z-index:32}
+main section.parcel.sealed>:not(.lobby){display:none!important}
+main section.parcel:not(.sealed)>.lobby{display:none!important}
+main section.parcel.sealed>.lobby{display:flex!important;flex-direction:column;justify-content:center;min-height:calc(100svh - 78px);padding:4vh 6vw;text-align:left;gap:3vh}
+.lobby .roomTitle{display:flex;justify-content:space-between;align-items:end;gap:1em}
+.roomTitle strong{font:italic clamp(42px,6vw,100px)/1 Georgia;letter-spacing:-.055em}
+.roomTitle small,.lobby .hint{font:14px/1.6 system-ui;letter-spacing:.06em}
+#field .lobby{color:#faedd6;background:radial-gradient(circle at 20% 80%,#543325,#1b1918 63%)}
+.livePanels{display:flex;gap:.65vw;height:min(55svh,630px)}
+.livePanels button{flex:1;position:relative;overflow:hidden;min-width:0;color:white;transition:flex .6s cubic-bezier(.22,.75,.2,1);padding:0;background:#33251e;text-align:left}
+.livePanels button.hot{flex:5}
+.livePanels img,.livePanels button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.livePanels button:after{content:'';background:linear-gradient(transparent 45%,#100b08c9)}
+.livePanels span{position:absolute;bottom:2vw;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font:16px Georgia;z-index:1;white-space:nowrap}
+.livePanels .hot span{writing-mode:horizontal-tb;left:6%;transform:none;font-size:clamp(18px,2vw,40px)}
+.livePanels .hot span:after{content:' ↗';color:#efcc8b}
+.lobby .hint{align-self:center}
+#photography .lobby{background:#f1eadc;color:#322821;overflow:hidden}
+#photography .stripRoll{display:flex;gap:13px;background:#211f1c;padding:32px max(0px,calc(50vw - var(--fw)/2));margin:0 -6vw;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;--fw:min(33vw,42svh);cursor:grab;touch-action:pan-y;position:relative}
+.stripRoll button{flex:none;width:var(--fw);scroll-snap-align:center;color:#e8c799;position:relative;padding:0;transition:opacity .4s;opacity:.55}
+.stripRoll button.hot,.stripRoll button:hover{opacity:1}
+.stripRoll button:before,.stripRoll button:after{content:'';position:absolute;left:0;right:0;height:10px;top:-21px;background:repeating-linear-gradient(90deg,#efe7d7 0 7px,transparent 7px 18px)}
+.stripRoll button:after{top:auto;bottom:-21px}
+.stripRoll img{height:36svh;width:100%;object-fit:contain;background:#100f0e;pointer-events:none}
+.stripRoll span{display:block;margin:10px 0 0;font:13px Georgia;letter-spacing:.09em}
+.rollKeys{display:flex;align-items:center;justify-content:center;gap:26px}
+.rollKeys button{font-size:25px;border:1px solid #937444;border-radius:50%;width:46px;height:46px}
+.rollKeys button:nth-child(2){width:auto;background:#28211b;color:#ffedc7;border-radius:30px;font-size:15px;padding:0 26px}
+#profile .lobby{background:radial-gradient(ellipse at 25% 40%,#fffdf5,#ede0c8);display:grid!important;grid-template-columns:38% 1fr;gap:6vw;align-items:center}
+.lobby .noteArt{position:relative;transform:rotate(-6deg);background:#fffcf5;padding:8% 8% 12%;box-shadow:0 24px 45px #53380f29;text-align:center}
+.noteArt img{width:100%;height:39svh;object-fit:contain}
+.noteArt em{font:italic clamp(30px,4vw,82px) Georgia;display:block;margin-top:-.2em}
+.noteArt:before{content:'';position:absolute;background:#d3ad6180;width:34%;height:7%;top:-3%;left:33%;transform:rotate(10deg)}
+.askMe small{letter-spacing:.22em;font:13px Georgia;color:#805a2a}
+.askMe h2{font:normal clamp(30px,3.6vw,66px)/1.3 Georgia;margin:18px 0 32px}
+.askMe button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:2.6vh 0;border-top:1px solid #98764877;font-size:clamp(16px,1.55vw,26px);transition:.3s;text-align:left;color:#291f18}
+.askMe button:hover{padding-left:14px;color:#885514}
+.askMe button:after{content:'↗';margin-left:10px}
+@media(max-width:800px){.roomTitle{flex-direction:column;align-items:flex-start!important;gap:8px!important}.livePanels{height:48svh;overflow:auto;gap:6px}.livePanels button{min-width:44px}.livePanels button.hot{min-width:43vw}.livePanels span{bottom:16px;font-size:13px}.roomTitle small{font-size:12px}#photography .stripRoll{--fw:62vw}#profile.parcel.sealed>.lobby{display:flex!important;gap:3vh}.noteArt{width:52%;padding:3%!important}.noteArt img{height:18svh}.noteArt em{font-size:23px}.askMe{width:100%}.askMe h2{margin:10px 0}.askMe button{padding:15px 0}}
+@media(prefers-reduced-motion:reduce){.lobby *{transition:none!important}}
 main .parcel>.rewrap{position:absolute;right:4vw;top:6px;color:#78562b;font:13px system-ui;z-index:8;padding:5px 9px;background:#fff9ec;border-radius:18px;border:1px solid #c6a87888}
 @media(max-width:760px){.unwrap .relic{font-size:min(2vw,1.45svh)}#photography .relic{font-size:min(2.6vw,1.42svh)}main section.parcel:not(.sealed){padding-top:48px!important}.unwrap .editionNo{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.parcel .unwrap *{transition:none!important}}
@@ -938,7 +930,7 @@ main.innerHTML=`<div id=hero class=atelier>
 
 </div>
 <div class=hello>滕舒涵　<i>${t('HKU · Master’s Programme|香港大学硕士')}</i></div>
-<div class=deskNav><button onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><a href="#skills">${t('Skills|技能')} ↗</a><a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a><a href="#portfolio/5">${t('On camera|英文出镜')} ↗</a><a href="#photography/0">${t('Photo diary|影像日记')} ↗</a></div></div>
+<div class=deskNav><button onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><a href="#skills">${t('Skills|技能')} ↗</a><a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a><a href="#portfolio/5">${t('On camera|英文出镜')} ↗</a><a href="#photography">${t('Photo diary|影像日记')} ↗</a></div></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 左右滑动或点选照片')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
@@ -982,67 +974,69 @@ if(id==='life'||id==='racing'){i=id==='life'?4:0;id='photography'}
 let sub=['skills','research','recognition'].includes(id)?id:id==='profile'&&n==='1'?'skills':''
 if(sub)id='profile'
 if(!nav.some(a=>a[0]===id))id='hero'
+const active=document.getElementById(id)
+const changed=main.dataset.scene!==id
+for(let x of main.children)x.hidden=x!==active
+main.dataset.scene=id
+document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+id))
+active.classList.add('revealed')
+let closed=active.classList.contains('sealed')
+if(active.classList.contains('parcel'))active.classList.toggle('sealed',n==null&&!sub)
+if(id==='profile'&&n==='ask')proof(Number(m)||0)
+if(changed||closed!==active.classList.contains('sealed')){
+window.scrollTo({top:0,behavior:'instant'})
+if(!still.matches&&main.dataset.ready)active.animate([{opacity:.1,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340})
+}
 if(id==='portfolio')caseView(n==null?-1:i)
 if(id==='works')job(projects[i]?i:0)
-if(id==='field')stage(i===11?10:scenes[i]?i:0,Number(m)||0)
-if(id==='photography')wall(spreads[i]?i:7)
-if(sub||i>0||m!=null)openParcel(id)
+if(id==='field'&&n!=null)stage(i===11?10:scenes[i]?i:0,Number(m)||0)
+if(id==='photography'&&n!=null)wall(spreads[i]?i:7)
+
 if(sub)document.getElementById(sub).open=true
 let dest=document.getElementById(sub||id)
 if(!sub&&Math.abs(dest.getBoundingClientRect().top-$('header').offsetHeight)<12)return
 dest.scrollIntoView({block:'start',behavior:reduced()||!main.dataset.ready?'instant':'smooth'})
 }
 function route(){navigate(...location.hash.slice(1).split('/'))}
-const unwrapped=new Set()
 function parcels(){
-const items=[
-['field','01   /   FIELD NOTES','Open the dossier|拆开现场档案','<span class="peek"><img alt="" src="'+pic(scenes[0][3][0])+'"></span><span class="jacket"><small>SHANGHAI　·　HANGZHOU</small><strong>In the field</strong><b>我在现场</b><small>11 STORIES</small></span><span class="seal"><i>✦</i></span>'],
-['photography','02   /   PRIVATE COLLECTION','Open the album|翻开影像日记','<span class="jacket"><small>TWENTY FRAMES</small><img alt="" src="'+pic(47)+'"><strong>Photo Diary</strong><b>影像日记</b></span>'],
-['profile','03   /   FROM EMMA, WITH LOVE','Break the seal|启封来信','<span class="letter">Dear you,</span><span class="pocket"></span><span class="flap"></span><b>再认识一下</b><span class="seal"><i>E</i></span>']]
-for(const [id,label,cta,art] of items){
+function lobby(id,html,name){
 const el=document.getElementById(id)
-el.classList.add('parcel')
-el.classList.toggle('sealed',!unwrapped.has(id))
-el.insertAdjacentHTML('beforeend','<button class="unwrap" aria-label="'+t(cta)+'"><span class="editionNo">'+label+'</span><span class="relic" aria-hidden="true">'+art+'</span><span class="prompt">'+t(cta)+'<span>→</span></span></button><button class="rewrap">↶ '+t('Close|合上')+'</button>')
-const btn=el.querySelector('.unwrap'),close=el.querySelector('.rewrap')
-btn.onclick=()=>{
-if(btn.classList.contains('opening'))return
-btn.classList.add('opening')
-setTimeout(()=>{
-if(!el.isConnected)return
-btn.classList.remove('opening')
-const here=el.getBoundingClientRect().bottom>90&&el.getBoundingClientRect().top<innerHeight*.7
-openParcel(id)
-if(here){el.scrollIntoView({behavior:'instant',block:'start'});close.focus({preventScroll:true})}
-if(!still.matches)el.animate([{opacity:.35,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450})
-},still.matches?0:1040)
+el.classList.add('parcel','sealed')
+el.insertAdjacentHTML('beforeend','<div class="lobby">'+html+'</div><button class="rewrap">↶ '+t(name)+'</button>')
+el.querySelector('.rewrap').onclick=()=>{history.pushState(null,'','#'+id);route()}
+return el.querySelector('.lobby')
 }
-close.onclick=()=>{
-unwrapped.delete(id);el.classList.add('sealed')
-history.replaceState(null,'','#'+id)
-el.scrollIntoView({behavior:'instant',block:'start'});btn.focus({preventScroll:true})
-if(id==='photography')schedule()
+const heading=(name,label)=>'<div class="roomTitle"><strong>'+name+'</strong><small>'+t(label)+'</small></div>'
+let f=lobby('field',heading('In the field','11 scenes · Pick your backstage pass|我在现场　 /　11 段经历，点选入场')+'<div class="livePanels">'+scenes.map(([name,,,imgs],i)=>'<button class="'+(i?'':'hot')+'"><img alt="" src="'+pic(imgs[0])+'"><span>'+t(name)+'</span></button>').join('')+'</div><div class="hint">'+t('Explore the line-up　·　Click to enter|移动指针预览　·　点击照片入场')+'</div>','Line-up|返回选场')
+f.querySelectorAll('button').forEach((b,i)=>{
+ b.onfocus=b.onpointerenter=()=>{f.querySelector('.hot')?.classList.remove('hot');b.classList.add('hot')}
+ b.onclick=()=>enterRoom('field',i)
+})
+let p=lobby('photography',heading('Photo diary','Drag the film · Choose a frame|影像日记　 /　左右拖动胶片，选一帧冲印')+'<div class="stripRoll">'+spreads.map(([n],i)=>'<button><img draggable="false" alt="" src="'+pic(n)+'"><span>'+h(i+1)+'　•　'+t(chapters[i])+'</span></button>').join('')+'</div><div class="rollKeys"><button aria-label="Previous">←</button><button>'+t('Develop frame|冲印这一帧')+'</button><button aria-label="Next">→</button></div>','Film roll|重选底片')
+const roll=p.querySelector('.stripRoll'),frames=[...roll.children],keys=p.querySelectorAll('.rollKeys button')
+let at=0,start=null,drag=false
+function focusFrame(i){at=(i+7)%7;roll.scrollTo({left:frames[at].offsetLeft-(roll.clientWidth-frames[at].offsetWidth)/2,behavior:still.matches?'instant':'smooth'})}
+frames[0].classList.add('hot')
+roll.onscroll=()=>{at=Math.max(0,Math.min(6,Math.round(roll.scrollLeft/(frames[0].offsetWidth+13))));frames.forEach((b,i)=>b.classList.toggle('hot',at===i))}
+roll.onpointerdown=e=>{start=[e.clientX,roll.scrollLeft];drag=false}
+roll.onpointermove=e=>{if(!start)return;let d=start[0]-e.clientX;if(Math.abs(d)>5){drag=true;roll.setPointerCapture(e.pointerId);roll.style.scrollSnapType='none';roll.scrollLeft=start[1]+d}}
+roll.onpointercancel=roll.onpointerup=()=>{start=null;roll.style.scrollSnapType='';if(drag)focusFrame(Math.round(roll.scrollLeft/(frames[0].offsetWidth+13)))}
+frames.forEach((b,i)=>b.onclick=e=>{if(!drag||!e.detail)enterRoom('photography',i)})
+keys[0].onclick=()=>focusFrame(at-1);keys[2].onclick=()=>focusFrame(at+1);keys[1].onclick=()=>enterRoom('photography',at)
+let a=lobby('profile','<div class="noteArt"><img src="'+pic(0)+'" alt="Emma"><em>Dear you,</em></div><div class="askMe"><small>ASK EMMA　 /　 再认识一下</small><h2>'+t('Where shall we start?|想从哪个问题聊起？')+'</h2>'+answers.map(x=>'<button>'+t(x[1])+'</button>').join('')+'</div>','Ask again|换个问题')
+a.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>enterRoom('profile',i))
 }
-}
-}
-function openParcel(id){
-let el=document.getElementById(id)
-if(!el?.classList.contains('sealed'))return
-el.classList.remove('sealed');unwrapped.add(id)
-if(id==='photography')bindDiary()
-if(id==='field')stage(sceneAt,0)
+function enterRoom(id,i){
+let el=document.querySelector('#'+id+' .lobby')
+let next='#'+id+'/'+(id==='profile'?'ask/'+i:i)
+let done=()=>{if(main.dataset.scene!==id||!el.isConnected)return;history.pushState(null,'',next);route();document.querySelector('#'+id+' .rewrap').focus({preventScroll:true})}
+if(still.matches)return done()
+let node=el.querySelector('.livePanels .hot,.stripRoll,.noteArt')
+let end=id==='field'?{transform:'scale(1.24)',opacity:0}:id==='photography'?{filter:'brightness(4)',opacity:.1}:{transform:'rotate(0) translateX(30%)',opacity:0}
+node.animate([{},end],{duration:420,easing:'ease-in'}).finished.then(done)
 }
 function init(){
 paint();proof(0);fan();job(0);stage(0,0);wall(0);parcels()
-watcher?.disconnect()
-watcher=new IntersectionObserver(entries=>entries.forEach(e=>{
-if(!e.isIntersecting)return
-let id=e.target.id
-main.dataset.scene=id
-document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+id))
-e.target.classList.add('revealed')
-}),{rootMargin:'-26% 0px -40% 0px'})
-for(let el of main.children)watcher.observe(el)
 delete main.dataset.ready
 route();main.dataset.ready='1'
 }
