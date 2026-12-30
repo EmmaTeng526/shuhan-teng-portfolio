@@ -511,6 +511,10 @@ main section.parcel.sealed>.lobby{display:flex!important;flex-direction:column;j
 main .parcel>.rewrap{position:absolute;right:4vw;top:6px;color:#78562b;font:13px system-ui;z-index:8;padding:5px 9px;background:#fff9ec;border-radius:18px;border:1px solid #c6a87888}
 @media(max-width:760px){.unwrap .relic{font-size:min(2vw,1.45svh)}#photography .relic{font-size:min(2.6vw,1.42svh)}main section.parcel:not(.sealed){padding-top:48px!important}.unwrap .editionNo{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.parcel .unwrap *{transition:none!important}}
+main>section.parcel{position:relative}
+main>section.parcel.sealed:not([hidden]){display:block!important;padding:0!important;overflow:hidden}
+main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
+@media(min-width:801px){main #field.parcel:not(.sealed),main #photography.parcel:not(.sealed){padding-block:28px 12px}#photography .readout.albumbook{height:min(53svh,56vw)}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -995,7 +999,7 @@ if(id==='photography'&&n!=null)wall(spreads[i]?i:7)
 
 if(sub)document.getElementById(sub).open=true
 let dest=document.getElementById(sub||id)
-if(!sub&&Math.abs(dest.getBoundingClientRect().top-$('header').offsetHeight)<12)return
+if(!sub){window.scrollTo({top:0,behavior:'instant'});return}
 dest.scrollIntoView({block:'start',behavior:reduced()||!main.dataset.ready?'instant':'smooth'})
 }
 function route(){navigate(...location.hash.slice(1).split('/'))}
