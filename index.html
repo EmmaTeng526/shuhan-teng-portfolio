@@ -469,7 +469,7 @@ main .filmLinks a:hover{transform:translateY(-3px);box-shadow:0 6px 15px #352309
 
 main>[hidden]{display:none!important}
 body>header{z-index:32}
-main section.parcel.sealed>:not(.lobby){display:none!important}
+main section.parcel.sealed>:not(.lobby,.fieldDock){display:none!important}
 main section.parcel:not(.sealed)>.lobby{display:none!important}
 main section.parcel.sealed>.lobby{display:flex!important;flex-direction:column;justify-content:center;min-height:calc(100svh - 78px);padding:4vh 6vw;text-align:left;gap:3vh}
 .lobby .roomTitle{display:flex;justify-content:space-between;align-items:end;gap:1em}
@@ -578,6 +578,21 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 .printKeys button{height:36px;width:36px}
 }
 @media(min-width:801px){.fullPrint{height:calc(58svh + 58px);grid-template-rows:58svh auto;align-items:center}}
+
+#field .fieldDock{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,72px);position:fixed;bottom:0;left:0;right:0;background:#201c19fa;color:#fff1d7;border-top:1px solid #b7996555;z-index:25;padding:8px 6px calc(8px + env(safe-area-inset-bottom));font:15px system-ui}
+.fieldDock>*{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.fieldDock .diaryJump{padding:0 24px;background:#efd397;color:#281f16;border-radius:32px;font-weight:600;transition:.25s}
+.fieldDock .diaryJump:hover{transform:translateX(4px);background:#ffe8b8}
+.fieldDock .surprise{color:#efce92;font:inherit}
+#field.parcel:not(.sealed){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#field.sealed .lobby{padding-block:2svh calc(72px + env(safe-area-inset-bottom))}
+#field .sceneLine{font:15px/1.65 system-ui;max-width:36em;min-height:3.3em;text-align:center;text-wrap:balance;color:#f5e6d0;margin:0}
+#field .printStage{gap:1.2svh}
+#field .printKeys{gap:14px}
+.printKeys input{appearance:none;background:linear-gradient(to right,#e8c588 var(--pct),#94826c77 var(--pct)) center/100% 2px no-repeat;width:min(16vw,210px);height:36px;cursor:ew-resize;accent-color:#f7ce85}
+.printKeys input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:#f7ce85;transform:rotate(45deg);box-shadow:0 0 0 4px #eac4891a}
+@media(min-width:801px){#field .fullPrint{height:calc(48svh + 52px);grid-template-rows:48svh auto}#field .fullPrint img{max-height:48svh}}
+@media(max-width:800px){#field .fieldDock{gap:3vw;font-size:clamp(11px,3.2vw,14px)}.fieldDock .diaryJump{padding:0 11px}#field .sceneLine{font-size:13px;min-height:3em}#field .printStage{gap:4px}#field .fullPrint img{max-height:28svh}#field .fullPrint{min-height:calc(28svh + 34px)}.printKeys input{width:31vw}.cast button{padding:5px 0}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -962,6 +977,7 @@ let startX
 main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.folio')?e.touches[0].clientX:null},{passive:true})
 main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>55)turnBook(Math.sign(d))}startX=null},{passive:true})
 function turnBook(d){
+if(main.dataset.scene==='field'&&$('#field').classList.contains('sealed')&&!box.open){if(document.activeElement?.type!=='range')$('.printKeys button:'+(d>0?'last-child':'first-child')).click();return}
 if(document.getElementById(main.dataset.scene)?.classList.contains("sealed"))return
 if(box.open)return
 if(main.dataset.scene==='field'){moveScene(d);return}
@@ -1077,7 +1093,23 @@ el.querySelector('.rewrap').onclick=()=>{history.pushState(null,'','#'+id);route
 return el.querySelector('.lobby')
 }
 const heading=(name,label)=>'<div class="roomTitle"><strong>'+name+'</strong><small>'+t(label)+'</small></div>'
-let f=lobby('field','<div class="fieldFrame"><div class="printStage"><button class="fullPrint"><img alt=""><span></span></button><div class="printKeys"><button aria-label="Previous">←</button><output></output><button aria-label="Next">→</button></div></div><div class="program"><small>EMMA TENG　 /　 '+t('ON LOCATION|我在现场')+'</small><strong>In the field</strong><div class="cast">'+scenes.map(([name],i)=>'<button>'+t(name)+'</button>').join('')+'</div></div></div>','All scenes|返回选场')
+let f=lobby('field','<div class="fieldFrame"><div class="printStage"><button class="fullPrint"><img alt=""><span></span></button><p class="sceneLine" aria-live="polite"></p><div class="printKeys"><button aria-label="Previous">←</button><output></output><input type="range" min="0" max="10" value="0" aria-label="'+t('Scrub scenes|拖动选场')+'"><button aria-label="Next">→</button></div></div><div class="program"><small>EMMA TENG　 /　 '+t('ON LOCATION|我在现场')+'</small><strong>In the field</strong><div class="cast">'+scenes.map(([name],i)=>'<button>'+t(name)+'</button>').join('')+'</div></div></div>','All scenes|返回选场')
+const fieldNotes=[
+'Interpreting for Red Bull Racing at the Chinese Grand Prix in Shanghai.|F1 中国大奖赛上海站，为红牛车队提供现场口译。',
+'Hosting in English, I used museum objects to tell the story of Wuyue.|从馆藏文物切入，英文出镜讲述《太平年》背后的吴越故事。',
+'30+ technical sessions and 80+ questions across six delegations.|对接 6 支代表队和裁判，承担 30 余场技术口译，解答 80 多个问题。',
+'From technical cues to backstage interviews at the CFS Grand Finals.|在 CFS 总决赛后台，为舞台技术团队和赛后采访提供口译。',
+'Simultaneous interpreting for the Minth CEO at a China–Serbia youth camp.|在中塞青年文化交流营，为敏实集团 CEO 提供同声传译。',
+'Seven business meetings, 20+ requests documented and three follow-ups.|为迪拜希尔顿与国内企业的 7 场洽谈提供口译，梳理 20 多项需求。',
+'Interpreting for the touring technical crew behind The Sound of Music.|在原版音乐剧《音乐之声》巡演后台，协助中外技术团队沟通。',
+'Welcoming international delegations at the Ministry of Commerce training institute.|在商务部国际商务官员研修学院，参与来访代表团接待与交流。',
+'Connecting Hangzhou businesses with prospective international partners.|为杭州民营企业与“一带一路”沿线国家和地区的合作洽谈提供口译。',
+'Exhibition operations and interpreting for exhibitors and visitors in Hangzhou.|参与杭州羽交会现场运营，协助参展商与到访客商洽谈。',
+'Six off-road drives supported and 20+ comments collected in Huzhou.|在湖州协助 6 场越野试驾，收集 20 多条体验反馈。']
+f.parentElement.insertAdjacentHTML('beforeend','<div class="fieldDock"><a href="#portfolio">← '+t('Portfolio|作品集')+'</a><button class="surprise">✦ '+t('Surprise me|随机选场')+'</button><a class="diaryJump" href="#photography">'+t('Next · Photo diary|下一站 · 影像日记')+' →</a></div>')
+let slider=f.querySelector('input'),line=f.querySelector('.sceneLine')
+slider.oninput=()=>showPrint(+slider.value)
+$('.surprise').onclick=()=>{let next=(current+1+Math.floor(Math.random()*10))%11;showPrint(next);if(!$('#field').classList.contains('sealed')){history.pushState(null,'','#field/'+next);route()}}
 let full=f.querySelector('.fullPrint'),photo=full.querySelector('img'),names=[...f.querySelectorAll('.cast button')],current=-1
 function showPrint(i){
  i=(i+scenes.length)%scenes.length
@@ -1085,12 +1117,15 @@ function showPrint(i){
  current=i
  let [name,,,imgs]=scenes[i]
  photo.src=pic(imgs[0]);photo.alt=t(name)
+ slider.value=i;slider.setAttribute('aria-valuetext',t(name));slider.style.setProperty('--pct',i*10+'%')
+ line.textContent=t(fieldNotes[i])
+ if(!still.matches)line.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320})
  full.querySelector('span').textContent=t(name)+'　·　'+t('View story|进入现场')+' ↗'
  f.querySelector('output').textContent=h(i+1)+'　/　11'
  names.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
  if(!still.matches)photo.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380})
 }
-names.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(b.preview);b.preview=setTimeout(()=>showPrint(i),110)}};b.onpointerleave=()=>clearTimeout(b.preview);b.onmousedown=()=>showPrint(i);b.onclick=()=>{if(i===current)enterRoom('field',i);else showPrint(i)}})
+names.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(b.preview);b.preview=setTimeout(()=>showPrint(i),110)}};b.onpointerleave=()=>clearTimeout(b.preview);b.onclick=()=>{clearTimeout(b.preview);if(i===current)enterRoom('field',i);else showPrint(i)}})
 full.onclick=()=>enterRoom('field',current)
 let arrows=f.querySelectorAll('.printKeys button')
 arrows[0].onclick=()=>showPrint(current-1);arrows[1].onclick=()=>showPrint(current+1)
