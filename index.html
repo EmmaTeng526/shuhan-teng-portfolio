@@ -577,6 +577,7 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 .cast button{font-size:13px;min-height:34px;padding:1svh 0}
 .printKeys button{height:36px;width:36px}
 }
+@media(min-width:801px){.fullPrint{height:calc(58svh + 58px);grid-template-rows:58svh auto;align-items:center}}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -1089,7 +1090,7 @@ function showPrint(i){
  names.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
  if(!still.matches)photo.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380})
 }
-names.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse')showPrint(i)};b.onclick=()=>{if(i===current)enterRoom('field',i);else showPrint(i)}})
+names.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(b.preview);b.preview=setTimeout(()=>showPrint(i),110)}};b.onpointerleave=()=>clearTimeout(b.preview);b.onmousedown=()=>showPrint(i);b.onclick=()=>{if(i===current)enterRoom('field',i);else showPrint(i)}})
 full.onclick=()=>enterRoom('field',current)
 let arrows=f.querySelectorAll('.printKeys button')
 arrows[0].onclick=()=>showPrint(current-1);arrows[1].onclick=()=>showPrint(current+1)
