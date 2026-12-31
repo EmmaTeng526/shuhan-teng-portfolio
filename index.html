@@ -676,20 +676,20 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 .letterCopy small{font:13px Georgia;letter-spacing:.13em;color:#805829}
 #profile .letterCopy h2{font:500 clamp(28px,3.5vw,68px)/1.25 Georgia,serif;letter-spacing:.01em;margin:2.6svh 0}
 .letterCopy p{font:clamp(16px,1.24vw,24px)/1.9 system-ui;color:#453728;text-wrap:pretty;max-width:32em}
-#profile .letterCopy p a{color:#81511b;font-weight:600;margin:0;line-height:1.4}#profile .sampleLink,#profile .letterLinks{display:flex;align-items:center;gap:2vw;margin-top:3svh}
-#profile .sampleLink a,#profile .letterLinks a{margin:0;border:0;padding:6px 0;font:15px system-ui;color:#5e4324}
-#profile .letterLinks a{border-bottom:1px solid #93724f88;font-size:14px}
-#profile .letterLinks a:hover,#profile .sampleLink a:hover{color:#a27537}
-.sampleLink button,.demoPhone button{background:#282219;color:#fff0cd;border-radius:40px;font:500 15px system-ui;padding:14px 22px;transition:.3s}
-.sampleLink button:hover,.demoPhone button:hover{transform:translateY(-3px);background:#5c4122}
-#profile.parcel:not(.sealed){padding:7svh 8vw 50px;gap:5vw;align-items:start}
-#profile .portraitProof{margin:0 auto}
-.demoPhone{font:14px system-ui;width:min(88%,35svh);min-width:230px;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:1.8svh;background:#fffaf1;border:6px solid #26221c;box-shadow:0 3vh 6vh #51330d2e;border-radius:34px}
-.demoBar{display:flex;justify-content:space-between;font:bold 12px system-ui;padding:0 9px}
-.demoHarbor{background:linear-gradient(#f3e1bf99,transparent),url(film/harbour.svg) 97% 100%/auto 94% no-repeat,#f4e4c3;height:22svh;font:italic 6svh Georgia;letter-spacing:-.07em;border-radius:14px;padding:5%}
-.demoPhone button{width:100%;margin:auto 0 0;border-radius:18px}
-.demoPhone strong{font:500 clamp(15px,1.25vw,22px)/1.6 system-ui;min-height:4.8em}
-#profile .why .answer{min-height:0;margin-bottom:10px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media(max-width:800px){
 #profile.parcel.sealed>.lobby{display:flex!important;gap:3.5svh;padding:5svh 7vw;align-items:center}
 .letterPortrait{width:min(46vw,25svh)}
@@ -697,17 +697,17 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 .letterPortrait .noteArt em{font-size:20px}
 .letterCopy small{font-size:11px}.letterCopy p{font-size:15px;line-height:1.75}
 #profile .letterCopy h2{font-size:27px;margin:12px 0}
-#profile .sampleLink,#profile .letterLinks{gap:5vw;margin-top:16px}
-#profile .sampleLink a,#profile .letterLinks a,.sampleLink button{font-size:13px}
-.sampleLink button{padding:12px 14px}
-#profile.parcel:not(.sealed){display:flex;flex-direction:column;padding:46px 6vw 30px;gap:12px}
-#profile .why{width:100%}
-#profile .portraitProof{width:100%;max-width:none}
-.demoPhone{width:100%;display:grid;grid-template-columns:30% 1fr;gap:8px 14px;align-items:center;border-radius:20px;border-width:3px;padding:10px}
-.demoBar,.demoPhone small{display:none}.demoHarbor{height:100%;grid-row:1/3;font-size:28px}.demoPhone strong{font-size:14px;min-height:0}
-#profile .demoPhone button{padding:8px;font-size:13px}
-#profile .why>h3{font-size:23px}
-#profile .why .answer{padding:10px 0}
+
+
+
+
+
+
+
+
+
+
+
 }
 #profile[hidden]{display:none!important}
 
@@ -718,7 +718,84 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 .fieldDock .diaryJump:hover{transform:translateX(4px);background:#ffe8b8}
 .fieldDock .surprise{color:#efce92;font:inherit}
 #field.parcel:not(.sealed){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-@media(max-width:800px){#field .fieldDock,#photography .fieldDock{gap:3vw;font-size:clamp(11px,3.2vw,14px)}.fieldDock .diaryJump{padding:0 11px}}</style>
+@media(max-width:800px){#field .fieldDock,#photography .fieldDock{gap:3vw;font-size:clamp(11px,3.2vw,14px)}.fieldDock .diaryJump{padding:0 11px}}#profile .letterLinks,.tabsBar,.leafBase,.signOff,.docTabs{display:flex;align-items:center}
+#profile .letterLinks{margin:3.6svh 0;gap:0;border-block:1px solid #92734866}
+#profile :is(.letterLinks,.tabsBar) a{flex:1;text-align:center;margin:0;padding:1.4em 0;position:relative;font:500 clamp(13px,1.15vw,21px) system-ui;border:0;color:#382a18;transition:.3s}
+#profile :is(.letterLinks,.tabsBar) a+a:before{content:'';position:absolute;height:38%;left:0;top:31%;width:1px;background:#98713855}
+#profile :is(.letterLinks,.tabsBar) small{display:inline-block;font:italic 1em Georgia;margin-right:.6em;color:#966b31}
+#profile :is(.letterLinks,.tabsBar) a:is(:hover,[aria-current]){background:#eed8aa59;box-shadow:inset 0 -2px #a27435}
+.signOff{justify-content:space-between;color:#795125;font:italic clamp(18px,2vw,36px) Georgia}
+#profile .signOff a{font:14px system-ui;background:#282119;color:#fff2cb;padding:13px 24px;border-radius:32px;margin:0;transition:.3s}
+#profile .signOff a:hover{transform:translateY(-3px);background:#765125}
+#profile.parcel:not(.sealed):not([hidden]){display:block;padding:52px 7vw 24px;background:linear-gradient(120deg,#fffdf8,#f5ecda);min-height:calc(100svh - 72px)}
+main #profile .rewrap{top:9px;right:7vw;padding:8px 17px}
+.dossier{max-width:1560px;margin:auto}
+.tabsBar{border-block:1px solid #a8865559}
+.leafGrid{display:grid;grid-template-columns:46% 49%;align-items:center;gap:5%;padding:4svh 0}
+.leafCopy>small{font:12px Georgia;color:#8a5e25;letter-spacing:.15em}
+#profile .leafCopy h2{font:400 clamp(30px,3.15vw,62px)/1.22 Georgia,serif;letter-spacing:-.02em;margin:1.2svh 0 3svh}
+.leafCopy>div{padding:1.55svh 0;border-top:1px solid #99744544}
+.leafCopy strong{font:600 clamp(16px,1.35vw,26px)/1.45 system-ui}
+#profile .leafCopy p{margin:.45em 0 0;font:clamp(14px,1.1vw,21px)/1.6 system-ui;color:#645136}
+.inkPrint{text-align:center;min-width:0}
+#profile .docZoom{display:block;margin:auto;position:relative;padding:10px;background:#fff;box-shadow:0 18px 32px #5238111c,0 0 0 1px #ab8b5144;cursor:zoom-in;max-width:96%;transition:.4s}
+#profile .docZoom:hover{transform:translateY(-4px)}
+#profile .docZoom img{margin:0;rotate:none;box-shadow:none;width:auto;max-width:100%;height:auto;max-height:41svh;object-fit:contain}
+.docZoom span{position:absolute;bottom:14px;right:14px;background:#201c16e6;color:#ffe9b8;border-radius:30px;padding:8px 14px;font:12px system-ui}
+#profile .inkPrint figcaption{position:static;color:#684925;background:none;padding:2.3svh 0 1svh;font:14px system-ui}
+.docTabs{justify-content:center;gap:9px}
+.docTabs button{border-radius:50%;border:1px solid #a9885266;width:40px;height:40px;font:16px Georgia}
+.docTabs button:is([aria-pressed=true],:hover){background:#251f1a;color:#ffe5ab}
+.docTabs button:only-child{display:none}
+.leafBase{border-top:1px solid #a8865559;gap:24px}
+#profile .leafBase a{margin:14px 0;font-size:14px}
+.leafBase a:last-child{margin-left:auto!important}
+.mileRail{display:flex;position:relative;width:100%;isolation:isolate;gap:0}
+.mileRail button{flex:1;min-width:0;position:relative;display:grid;place-items:center;gap:9px;padding:12px 0 5px;color:#766243;font:13px Georgia}
+.mileRail button i{height:4px;width:100%;background:#bda78070;position:relative}
+.mileRail button.passed i{background:linear-gradient(90deg,#92601f,#ca9747)}
+.mileRail button i:after{content:'';width:6px;height:6px;border-radius:50%;background:#927240;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:.27s}
+.mileRail button:is([aria-current],:hover,:focus-visible) i:after{background:#2c2216;box-shadow:0 0 0 3px #ffefc8,0 0 0 4px #ad7e3a;width:11px;height:11px}
+.mileRail button[aria-current] span{font-weight:bold;color:#221a10}
+.mileRail b{opacity:0;position:absolute;pointer-events:none;bottom:100%;left:50%;transform:translate(-50%,6px);background:#251f17;color:#fff2cc;border-radius:24px;white-space:nowrap;font:13px system-ui;padding:6px 14px;transition:.2s}
+.mileRail button:nth-child(-n+3) b{left:0;transform:none!important}.mileRail button:nth-last-child(-n+3) b{left:auto;right:0;transform:none!important}
+.mileRail button:is(:hover,:focus-visible) b{opacity:1;transform:translate(-50%,0)}
+.progressHost{margin-top:3svh;width:min(100%,35em)}@media(max-width:800px){.progressHost{margin:0 auto}}
+#field .typeStops{margin-top:1.5svh}
+#field .aside .mileRail{margin-top:12px}
+#field .track{display:none}
+#field .fullPrint img{background:#27221d;animation:none;transition:none}
+#field .spot img{animation:none}
+.insignia{width:clamp(58px,6.5vw,114px);margin-left:2vw;transform:rotate(10deg);color:#94672a}
+.insignia svg{width:100%;display:block;overflow:visible}
+.insignia text{font:600 9px Georgia;letter-spacing:1.7px;fill:currentColor}
+.insignia .rotor{transform-origin:50px 50px;animation:sealTurn 34s infinite linear}
+@keyframes sealTurn{to{transform:rotate(360deg)}}
+#field .checkCopy .sceneLine{min-height:0}
+#field .sceneCopy em{font-size:min(8vw,13svh)}
+@media(max-width:800px){
+#profile .letterLinks{margin:20px 0}
+#profile :is(.letterLinks,.tabsBar) a{padding:11px 0;font-size:12px}
+#profile :is(.letterLinks,.tabsBar) small{display:block;margin:0 0 4px}
+#profile .signOff a{padding:10px 15px;font-size:13px}
+#profile.parcel:not(.sealed):not([hidden]){padding:52px 5vw 18px}
+.leafGrid{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:18px 0}
+#profile .leafCopy h2{font-size:26px;margin:8px 0 14px}
+.leafCopy>div{padding:10px 0}
+#profile .docZoom img{max-height:30svh}
+.leafBase{gap:12px}
+#profile .leafBase a{font-size:12px}
+#field .rig{height:max(222px,min(49svh,calc(100svh - 471px - env(safe-area-inset-bottom))))}
+#field .checkCopy .mileRail{margin:6px auto 0;max-width:490px}
+#field .typeStops{margin:0}
+#field .sceneCopy em{font-size:clamp(32px,5.5svh,51px)}
+#field .sceneCopy .sceneLine{min-height:3em}
+.insignia{width:43px;margin:0}
+.mileRail button{font-size:11px}
+}
+@media(max-width:800px) and (max-height:710px){#field .rig{height:max(212px,calc(100svh - 421px))}}
+@media(prefers-reduced-motion:reduce){.insignia .rotor{animation:none}}
+</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -834,25 +911,57 @@ function jumpScene(n){history.replaceState(null,'','#field/'+n);stage(n,0);$('.r
 function markBook(i){
 $('.album').insertAdjacentHTML('beforeend','<div class="bookmarks" aria-label="'+t('Jump to spread|画册书签')+'">'+spreads.map(([n],k)=>'<a href="#photography/'+k+'" title="'+t(chapters[k])+'" style="--tilt:'+(k%2?3:-3)+'deg" '+(i===k?'aria-current="page"':'')+'><img src="'+pic(n)+'" alt="'+t(chapters[k])+'">'+(i===k?'<i></i>':'')+'</a>').join('')+'</div>')
 }
-const samples=[
-['User copy|用户文案','Before takeoff|起飞之前','A first-time traveller may have no data on arrival. Offer a download as soon as they save a hotel, while they’re still online.|第一次去香港，落地后还没连上网，最急着找的往往是酒店地址。用户把酒店加入行程时，就给出离线保存入口。','Save your hotel address before you fly. It’ll open even in airplane mode.|起飞前存好酒店地址，开着飞行模式也能看。','Save offline|离线保存'],
-['Localisation|英文改写','At the taxi stand|在出租车上','An English-speaking visitor needs directions they can show a local driver. Keep the address in Chinese and put the action in English.|英语用户上车后，最有用的是能直接出示的中文地址。操作指引保留英文，酒店名称和地址同时呈现繁体中文，减少来回解释。','Show this address to your driver. No connection needed.','Show address'],
-['Experiment|效果验证','After landing|落地之后','Compare a generic download prompt with the travel-specific version. Randomise first-time users by account, holding timing and placement constant.|将首次添加酒店的用户按账号随机分组。提示出现的位置和时机一致，只改按钮文案。','Test the prompt against actual saves, then check for offline opens on arrival day.|比较看到提示后成功保存的用户占比，再看两组用户在抵达当天离线打开地址的比例。','View comparison|查看 B 版']]
-function switchSample(k){history.replaceState(null,'','#profile/sample/'+k);proof(k)}
-function proof(k){
- let [,headline,body,line,action]=samples[k],el=$('.portraitProof'),a=$('.answer')
- el.innerHTML='<div class="demoPhone"><div class="demoBar">09:41 <span>✈　▰</span></div><div class="demoHarbor">HKG</div><small>HONG KONG　 /　 香港</small><strong>'+t(line)+'</strong><button type="button">'+t(action)+'</button></div><figcaption>'+t('Interactive concept · Sample data|交互原型 · 示例内容')+'</figcaption>'
- let btn=el.querySelector('button'),b=el.querySelector('strong'),state=false
- function showVariant(){
- b.textContent=state?[t('Hotel address saved. You can now open it offline.|已保存酒店地址，可离线查看。'),'Harbour Inn · 海景旅店　香港九龍示例街 8 號（示例）',t('B · Save hotel address offline|B · 离线保存酒店地址')][k]:k===2?t('A · Download itinerary|A · 下载行程'):t(line)
- btn.textContent=state?(k===2?t('View version A|查看 A 版'):t('Reset demo|重置演示')):t(action)
- }
- btn.onclick=()=>{state=!state;showVariant()}
- showVariant()
- a.innerHTML='<b>'+t(headline)+'</b><p>'+t(body)+'</p>'+(k===2?'<p>'+t(line)+'</p>':'')
- document.querySelectorAll('.proofNav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
- if(!still.matches)for(let x of [el,a])x.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:390})
+const tabs=[['skills','Languages & tools|语言与工具'],['research','Research|研究项目'],['recognition','Honours|荣誉与奖项']]
+function tabLinks(active){
+return tabs.map(([id,label],j)=>'<a href="#'+id+'" '+(id===active?'aria-current="page"':'')+'><small>'+h(j+1)+'</small>'+t(label)+'</a>').join('')
 }
+function archive(id){
+const k=tabs.findIndex(x=>x[0]===id),paper=$('.dossier')
+const pages=[
+[['Mandarin · English · Cantonese|普通话 · 英语 · 粤语','IELTS 8.0　/　'+t('Bilingual writing, presenting and interpreting|双语写作、英文主持与口译')],['Excel　/　SQL',t('Compare performance across markets and track changes over time.|整理多市场数据，横向比较表现，追踪指标变化。')],['Premiere Pro　/　Photoshop',t('Video editing, subtitles and social imagery.|视频剪辑、双语字幕与社交媒体配图。')]],
+[[t('39 bilingual poetry samples|39 首诗歌，双语对照'),t('Compared human and machine translations of the same poems.|以同一首诗的人工译文和 AI 译文为一组，对照两种表达。')],[t('BLEU and double-blind review|BLEU 评分与人工双盲评审'),t('Compared wording with a reference, then checked imagery and meaning by hand.|用 BLEU 衡量译文与参考文本的重合度，再由人工检查意象是否保留、长句逻辑是否准确。')],[t('Three reports|3 篇报告 · 十余条优化建议'),t('Documented missing imagery and errors in complex sentences for the DevRun project.|归纳意象遗漏、复杂句处理等问题，形成自然语言处理项目的改进建议。')]],
+[[t('National Scholarship|国家奖学金'),t('2025　/　Top of major · GPA 4.23 out of 5|2025 年　/　专业第一 · GPA 4.23 / 5')],[t('Provincial gold · FLTRP|外研社·国才杯省赛金奖'),t('2025　/　English comprehensive skills|2025 年　/　英语综合能力赛项')],[t('Three consecutive years|连续三年获奖'),t('Zhejiang Provincial Government Scholarship and university first-class scholarship|浙江省政府奖学金、校一等奖学金')],[t('Outstanding trainee|优秀学员奖'),t('2025　/　SISU interpreting summer camp|2025 年　/　上海外国语大学英语口译实训夏令营')]]]
+let images=[[[33,'Advanced business translation|全国商务英语翻译证书 · 高级笔译'],[34,'Advanced language proficiency|全国外语应用能力等级证书 · 高级'],[22,'Young Linguist|国际青年人才证书 · Young Linguist'],[2,'Language training|语言实践现场']],[[35,'Huawei DevRun · Project certificate|华为云 DevRun · 项目实践证明']],[[26,'SISU · Outstanding trainee|上海外国语大学 · 优秀学员奖']]][k]
+paper.innerHTML='<div class="tabsBar">'+tabLinks(id)+'</div><div class="leafGrid"><div class="leafCopy"><small>'+['LANGUAGES & TOOLS','HUAWEI CLOUD　 /　 DEVRUN　 ·　 2023','HONOURS & AWARDS'][k]+'</small><h2>'+t([ 'Languages & tools|语言与工具','Human and AI translation|人与 AI 的诗歌翻译对照','Honours|荣誉与奖项'][k])+'</h2>'+pages[k].map(([a,b])=>'<div><strong>'+a+'</strong><p>'+b+'</p></div>').join('')+'</div><figure class="inkPrint"><button class="docZoom" onclick="enlarge(this)"></button><figcaption aria-live="polite"></figcaption><div class="docTabs">'+images.map(([n,title],j)=>'<button aria-label="'+t(title)+'">'+h(j+1)+'</button>').join('')+'</div></figure></div><div class="leafBase">'+cv+'<a href="#contact">'+t('Contact|联系我')+' ↗</a></div>'
+const actions=[...paper.querySelectorAll('.docTabs button')]
+function select(j){
+ const [n,label]=images[j]
+ paper.querySelector('.docZoom').innerHTML='<img src="'+pic(n)+'" alt="'+t(label)+'"><span>⤢　'+t('Enlarge|放大查看')+'</span>'
+ paper.querySelector('figcaption').textContent=t(label)
+ actions.forEach((b,i)=>b.setAttribute('aria-pressed',i===j))
+}
+actions.forEach((b,i)=>b.onclick=()=>select(i));select(0)
+if(!still.matches)paper.querySelector('.leafGrid').animate([{opacity:.1,transform:'translateX(15px)'},{opacity:1,transform:'none'}],{duration:320})
+}
+function routeRail(i){
+ return '<div class="mileRail" role="group" aria-label="'+t('Jump to a scene|按进度选场')+'">'+scenes.map(([name],j)=>'<button type="button" aria-label="'+h(j+1)+' '+t(name)+'" '+(i===j?'aria-current="step"':'')+' class="'+(j<=i?'passed':'')+'"><i></i><span>'+h(j+1)+'</span><b>'+t(name)+'</b></button>').join('')+'</div>'
+}
+function syncRail(node,i,choose){
+ if(!node.querySelector('.mileRail'))node.insertAdjacentHTML('beforeend',routeRail(i))
+ node.querySelectorAll('.mileRail button').forEach((b,j)=>{
+ b.classList.toggle('passed',j<=i)
+ if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')
+ b.onclick=()=>choose(j)
+ })
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -877,6 +986,7 @@ $('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+
 $('.thumbs').children[j]?.setAttribute('aria-current','true')
 let spot=$('.stage .spot'),aside=$('.stage .aside')
 aside.insertAdjacentHTML('beforeend','<div class=reel><a href="#field/'+((i+10)%11)+'" aria-label="'+t('Previous scene|上一段现场')+'">←</a><span>'+h(i+1)+' / 11</span><a href="#field/'+((i+1)%11)+'" aria-label="'+t('Next scene|下一段现场')+'">→</a><button aria-pressed="'+playing+'" onclick="toggleShow()">'+(playing?t('Ⅱ Pause|Ⅱ 暂停'):t('▶ Play all|▶ 连续浏览'))+'</button></div><div class=track><i style="width:'+((i+1)*100/11)+'%"></i></div>')
+syncRail(aside,i,j=>{history.pushState(null,'','#field/'+j);route()})
 let start
 spot.onpointerdown=e=>{start=[e.clientX,e.clientY]}
 spot.onpointercancel=()=>start=null
@@ -885,7 +995,7 @@ spot.onpointerup=e=>{if(!start)return;let dx=start[0]-e.clientX,dy=start[1]-e.cl
 spot.onpointermove=e=>{if(still.matches||e.pointerType!=='mouse')return;let r=spot.getBoundingClientRect();spot.style.setProperty('--lean',((e.clientX-r.left)/r.width-.5)*9+'deg')}
 spot.onpointerleave=()=>spot.style.setProperty('--lean','0deg')
 if(!still.matches){
-spot.animate([{clipPath:'inset(0 95% 0 0)'},{clipPath:'inset(0 -5% 0 -5%)'}],{duration:540,easing:'cubic-bezier(.2,.8,.2,1)'})
+
 aside.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420})
 }
 
@@ -1074,7 +1184,7 @@ let shelf=detail.querySelector('.quickShelf'),chosen=shelf.querySelector('[aria-
 shelf.scrollLeft=chosen.getBoundingClientRect().left-shelf.getBoundingClientRect().left-shelf.clientWidth/2+15
 }
 const spreads=[[55,47],[53,54,56,57],[45,46,52],[51,50,48,49],[64,62],[59,58,60],[61,63]]
-const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Outdoors|户外肖像','Evenings|入夜之后']
+const chapters=['At the races|赛场','Hong Kong coast|香港海岸','Afterglow|暮色','Little discoveries|日常观察','Disneyland|香港迪士尼','Hong Kong Park|香港公园','Evenings|入夜之后']
 let auto=true, timer, observer
 function schedule(){
  clearTimeout(timer)
@@ -1164,11 +1274,11 @@ main.innerHTML=`<div id=hero class=atelier>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div><div class=journey></div></section>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Tap to enlarge|11 段经历 · 点击照片放大')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
-<section class=info id=profile><div><figure class=portraitProof></figure></div>
-<div class=why><small class=kicker>EMMA TENG　 /　 ${t('PERSONAL CONCEPT · NOT A CLIENT PROJECT|个人模拟创作 · 非商业项目')}</small><h3>${t('A travel app for the moment you lose signal|旅行 App · 落地没网，也能找到酒店')}</h3>
+<section class=info id=profile><div class=dossier></div></section>
 
-<div class=proofNav>${samples.map(([label],k)=>'<button onclick="switchSample('+k+')">'+t(label)+'</button>').join('')}</div><article class=answer aria-live=polite></article>
-${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
+
+
+
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=phone><a href="tel:+8613867893458">+86 138 6789 3458</a><button onclick="copyContact(this)">${t('WeChat · Same number · Copy|微信同号 · 点击复制')}</button></div><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
 const still=matchMedia('(prefers-reduced-motion: reduce)')
@@ -1202,7 +1312,7 @@ let i=Number(n)||0
 if(id==='experience'){id='works';i=[1,0,3,4][i]||0}
 if(id==='life'||id==='racing'){i=id==='life'?4:0;id='photography'}
 let sub=['skills','research','recognition'].includes(id)?id:id==='profile'&&n==='1'?'skills':''
-if(sub)id='profile'
+if(sub)id='profile';else if(id==='profile'&&n!=null){n=undefined;history.replaceState(null,'','#profile')}
 if(!nav.some(a=>a[0]===id))id='hero'
 const active=document.getElementById(id)
 const changed=main.dataset.scene!==id
@@ -1213,7 +1323,7 @@ document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active'
 active.classList.add('revealed')
 let closed=active.classList.contains('sealed')
 if(active.classList.contains('parcel'))active.classList.toggle('sealed',n==null&&!sub)
-if(id==='profile'&&['ask','sample'].includes(n))proof(samples[Number(m)]?Number(m):0);if(id==='field'&&n==null)$('#field .lobby').swing()
+if(id==='field'&&n==null)$('#field .lobby').swing()
 if(changed||closed!==active.classList.contains('sealed')){
 window.scrollTo({top:0,behavior:'instant'})
 if(!still.matches&&main.dataset.ready)active.animate([{opacity:.1,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340})
@@ -1225,10 +1335,11 @@ $('#photography .lobby').playRoll(id==='photography'&&n==null)
 
 if(id==='photography'&&n!=null)wall(spreads[i]?i:7)
 
-if(sub)document.getElementById(sub).open=true
-let dest=document.getElementById(sub||id)
-if(!sub){window.scrollTo({top:0,behavior:'instant'});return}
-dest.scrollIntoView({block:'start',behavior:reduced()||!main.dataset.ready?'instant':'smooth'})
+if(sub)archive(sub)
+window.scrollTo({top:0,behavior:'instant'})
+
+
+
 }
 function route(){navigate(...location.hash.slice(1).split('/'))}
 function parcels(){
@@ -1253,8 +1364,8 @@ ${Array.from({length:26},(_,i)=>'<path fill="none" stroke="url(#lane)" stroke-wi
 <div class="checkCopy">
 <div class="checkTop">${t('IN THE FIELD|我在现场')} <span>✦</span> <span class="stopNumber"></span> / 11</div>
 <div class="sceneCopy" aria-live="polite"><em></em><h2></h2><p class="sceneLine"></p></div>
-<div class="printKeys"><button aria-label="${t('Previous|上一场')}">←</button><button class="enterField">${t('View story|进入现场')}　↗</button><button aria-label="${t('Next|下一场')}">→</button></div>
-<div class="typeStops">${routes.map(([label],i)=>'<button>'+t(label)+'</button>').join('')}</div>
+<div class="printKeys"><button aria-label="${t('Previous|上一场')}">←</button><button class="enterField">${t('View story|进入现场')}　↗</button><button aria-label="${t('Next|下一场')}">→</button><div class="insignia" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="orbitText" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"/></defs><g stroke="currentColor" fill="none"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="32"/><path class="sealIcon" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g><text class="rotor"><textPath href="#orbitText" textLength="228">EMMA TENG　✦　ON LOCATION　✦　</textPath></text></svg></div></div>
+<div class="progressHost"></div><div class="typeStops">${routes.map(([label],i)=>'<button>'+t(label)+'</button>').join('')}</div>
 </div>
 <div class="rig">
 <div class="lanyard">
@@ -1317,7 +1428,16 @@ function showPrint(i,dir=1){
  if(current===i)return
  current=i
  let [name,loc,,imgs]=scenes[i],group=routes.findIndex(x=>x[1].includes(i)),num=h(i+1)
- photo.src=pic(imgs[0]);photo.alt=t(name)
+ const fresh=new Image()
+ fresh.draggable=false;fresh.alt=t(name);fresh.src=pic(imgs[0])
+ photo.replaceWith(fresh);photo=fresh
+ f.querySelector('.sealIcon').setAttribute('d',[
+ 'M33 69V32M34 34C45 25 53 43 68 33V53C53 63 45 45 34 54M45 32V52M57 36V56M34 44C45 35 53 53 68 43',
+ 'M30 39H41L45 33H56L60 39H70V65H30ZM60 52A10 10 0 1 1 40 52A10 10 0 1 1 60 52M63 44H65',
+ 'M70 50A20 20 0 1 1 30 50A20 20 0 1 1 70 50M50 30Q30 50 50 70Q70 50 50 30M30 50H70M34 39Q50 45 66 39M34 61Q50 55 66 61',
+ 'M30 40H70V64H30ZM43 40V34H57V40M30 47L50 54L70 47M48 52V56H52V52'][group])
+ syncRail(f.querySelector('.progressHost'),i,j=>showPrint(j,j<current?-1:1))
+ for(let n of [1,-1]){let pre=new Image();pre.src=pic(scenes[(i+n+11)%11][3][0])}
  const [w,hgt]=sizes[imgs[0]]
  full.style.setProperty('--ar',w/hgt);lanyard.style.setProperty('--ratio',w/hgt)
  photo.style.aspectRatio=w+'/'+hgt
@@ -1331,11 +1451,11 @@ function showPrint(i,dir=1){
  copy.querySelector('em').textContent=passTitles[i]
  copy.querySelector('h2').textContent=t(name)
  if(!still.matches){
- settle(dir*11)
+ settle(dir*5)
  copy.getAnimations().forEach(x=>x.cancel())
  copy.animate([{opacity:.05,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'})
  full.getAnimations().forEach(x=>x.cancel())
- full.animate([{transform:'perspective(1100px) rotateY('+dir*77+'deg)'},{transform:'perspective(1100px) rotateY(0deg)'}],{duration:570,easing:'cubic-bezier(.18,.76,.27,1)'})
+
  }
 }
 buttons.forEach((b,n)=>b.onclick=()=>{let list=routes[n][1];showPrint(list[(list.indexOf(current)+1)%list.length])})
@@ -1448,19 +1568,21 @@ p.dispose=()=>{stopRoll();sizeWatcher.disconnect();document.removeEventListener(
 document.addEventListener('visibilitychange',p.refresh)
 let a=lobby('profile',`<div class="letterPortrait">
 <button class="noteArt" onclick="enlarge(this)" data-portrait><img src="${pic(14)}" alt="Emma Teng"><em>Emma Teng</em></button>
-<div class="postmark" aria-hidden="true">HANGZHOU<br>✈<br>HONG KONG</div></div>
+<div class="postmark" aria-hidden="true">EMMA<br>✦<br>TENG</div></div>
 <div class="letterCopy"><small>ABOUT ME　/　${t('HKU · Master’s programme|香港大学硕士')}</small>
 <h2>${t('Hi, I’m <i>Emma.</i>|你好，我是滕舒涵。')}</h2>
-<p>${t('I work in Mandarin, English and Cantonese. Switching languages has taught me to notice what the person on the other side still needs to know.|在杭州和香港两地生活，常在普通话、英语和粤语之间切换。最有意思的发现是，同一件事，换个听众，最该先说的那句话也变了。')}</p>
-<p>${t('I like to walk through a product as a new user, then work with the team to remove unnecessary steps. For European merchants, I worked with product, risk and compliance to cut onboarding from seven steps to five. Merchants saved <a href="#works/3">a week on average ↗</a>.|做项目时，我喜欢先跟着用户走一遍，再和团队一起找出可以省掉的步骤。给欧洲商户梳理入驻流程时，和产品、风控、合规同事逐项核对，最终把 7 步减到 5 步。商户平均少等了 <a href="#works/3">一周 ↗</a>。')}</p>
-<div class="sampleLink"><button>${t('Open my travel app demo|打开随信小样 · 旅行 App')}　↗</button><a href="#contact">${t('Contact me|联系我')} →</a></div>
-<div class="letterLinks"><a href="#skills">${t('Languages & tools|语言与工具')}</a><a href="#research">${t('Research|研究项目')}</a><a href="#recognition">${t('Honours|荣誉与奖项')}</a></div></div>`,'Back to Emma|返回关于我')
-a.querySelector('.sampleLink button').onclick=()=>enterRoom('profile',0)
+<p>${t('At the races, I follow a horse at full gallop. On a walk, a dog by the roadside can stop me in my tracks. What I love about photography is the choice it asks me to make every time I raise the camera. Of everything happening at once, what deserves a closer look?|在赛马场，镜头追着马群跑。走在路上，一只小狗也能让我停下脚步。喜欢摄影，是因为按下快门前，总要在纷繁的画面里，选出最想让人看见的那一刻。')}</p>
+<p>${t('A lone dissenting voice or a number that breaks the pattern makes me want to look again. I love working with people who have a point of view and are willing to change their minds. I try to be one of them.|和人一起做事时，最吸引我的常常是那一点不同。一条与多数人相反的反馈，一个偏离趋势的数字，都值得多问一句为什么。我喜欢有主见、也愿意改变主意的伙伴，自己也努力成为这样的人。')}</p>
+<div class="letterLinks">${tabLinks('')}</div><div class="signOff"><i>Seek more, live more.</i><a href="#contact">${t('Contact me|联系我')}　↗</a></div></div>`,'Back to Emma|返回关于我')
+
+
+
+
 
 }
 function enterRoom(id,i){
 let el=document.querySelector('#'+id+' .lobby')
-let next='#'+id+'/'+(id==='profile'?'sample/'+i:i)
+let next='#'+id+'/'+i
 let done=()=>{if(main.dataset.scene!==id||!el.isConnected||!el.parentElement.classList.contains('sealed'))return;history.pushState(null,'',next);route();document.querySelector('#'+id+' .rewrap').focus({preventScroll:true})}
 if(still.matches)return done()
 let node=el.querySelector('.fullPrint,.stripRoll,.noteArt')
@@ -1469,7 +1591,7 @@ node.animate([{},end],{duration:420,easing:'ease-in'}).finished.then(done)
 }
 function init(){
 $('#photography .lobby')?.dispose?.()
-paint();proof(0);fan();job(0);stage(0,0);wall(0);parcels()
+paint();fan();job(0);stage(0,0);wall(0);parcels()
 delete main.dataset.ready
 route();main.dataset.ready='1'
 }
