@@ -549,51 +549,71 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 #hero .deskNav>*{white-space:nowrap}
 }
 
-#field.sealed .lobby{background:radial-gradient(ellipse at 26% 43%,#57483b,#26211e 53%,#1d1917);padding:4svh 6vw}
-.fieldFrame{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6vw;max-width:1550px;width:100%;margin:auto}
-.printStage{display:grid;justify-items:center;gap:2.5svh;min-width:0}
-.fullPrint{display:grid;justify-items:center;align-content:center;gap:15px;width:100%;color:#ffedce;touch-action:pan-y}
-#field .fullPrint img{display:block;width:auto;height:auto;max-width:100%;max-height:58svh;object-fit:contain;box-sizing:border-box;padding:9px;background:#fffcf6;box-shadow:0 18px 45px #0005}
-.fullPrint span{letter-spacing:.09em;font-size:15px;border-bottom:1px solid #a48c68;padding:5px 0}
-.printKeys{display:flex;align-items:center;gap:22px;color:#e4c897;font:14px Georgia}
-.printKeys button{width:42px;height:42px;border:1px solid #c9ae7a77;border-radius:50%;font-size:21px;color:inherit}
-.printKeys button:hover{background:#e8cc97;color:#221c18}
-.program small{font:12px Georgia;letter-spacing:.19em;color:#e4c897}
-.program strong{display:block;font:italic clamp(48px,6.4vw,115px)/1.1 Georgia;letter-spacing:-.055em;margin:8px 0 3vh}
-.cast{display:grid;grid-template-columns:1fr 1fr;column-gap:2vw}
-.cast button{color:#f7eddf;border-top:1px solid #eee0c332;padding:1.65svh 0;text-align:left;font-size:clamp(14px,1.3vw,23px);transition:.3s}
-.cast button[aria-pressed=true]{color:#f3cd87}
-.cast button[aria-pressed=true]:before{content:'✦  ';font-size:.75em}
-#field .events a img,#field .thumbs img{object-fit:contain;background:#f7f1e7}
-@media(max-width:800px){
-#field.sealed .lobby{padding:1.5svh 5vw}
-.fieldFrame{display:flex;flex-direction:column;gap:1svh}
-.program{display:contents}.program small{display:none}.program strong{order:-1;font-size:clamp(30px,5svh,52px);margin:0}
-.printStage{width:100%;gap:6px}
-#field .fullPrint img{max-height:34svh;padding:5px}
-.fullPrint{gap:5px;min-height:calc(34svh + 34px)}
-.fullPrint span{font-size:13px}
-.cast{width:100%;column-gap:5vw}
-.cast button{font-size:13px;min-height:34px;padding:1svh 0}
-.printKeys button{height:36px;width:36px}
-}
-@media(min-width:801px){.fullPrint{height:calc(58svh + 58px);grid-template-rows:58svh auto;align-items:center}}
 
-#field .fieldDock{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,72px);position:fixed;bottom:0;left:0;right:0;background:#201c19fa;color:#fff1d7;border-top:1px solid #b7996555;z-index:25;padding:8px 6px calc(8px + env(safe-area-inset-bottom));font:15px system-ui}
+#field.sealed .lobby{position:relative;background:radial-gradient(ellipse at 22% 40%,#4c4137 0%,transparent 50%),radial-gradient(ellipse at 78% 55%,#332923 0%,transparent 51%),#191714;padding:3svh 6vw calc(70px + env(safe-area-inset-bottom));color:#fff0d2;isolation:isolate}
+#field.sealed .lobby:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.26;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.35' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+.fieldFrame{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2.4svh 5vw;max-width:1580px;width:100%;margin:auto}
+.locationHead{display:flex;align-items:center;gap:22px;grid-column:1/-1;color:#efd39f}
+.locationHead em{font:italic clamp(32px,4vw,77px)/1 Georgia;letter-spacing:-.045em}
+.locationHead span{height:1px;background:linear-gradient(90deg,#e8c58980,#ad945639);flex:1}
+.locationHead small{font:12px Georgia;letter-spacing:.24em}
+#field .printStage{display:grid;place-items:center;width:100%;height:60svh;position:relative}
+#field .fullPrint{display:block;position:relative;height:100%;width:100%;min-width:0;touch-action:pan-y;cursor:zoom-in}
+#field .fullPrint img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px #09060366)}
+#field .fullPrint i{position:absolute;inset:-10px;pointer-events:none;background:linear-gradient(#e6bd7c,#e6bd7c) left top/22px 1px,linear-gradient(#e6bd7c,#e6bd7c) left top/1px 22px,linear-gradient(#e6bd7c,#e6bd7c) right bottom/22px 1px,linear-gradient(#e6bd7c,#e6bd7c) right bottom/1px 22px;background-repeat:no-repeat;transition:.5s}
+#field .fullPrint:hover i{inset:-15px}
+.program{text-align:center;display:grid;justify-items:center;gap:1svh;width:100%}
+.tuner{width:min(100%,55svh);aspect-ratio:520/270;position:relative;touch-action:none;user-select:none;cursor:grab;background:radial-gradient(ellipse at 50% 95%,#ddab5720,transparent 61%)}
+.tuner:active{cursor:grabbing}
+.tuner svg{width:100%;height:100%;display:block}
+.tuner .needle{transform-origin:260px 247px;transform:rotate(var(--station));transition:transform .52s cubic-bezier(.2,.8,.22,1.15)}
+.tuner button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:11%;aspect-ratio:1;color:#cdbd9e;font:clamp(13px,1.2vw,21px) Georgia;transition:.28s}
+.tuner button:is(:hover,[aria-pressed=true]){color:#fff3d4;background:radial-gradient(circle,#a4773880,transparent 70%);text-shadow:0 0 10px #e0bd82}
+.tuner button[aria-pressed=true]{font-weight:bold;scale:1.13;transform-origin:0 0}
+.tuneHint{font:13px system-ui;letter-spacing:.12em;color:#e4c692}
+.sceneCopy{width:100%;margin-top:1.6svh}
+#field .sceneCopy h2{font:normal clamp(30px,min(3.35vw,5.8svh),68px)/1.16 Georgia,serif;letter-spacing:0;color:#fff6e5;text-wrap:balance}
+#field .sceneLine{font:clamp(15px,1.2vw,20px)/1.62 system-ui;color:#e7dac8;text-wrap:balance;margin:1.4svh auto 0;max-width:28em;min-height:3.3em}
+#field .printKeys{display:flex;gap:16px;align-items:center}
+.printKeys button{width:44px;height:44px;border:1px solid #d1ad7270;border-radius:50%;font-size:21px;color:#eed49d;transition:.24s}
+.printKeys .enterField{width:auto;border-radius:30px;padding:0 24px;font:15px system-ui;color:#ffe6b7;border-color:#c9a76b}
+.printKeys button:hover{background:#e8cc97;color:#221c18}
+#field .events a img,#field .thumbs img{object-fit:contain;background:#f7f1e7}
+#photography.sealed .lobby{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+#photography .stripRoll{scroll-snap-type:none;overflow-x:hidden;scroll-behavior:auto}
+#photography .stripRoll button{transition:opacity .65s,filter .65s}
+#photography .stripRoll button.hot{filter:brightness(1.06)}
+#photography.parcel:not(.sealed){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#photography:not(.sealed) .rollSwitch{display:none}
+.rollSwitch{font:inherit;color:#f1d6a4}
+@media(min-width:801px){
+ #photography .readout.albumbook{height:min(45svh,56vw)}
+ #photography .turn{margin-top:1.5vh}
+}
+@media(max-width:800px){
+ #field.sealed .lobby{padding:12px 6vw calc(68px + env(safe-area-inset-bottom))}
+ .fieldFrame{grid-template-columns:100%;gap:1.8svh}
+ .locationHead em{font-size:clamp(26px,4svh,42px)}
+ .locationHead small{font-size:10px;letter-spacing:.1em}
+ #field .printStage{height:30svh}
+ #field .fullPrint i{inset:-4px}
+ .program{gap:.65svh}.tuner{width:min(100%,39svh)}
+ .tuneHint{font-size:11px}.sceneCopy{margin-top:.55svh}
+ #field .sceneCopy h2{font-size:clamp(23px,3.3svh,32px)}
+ #field .sceneLine{font-size:13px;margin:.4svh auto 0;min-height:3.2em}
+ .printKeys button{height:40px;width:40px}
+ #photography .rollKeys{gap:14px}
+ #photography .rollKeys button:nth-child(2){padding:0 18px}
+}
+@media(max-height:700px) and (max-width:800px){#field .printStage{height:25svh}.tuner{width:min(98%,36svh)}.fieldFrame{gap:1.3svh}}
+@media(prefers-reduced-motion:reduce){.tuner .needle{transition:none}}
+#field .fieldDock,#photography .fieldDock{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,72px);position:fixed;bottom:0;left:0;right:0;background:#201c19fa;color:#fff1d7;border-top:1px solid #b7996555;z-index:25;padding:8px 6px calc(8px + env(safe-area-inset-bottom));font:15px system-ui}
 .fieldDock>*{display:flex;align-items:center;min-height:44px;white-space:nowrap}
 .fieldDock .diaryJump{padding:0 24px;background:#efd397;color:#281f16;border-radius:32px;font-weight:600;transition:.25s}
 .fieldDock .diaryJump:hover{transform:translateX(4px);background:#ffe8b8}
 .fieldDock .surprise{color:#efce92;font:inherit}
 #field.parcel:not(.sealed){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-#field.sealed .lobby{padding-block:2svh calc(72px + env(safe-area-inset-bottom))}
-#field .sceneLine{font:15px/1.65 system-ui;max-width:36em;min-height:3.3em;text-align:center;text-wrap:balance;color:#f5e6d0;margin:0}
-#field .printStage{gap:1.2svh}
-#field .printKeys{gap:14px}
-.printKeys input{appearance:none;background:linear-gradient(to right,#e8c588 var(--pct),#94826c77 var(--pct)) center/100% 2px no-repeat;width:min(16vw,210px);height:36px;cursor:ew-resize;accent-color:#f7ce85}
-.printKeys input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:#f7ce85;transform:rotate(45deg);box-shadow:0 0 0 4px #eac4891a}
-@media(min-width:801px){#field .fullPrint{height:calc(48svh + 52px);grid-template-rows:48svh auto}#field .fullPrint img{max-height:48svh}}
-@media(max-width:800px){#field .fieldDock{gap:3vw;font-size:clamp(11px,3.2vw,14px)}.fieldDock .diaryJump{padding:0 11px}#field .sceneLine{font-size:13px;min-height:3em}#field .printStage{gap:4px}#field .fullPrint img{max-height:28svh}#field .fullPrint{min-height:calc(28svh + 34px)}.printKeys input{width:31vw}.cast button{padding:5px 0}}
-</style>
+@media(max-width:800px){#field .fieldDock,#photography .fieldDock{gap:3vw;font-size:clamp(11px,3.2vw,14px)}.fieldDock .diaryJump{padding:0 11px}}</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -978,6 +998,7 @@ main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.foli
 main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>55)turnBook(Math.sign(d))}startX=null},{passive:true})
 function turnBook(d){
 if(main.dataset.scene==='field'&&$('#field').classList.contains('sealed')&&!box.open){if(document.activeElement?.type!=='range')$('.printKeys button:'+(d>0?'last-child':'first-child')).click();return}
+if(main.dataset.scene==='photography'&&$('#photography').classList.contains('sealed')&&!box.open){$('.rollKeys button:'+(d>0?'last-child':'first-child')).click();return}
 if(document.getElementById(main.dataset.scene)?.classList.contains("sealed"))return
 if(box.open)return
 if(main.dataset.scene==='field'){moveScene(d);return}
@@ -1076,6 +1097,8 @@ if(!still.matches&&main.dataset.ready)active.animate([{opacity:.1,transform:'tra
 if(id==='portfolio')caseView(n==null?-1:i)
 if(id==='works')job(projects[i]?i:0)
 if(id==='field'&&n!=null)stage(i===11?10:scenes[i]?i:0,Number(m)||0)
+$('#photography .lobby').playRoll(id==='photography'&&n==null)
+if(id==='field'&&n!=null)$('#field .lobby').selectScene(scenes[i]?i:0)
 if(id==='photography'&&n!=null)wall(spreads[i]?i:7)
 
 if(sub)document.getElementById(sub).open=true
@@ -1093,12 +1116,33 @@ el.querySelector('.rewrap').onclick=()=>{history.pushState(null,'','#'+id);route
 return el.querySelector('.lobby')
 }
 const heading=(name,label)=>'<div class="roomTitle"><strong>'+name+'</strong><small>'+t(label)+'</small></div>'
-let f=lobby('field','<div class="fieldFrame"><div class="printStage"><button class="fullPrint"><img alt=""><span></span></button><p class="sceneLine" aria-live="polite"></p><div class="printKeys"><button aria-label="Previous">←</button><output></output><input type="range" min="0" max="10" value="0" aria-label="'+t('Scrub scenes|拖动选场')+'"><button aria-label="Next">→</button></div></div><div class="program"><small>EMMA TENG　 /　 '+t('ON LOCATION|我在现场')+'</small><strong>In the field</strong><div class="cast">'+scenes.map(([name],i)=>'<button>'+t(name)+'</button>').join('')+'</div></div></div>','All scenes|返回选场')
+const tickMarks=Array.from({length:101},(_,k)=>'<path transform="rotate('+((k-50)*1.5)+' 260 247)" d="M260 64v'+(k%10===0?21:k%5===0?13:7)+'" stroke="'+(k%10===0?'#fbe8b6':'#98866b')+'" stroke-width="'+(k%10===0?2:1)+'"/>').join('')
+const stationKeys=scenes.map(([name],i)=>{
+ const angle=(i-5)*Math.PI/12
+ return '<button aria-label="'+t(name)+'" title="'+t(name)+'" style="left:'+((260+214*Math.sin(angle))/5.2)+'%;top:'+((247-214*Math.cos(angle))/2.7)+'%">'+h(i+1)+'</button>'
+}).join('')
+let f=lobby('field',`<div class="fieldFrame">
+<div class="locationHead"><em>In the field</em><span></span><small>${t('ON LOCATION|我在现场')}　/　11</small></div>
+<div class="printStage"><button class="fullPrint"><img draggable="false" alt=""><i aria-hidden="true"></i></button></div>
+<div class="program">
+<div class="tuner" role="group" aria-label="${t('Scene dial|选场转盘')}">
+<svg viewBox="0 0 520 270" aria-hidden="true">
+<defs><radialGradient id="brass" cx=".3" cy=".2" r=".9"><stop stop-color="#fff3d5"/><stop offset=".54" stop-color="#cfaa6d"/><stop offset="1" stop-color="#715335"/></radialGradient></defs>
+<path d="M 80 199 A186 186 0 0 1 440 199 M 115 208 A150 150 0 0 1 405 208" fill="none" stroke="#dfbf8866"/>
+${tickMarks}
+<path d="M36 247H484" stroke="#e6c58155"/><path d="M48 243l4 4-4 4-4-4zM472 243l4 4-4 4-4-4z" fill="#d6b785"/>
+<g class="needle"><path d="M260 50L264 247H256Z" fill="#f5cd80"/><circle cx="260" cy="60" r="4" fill="#fff0bf"/></g>
+<circle cx="260" cy="247" r="21" stroke="#ad9063" fill="#221f1a"/><circle cx="260" cy="247" r="15" fill="url(#brass)"/><circle cx="260" cy="247" r="10" stroke="#775421" fill="none"/>
+</svg>${stationKeys}</div>
+<small class="tuneHint">${t('Drag the needle or pick a number|拨动指针或点选数字切换现场')}</small>
+<div class="sceneCopy" aria-live="polite"><h2></h2><p class="sceneLine"></p></div>
+<div class="printKeys"><button aria-label="${t('Previous|上一场')}">←</button><button class="enterField">${t('View story|进入现场')}　↗</button><button aria-label="${t('Next|下一场')}">→</button></div>
+</div></div>`,'All scenes|返回选场')
 const fieldNotes=[
 'Interpreting for Red Bull Racing at the Chinese Grand Prix in Shanghai.|F1 中国大奖赛上海站，为红牛车队提供现场口译。',
 'Hosting in English, I used museum objects to tell the story of Wuyue.|从馆藏文物切入，英文出镜讲述《太平年》背后的吴越故事。',
 '30+ technical sessions and 80+ questions across six delegations.|对接 6 支代表队和裁判，承担 30 余场技术口译，解答 80 多个问题。',
-'From technical cues to backstage interviews at the CFS Grand Finals.|在 CFS 总决赛后台，为舞台技术团队和赛后采访提供口译。',
+'From technical cues to backstage interviews at the CFS Grand Finals.|在 CFS 总决赛后台，为舞台技术团队和幕后采访提供口译。',
 'Simultaneous interpreting for the Minth CEO at a China–Serbia youth camp.|在中塞青年文化交流营，为敏实集团 CEO 提供同声传译。',
 'Seven business meetings, 20+ requests documented and three follow-ups.|为迪拜希尔顿与国内企业的 7 场洽谈提供口译，梳理 20 多项需求。',
 'Interpreting for the touring technical crew behind The Sound of Music.|在原版音乐剧《音乐之声》巡演后台，协助中外技术团队沟通。',
@@ -1107,43 +1151,93 @@ const fieldNotes=[
 'Exhibition operations and interpreting for exhibitors and visitors in Hangzhou.|参与杭州羽交会现场运营，协助参展商与到访客商洽谈。',
 'Six off-road drives supported and 20+ comments collected in Huzhou.|在湖州协助 6 场越野试驾，收集 20 多条体验反馈。']
 f.parentElement.insertAdjacentHTML('beforeend','<div class="fieldDock"><a href="#portfolio">← '+t('Portfolio|作品集')+'</a><button class="surprise">✦ '+t('Surprise me|随机选场')+'</button><a class="diaryJump" href="#photography">'+t('Next · Photo diary|下一站 · 影像日记')+' →</a></div>')
-let slider=f.querySelector('input'),line=f.querySelector('.sceneLine')
-slider.oninput=()=>showPrint(+slider.value)
+let dial=f.querySelector('.tuner'),line=f.querySelector('.sceneLine'),copy=f.querySelector('.sceneCopy')
 $('.surprise').onclick=()=>{let next=(current+1+Math.floor(Math.random()*10))%11;showPrint(next);if(!$('#field').classList.contains('sealed')){history.pushState(null,'','#field/'+next);route()}}
-let full=f.querySelector('.fullPrint'),photo=full.querySelector('img'),names=[...f.querySelectorAll('.cast button')],current=-1
+let full=f.querySelector('.fullPrint'),photo=full.querySelector('img'),names=[...dial.querySelectorAll('button')],current=-1
 function showPrint(i){
  i=(i+scenes.length)%scenes.length
  if(current===i)return
  current=i
  let [name,,,imgs]=scenes[i]
  photo.src=pic(imgs[0]);photo.alt=t(name)
- slider.value=i;slider.setAttribute('aria-valuetext',t(name));slider.style.setProperty('--pct',i*10+'%')
+ full.setAttribute('aria-label',t('View story|进入现场')+' · '+t(name))
+ dial.style.setProperty('--station',((i-5)*15)+'deg')
  line.textContent=t(fieldNotes[i])
- if(!still.matches)line.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320})
- full.querySelector('span').textContent=t(name)+'　·　'+t('View story|进入现场')+' ↗'
- f.querySelector('output').textContent=h(i+1)+'　/　11'
+ copy.querySelector('h2').textContent=t(name)
  names.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
- if(!still.matches)photo.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380})
+ if(!still.matches){
+ photo.getAnimations().forEach(x=>x.cancel());copy.getAnimations().forEach(x=>x.cancel())
+ photo.animate([{opacity:.3,transform:'scale(.975)'},{opacity:1,transform:'none'}],{duration:370})
+ copy.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:325})
+ }
 }
-names.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(b.preview);b.preview=setTimeout(()=>showPrint(i),110)}};b.onpointerleave=()=>clearTimeout(b.preview);b.onclick=()=>{clearTimeout(b.preview);if(i===current)enterRoom('field',i);else showPrint(i)}})
-full.onclick=()=>enterRoom('field',current)
+names.forEach((b,i)=>b.onclick=()=>showPrint(i))
+function tune(e){
+ const r=dial.getBoundingClientRect(),x=(e.clientX-r.left)*520/r.width-260,y=247-(e.clientY-r.top)*270/r.height
+ if(Math.hypot(x,y)<27)return
+ showPrint(Math.max(0,Math.min(10,5+Math.round(Math.atan2(x,Math.max(y,0))*12/Math.PI))))
+}
+dial.onpointerdown=e=>{if(e.button!==0)return;dial.setPointerCapture(e.pointerId);tune(e)}
+dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))tune(e)}
 let arrows=f.querySelectorAll('.printKeys button')
-arrows[0].onclick=()=>showPrint(current-1);arrows[1].onclick=()=>showPrint(current+1)
+full.onclick=arrows[1].onclick=()=>enterRoom('field',current)
+arrows[0].onclick=()=>showPrint(current-1);arrows[2].onclick=()=>showPrint(current+1)
 let sx
 full.ontouchstart=e=>sx=e.touches[0].clientX
 full.ontouchend=e=>{let d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>45){if(e.cancelable)e.preventDefault();showPrint(current+Math.sign(d))}}
 showPrint(0)
-let p=lobby('photography',heading('Photo diary','Drag the film · Choose a frame|影像日记　 /　左右拖动胶片，选一帧冲印')+'<div class="stripRoll">'+spreads.map(([n],i)=>'<button><img draggable="false" alt="" src="'+pic(n)+'"><span>'+h(i+1)+'　•　'+t(chapters[i])+'</span></button>').join('')+'</div><div class="rollKeys"><button aria-label="Previous">←</button><button>'+t('Develop frame|冲印这一帧')+'</button><button aria-label="Next">→</button></div>','Film roll|重选底片')
-const roll=p.querySelector('.stripRoll'),frames=[...roll.children],keys=p.querySelectorAll('.rollKeys button')
-let at=0,start=null,drag=false
-function focusFrame(i){at=(i+7)%7;roll.scrollTo({left:frames[at].offsetLeft-(roll.clientWidth-frames[at].offsetWidth)/2,behavior:still.matches?'instant':'smooth'})}
-frames[0].classList.add('hot')
-roll.onscroll=()=>{at=Math.max(0,Math.min(6,Math.round(roll.scrollLeft/(frames[0].offsetWidth+13))));frames.forEach((b,i)=>b.classList.toggle('hot',at===i))}
-roll.onpointerdown=e=>{start=[e.clientX,roll.scrollLeft];drag=false}
-roll.onpointermove=e=>{if(!start)return;let d=start[0]-e.clientX;if(Math.abs(d)>5){drag=true;roll.setPointerCapture(e.pointerId);roll.style.scrollSnapType='none';roll.scrollLeft=start[1]+d}}
-roll.onpointercancel=roll.onpointerup=()=>{start=null;roll.style.scrollSnapType='';if(drag)focusFrame(Math.round(roll.scrollLeft/(frames[0].offsetWidth+13)))}
-frames.forEach((b,i)=>b.onclick=e=>{if(!drag||!e.detail)enterRoom('photography',i)})
-keys[0].onclick=()=>focusFrame(at-1);keys[2].onclick=()=>focusFrame(at+1);keys[1].onclick=()=>enterRoom('photography',at)
+f.selectScene=showPrint
+let p=lobby('photography',heading('Photo diary','Drag to explore · Click to develop|影像日记　 /　拖动选片，点击冲印')+'<div class="stripRoll">'+Array.from({length:3},(_,copy)=>spreads.map(([n],i)=>'<button '+(copy===1?'':'tabindex="-1" aria-hidden="true"')+'><img draggable="false" alt="" src="'+pic(n)+'"><span>'+h(i+1)+'　•　'+t(chapters[i])+'</span></button>').join('')).join('')+'</div><div class="rollKeys"><button aria-label="Previous">←</button><button>'+t('Develop frame|冲印这一帧')+'</button><button aria-label="Next">→</button></div>','Film roll|重选底片')
+p.parentElement.insertAdjacentHTML('beforeend','<div class="fieldDock diaryDock"><a href="#field">← '+t('In the field|我在现场')+'</a><button class="rollSwitch"></button><a class="diaryJump" href="#profile">'+t('Next · About me|下一站 · 关于我')+' →</a></div>')
+const roll=p.querySelector('.stripRoll'),frames=[...roll.children],keys=p.querySelectorAll('.rollKeys button'),toggle=$('.rollSwitch')
+let at=7,start=null,drag=false,paused=still.matches,raf=0,delay=0,running=false
+const stride=()=>frames[1].getBoundingClientRect().left-frames[0].getBoundingClientRect().left
+const mid=i=>7+((i%7)+7)%7
+function highlight(i){
+ at=i
+ frames.forEach((b,j)=>b.classList.toggle('hot',j===i))
+}
+function stopRoll(){cancelAnimationFrame(raf);clearTimeout(delay)}
+function cue(ms=2100){
+ clearTimeout(delay)
+ if(!paused&&running&&!start&&!document.hidden)delay=setTimeout(()=>focusFrame(at+1,1450),ms)
+}
+function focusFrame(i,duration=460){
+ stopRoll()
+ if(!running||!roll.clientWidth)return
+ let w=stride(),from=roll.scrollLeft,to=i*w,t0=performance.now()
+ function tick(t){
+ let x=duration?Math.min(1,Math.max(0,(t-t0)/duration)):1
+ roll.scrollLeft=from+(to-from)*(.5-.5*Math.cos(x*Math.PI))
+ let k=Math.round(roll.scrollLeft/w)
+ if(k!==at)highlight(k)
+ if(x<1)raf=requestAnimationFrame(tick)
+ else{highlight(mid(i));roll.scrollLeft=at*w;cue(duration>500?1800:3000)}
+ }
+ tick(t0)
+}
+function label(){
+ toggle.textContent=paused?t('▷ Play film|▷ 自动走片'):t('Ⅱ Pause film|Ⅱ 暂停走片')
+ toggle.setAttribute('aria-pressed',!paused)
+}
+label()
+toggle.onclick=()=>{paused=!paused;label();if(paused)focusFrame(at,0);else focusFrame(at+1,1100)}
+roll.onpointerdown=e=>{stopRoll();start=[e.clientX,roll.scrollLeft];drag=false}
+roll.onpointermove=e=>{if(!start)return;let d=start[0]-e.clientX;if(Math.abs(d)>5){drag=true;roll.setPointerCapture(e.pointerId);roll.scrollLeft=start[1]+d;highlight(Math.round(roll.scrollLeft/stride()))}}
+roll.onpointercancel=roll.onpointerup=()=>{start=null;if(drag)focusFrame(at,300);else cue()}
+function develop(i){stopRoll();enterRoom('photography',mid(i)-7)}
+frames.forEach((b,i)=>{b.onclick=e=>{if(!drag||!e.detail)develop(i)};b.onfocus=()=>{if(b.matches(':focus-visible')){focusFrame(i,0);stopRoll()}}})
+roll.onfocusout=()=>cue()
+keys[0].onclick=()=>focusFrame(at-1);keys[2].onclick=()=>focusFrame(at+1);keys[1].onclick=()=>develop(at)
+p.playRoll=active=>{
+ stopRoll();running=active;start=null
+ if(active){focusFrame(at,0);cue(780)}
+}
+const sizeWatcher=new ResizeObserver(()=>{if(running&&roll.clientWidth){focusFrame(at,0);cue(780)}})
+sizeWatcher.observe(roll)
+p.refresh=()=>{if(running)p.playRoll(true)}
+p.dispose=()=>{stopRoll();sizeWatcher.disconnect();document.removeEventListener('visibilitychange',p.refresh)}
+document.addEventListener('visibilitychange',p.refresh)
 let a=lobby('profile','<div class="noteArt"><img src="'+pic(0)+'" alt="Emma"><em>Dear you,</em></div><div class="askMe"><small>ASK EMMA　 /　 再认识一下</small><h2>'+t('Where shall we start?|想从哪个问题聊起？')+'</h2>'+answers.map(x=>'<button>'+t(x[1])+'</button>').join('')+'</div>','Ask again|换个问题')
 a.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>enterRoom('profile',i))
 }
@@ -1157,6 +1251,7 @@ let end=id==='field'?{transform:'scale(1.24)',opacity:0}:id==='photography'?{fil
 node.animate([{},end],{duration:420,easing:'ease-in'}).finished.then(done)
 }
 function init(){
+$('#photography .lobby')?.dispose?.()
 paint();proof(0);fan();job(0);stage(0,0);wall(0);parcels()
 delete main.dataset.ready
 route();main.dataset.ready='1'
