@@ -456,8 +456,8 @@ main .filmLinks a:hover{transform:translateY(-3px);box-shadow:0 6px 15px #352309
 #photography .bookmarks a:is(:hover,:focus-visible,[aria-current]){transform:translateY(-5px) scale(1.1);outline:1px solid #ac7e39;z-index:2}
 .bookmarks i{position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:#93631e;transform-origin:left}
 #profile .portraitProof{position:relative;display:grid;justify-items:center;align-content:start;margin:30px auto 0;width:min(90%,410px)}
-#profile .portraitProof button{background:white;padding:10px;box-shadow:0 12px 32px #36241423;rotate:-2deg;width:92%;transition:rotate .4s}
-#profile .portraitProof button:hover{rotate:0deg}
+
+
 #profile .portraitProof img{margin:0;rotate:none;box-shadow:none;width:100%;height:min(43vh,420px);object-fit:contain;background:#f7f3ec}
 .portraitProof figcaption{position:static;padding:22px 0 10px;color:#805b2d;background:none;font:italic 18px Georgia}
 .proofNav{justify-content:start;gap:18px;flex-wrap:wrap}
@@ -667,16 +667,16 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 }
 #profile.sealed .lobby{position:relative;isolation:isolate;grid-template-columns:38% 52%;gap:7%;padding:6svh 9vw 9svh;background:linear-gradient(125deg,#f2e6cd,#fffaf1 61%,#efe2c5);min-height:calc(100svh - 72px)}
 #profile.sealed .lobby:after{content:'';position:absolute;inset:auto 0 0;height:43%;background:url(film/harbour.svg) center bottom/100% 100% no-repeat;z-index:-1;mask-image:linear-gradient(0deg,#0009,transparent 91%)}
-.letterPortrait{position:relative;justify-self:center;width:min(100%,46svh)}
+.letterPortrait{position:relative;justify-self:center;width:min(100%,43svh)}
 #profile .letterPortrait .noteArt{width:100%;padding:5% 5% 7%!important;display:block;transform:rotate(-5deg);transition:transform .55s;color:#342a20}
 #profile .letterPortrait .noteArt:hover{transform:rotate(-1deg) translateY(-6px)}
-.letterPortrait .noteArt img{height:auto;width:100%;aspect-ratio:1248/1437;object-fit:contain}
+.letterPortrait .noteArt img{height:auto;width:100%;aspect-ratio:1170/1560;object-fit:contain}
 .letterPortrait .noteArt em{font:italic 3.9svh/1 Georgia;letter-spacing:-.045em;margin:.4em 0 0}
 .postmark{position:absolute;right:-11%;bottom:-3%;border:4px double;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;width:31%;rotate:13deg;color:#906326;background:#fcf4dfec;font:bold clamp(8px,.76vw,16px)/1.55 Georgia;letter-spacing:.045em;text-align:center;box-shadow:0 0 0 4px #f8efd8}
 .letterCopy small{font:13px Georgia;letter-spacing:.13em;color:#805829}
 #profile .letterCopy h2{font:500 clamp(28px,3.5vw,68px)/1.25 Georgia,serif;letter-spacing:.01em;margin:2.6svh 0}
 .letterCopy p{font:clamp(16px,1.24vw,24px)/1.9 system-ui;color:#453728;text-wrap:pretty;max-width:32em}
-#profile .sampleLink,#profile .letterLinks{display:flex;align-items:center;gap:2vw;margin-top:3svh}
+#profile .letterCopy p a{color:#81511b;font-weight:600;margin:0;line-height:1.4}#profile .sampleLink,#profile .letterLinks{display:flex;align-items:center;gap:2vw;margin-top:3svh}
 #profile .sampleLink a,#profile .letterLinks a{margin:0;border:0;padding:6px 0;font:15px system-ui;color:#5e4324}
 #profile .letterLinks a{border-bottom:1px solid #93724f88;font-size:14px}
 #profile .letterLinks a:hover,#profile .sampleLink a:hover{color:#a27537}
@@ -687,7 +687,7 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 .demoPhone{font:14px system-ui;width:min(88%,35svh);min-width:230px;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:1.8svh;background:#fffaf1;border:6px solid #26221c;box-shadow:0 3vh 6vh #51330d2e;border-radius:34px}
 .demoBar{display:flex;justify-content:space-between;font:bold 12px system-ui;padding:0 9px}
 .demoHarbor{background:linear-gradient(#f3e1bf99,transparent),url(film/harbour.svg) 97% 100%/auto 94% no-repeat,#f4e4c3;height:22svh;font:italic 6svh Georgia;letter-spacing:-.07em;border-radius:14px;padding:5%}
-.demoPhone button{width:100%!important;margin:auto 0 0;border-radius:18px}
+.demoPhone button{width:100%;margin:auto 0 0;border-radius:18px}
 .demoPhone strong{font:500 clamp(15px,1.25vw,22px)/1.6 system-ui;min-height:4.8em}
 #profile .why .answer{min-height:0;margin-bottom:10px}
 @media(max-width:800px){
@@ -837,14 +837,15 @@ $('.album').insertAdjacentHTML('beforeend','<div class="bookmarks" aria-label="'
 const samples=[
 ['User copy|用户文案','Before takeoff|起飞之前','A first-time traveller may have no data on arrival. Offer a download as soon as they save a hotel, while they’re still online.|第一次去香港，落地后还没连上网，最急着找的往往是酒店地址。用户把酒店加入行程时，就给出离线保存入口。','Save your hotel address before you fly. It’ll open even in airplane mode.|起飞前存好酒店地址，开着飞行模式也能看。','Save offline|离线保存'],
 ['Localisation|英文改写','At the taxi stand|在出租车上','An English-speaking visitor needs directions they can show a local driver. Keep the address in Chinese and put the action in English.|英语用户上车后，最有用的是能直接出示的中文地址。操作指引保留英文，酒店名称和地址同时呈现繁体中文，减少来回解释。','Show this address to your driver. No connection needed.','Show address'],
-['Experiment|效果验证','After landing|落地之后','Compare a generic download prompt with the travel-specific version. Randomise first-time users by account, holding timing and placement constant.|按账号将首次添加酒店的用户随机分组。同一位置、同一时机，一组看到「下载行程」，另一组看到「离线保存酒店地址」。','Test the prompt against actual saves, then check for offline opens on arrival day.|以成功保存人数占提示曝光人数的比例为主指标，再看抵达当天离线打开地址的比例。','View comparison|切换对照文案']]
+['Experiment|效果验证','After landing|落地之后','Compare a generic download prompt with the travel-specific version. Randomise first-time users by account, holding timing and placement constant.|将首次添加酒店的用户按账号随机分组。提示出现的位置和时机一致，只改按钮文案。','Test the prompt against actual saves, then check for offline opens on arrival day.|比较看到提示后成功保存的用户占比，再看两组用户在抵达当天离线打开地址的比例。','View comparison|查看 B 版']]
+function switchSample(k){history.replaceState(null,'','#profile/sample/'+k);proof(k)}
 function proof(k){
- let [label,headline,body,line,action]=samples[k],el=$('.portraitProof'),a=$('.answer')
+ let [,headline,body,line,action]=samples[k],el=$('.portraitProof'),a=$('.answer')
  el.innerHTML='<div class="demoPhone"><div class="demoBar">09:41 <span>✈　▰</span></div><div class="demoHarbor">HKG</div><small>HONG KONG　 /　 香港</small><strong>'+t(line)+'</strong><button type="button">'+t(action)+'</button></div><figcaption>'+t('Interactive concept · Sample data|交互原型 · 示例内容')+'</figcaption>'
  let btn=el.querySelector('button'),b=el.querySelector('strong'),state=false
  function showVariant(){
- b.textContent=state?[t('Hotel address saved. You can now open it offline.|已保存酒店地址，可离线查看。'),'海景旅店 · 香港九龍示例街 8 號 （示例地址）',t('B · Save hotel address offline|B · 离线保存酒店地址')][k]:k===2?t('A · Download itinerary|A · 下载行程'):t(line)
- btn.textContent=state?t('Reset demo|重置演示'):t(action)
+ b.textContent=state?[t('Hotel address saved. You can now open it offline.|已保存酒店地址，可离线查看。'),'Harbour Inn · 海景旅店　香港九龍示例街 8 號（示例）',t('B · Save hotel address offline|B · 离线保存酒店地址')][k]:k===2?t('A · Download itinerary|A · 下载行程'):t(line)
+ btn.textContent=state?(k===2?t('View version A|查看 A 版'):t('Reset demo|重置演示')):t(action)
  }
  btn.onclick=()=>{state=!state;showVariant()}
  showVariant()
@@ -1166,7 +1167,7 @@ main.innerHTML=`<div id=hero class=atelier>
 <section class=info id=profile><div><figure class=portraitProof></figure></div>
 <div class=why><small class=kicker>EMMA TENG　 /　 ${t('PERSONAL CONCEPT · NOT A CLIENT PROJECT|个人模拟创作 · 非商业项目')}</small><h3>${t('A travel app for the moment you lose signal|旅行 App · 落地没网，也能找到酒店')}</h3>
 
-<div class=proofNav>${samples.map(([label],k)=>'<button onclick="proof('+k+')">'+t(label)+'</button>').join('')}</div><article class=answer aria-live=polite></article>
+<div class=proofNav>${samples.map(([label],k)=>'<button onclick="switchSample('+k+')">'+t(label)+'</button>').join('')}</div><article class=answer aria-live=polite></article>
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=phone><a href="tel:+8613867893458">+86 138 6789 3458</a><button onclick="copyContact(this)">${t('WeChat · Same number · Copy|微信同号 · 点击复制')}</button></div><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
@@ -1446,12 +1447,12 @@ p.refresh=()=>{if(running)p.playRoll(true)}
 p.dispose=()=>{stopRoll();sizeWatcher.disconnect();document.removeEventListener('visibilitychange',p.refresh)}
 document.addEventListener('visibilitychange',p.refresh)
 let a=lobby('profile',`<div class="letterPortrait">
-<button class="noteArt" onclick="enlarge(this)" data-portrait><img src="${pic(0)}" alt="Emma Teng"><em>Emma Teng</em></button>
+<button class="noteArt" onclick="enlarge(this)" data-portrait><img src="${pic(14)}" alt="Emma Teng"><em>Emma Teng</em></button>
 <div class="postmark" aria-hidden="true">HANGZHOU<br>✈<br>HONG KONG</div></div>
 <div class="letterCopy"><small>ABOUT ME　/　${t('HKU · Master’s programme|香港大学硕士')}</small>
 <h2>${t('Hi, I’m <i>Emma.</i>|你好，我是滕舒涵。')}</h2>
-<p>${t('I work in Mandarin, English and Cantonese. Switching languages has taught me to notice what the person on the other side still needs to know.|在杭州和香港之间，日常用普通话、英语和粤语交流。切换语言时，最有意思的是发现，同一件事，换个听众，最值得先说的那句话也变了。')}</p>
-<p>${t('That habit shapes how I work. Give me an unfamiliar product and I’ll try it as a first-time user, write the line that would make me take the next step, then test whether people actually do.|做项目时也一样。先跟着新用户走一遍，找到他们犹豫的那一步。接着和团队试着改一句提示，或少填一项信息，再用数据看这一步有没有变容易。')}</p>
+<p>${t('I work in Mandarin, English and Cantonese. Switching languages has taught me to notice what the person on the other side still needs to know.|在杭州和香港两地生活，常在普通话、英语和粤语之间切换。最有意思的发现是，同一件事，换个听众，最该先说的那句话也变了。')}</p>
+<p>${t('I like to walk through a product as a new user, then work with the team to remove unnecessary steps. For European merchants, I worked with product, risk and compliance to cut onboarding from seven steps to five. Merchants saved <a href="#works/3">a week on average ↗</a>.|做项目时，我喜欢先跟着用户走一遍，再和团队一起找出可以省掉的步骤。给欧洲商户梳理入驻流程时，和产品、风控、合规同事逐项核对，最终把 7 步减到 5 步。商户平均少等了 <a href="#works/3">一周 ↗</a>。')}</p>
 <div class="sampleLink"><button>${t('Open my travel app demo|打开随信小样 · 旅行 App')}　↗</button><a href="#contact">${t('Contact me|联系我')} →</a></div>
 <div class="letterLinks"><a href="#skills">${t('Languages & tools|语言与工具')}</a><a href="#research">${t('Research|研究项目')}</a><a href="#recognition">${t('Honours|荣誉与奖项')}</a></div></div>`,'Back to Emma|返回关于我')
 a.querySelector('.sampleLink button').onclick=()=>enterRoom('profile',0)
