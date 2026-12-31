@@ -944,7 +944,7 @@ main #profile .rewrap{top:9px;right:7vw;padding:8px 17px}
  .previewTable .rankBand:last-child .rankCell{background:#fff0f0;color:#a60018}
 }
 
-</style>
+.matrixPaper:has(>svg){overflow:auto}.matrixPaper>svg{min-width:1040px}</style>
 <header></header><main></main><dialog></dialog>
 <script>
 const $=q=>document.querySelector(q),main=$('main'),box=$('dialog'),pic=n=>n===12?'https://cdn.shopify.com/app-store/listing_images/9a97c0efead64cd69878b965e5ffd90a/icon/CPfHuPbt6PoCEAE%3D.jpeg':typeof n==='number'?'film/'+n+'.webp':'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 760"><rect width="650" height="760" fill="#fa683c"/><g fill="#192538" text-anchor="middle"><text x="325" y="70" font-size="18" letter-spacing="5">LOS ANGELES / 2028</text><g stroke="#fff1ca" stroke-width="3" fill="none">${Array.from({length:18},(_,i)=>'<ellipse cx="325" cy="370" rx="285" ry="117" transform="rotate('+i*10+' 325 370)"/>').join('')}</g><text x="325" y="424" font-family="Arial" font-weight="bold" font-size="154">LA28</text><text x="325" y="700" font-size="22" letter-spacing="4">SPORTS · IP · STRATEGY</text></g></svg>`)
@@ -1266,24 +1266,13 @@ const marketSeries=[
  [3,'Mexico|墨西哥','—',52,68,'fb40 gym40 aq34','gym43 fb41 aq32']
 ]
 function audienceMatrix(){
- const rank=values=>values.split(' ').map(s=>{const [,codes,n]=s.match(/^([a-z/]+)(\d+)$/);return [codes.split('/'),+n]})
- const band=(a,b,year)=>'<div class="rankBand"><strong>'+year+'</strong>'+a.map(([codes,n])=>{
-   const common=codes.some(id=>b.some(([other])=>other.includes(id)))
-   const name=codes.map(id=>t(sportNames[id])).join(' / ')
-   return '<span class="rankCell'+(common?' repeat':'')+'"><span>'+name+'</span><b>'+n+'%</b></span>'
- }).join('')+'</div>'
- return '<div class="projectMatrix"><div class="matrixTitle"><b>'+t('Summer Games · Audience interest|夏奥会项目热度与持续性')+'</b><span>12 '+t('MARKETS|个市场')+'　/　2016 – 2024</span></div>'+
- '<div class="matrixKey"><span>'+t('Top three at both Games|连续两届进入前三')+'</span><span>'+t('New to the analysis|新增市场')+'</span></div>'+
- '<div class="matrixList"><div class="matrixRow matrixHead"><span>'+t('Market|市场分层')+'</span><span>'+t('Rio 2016 · TV audience|里约 2016 · 收视个案')+'</span><span>'+t('Interest · 2020 → 2024|奥运兴趣率 2020 → 2024')+'</span><span>'+t('Tokyo 2020|东京 2020')+' · TOP 3</span><span>'+t('Paris 2024|巴黎 2024')+' · TOP 3</span></div>'+
- marketSeries.map(([tier,name,rio,before,after,a,b],j)=>{
-  const tokyo=rank(a),paris=rank(b)
-  const change=after-before
-  return '<div class="matrixRow tier'+tier+'"><div class="marketName'+([5,9,10,11].includes(j)?' addition':'')+'"><small>T'+tier+'</small><b>'+t(name)+'</b></div>'+
-  '<div class="rio"><strong>'+t('Rio 2016|里约 2016')+'</strong>'+t(rio).split(/ \/ |; /).map(s=>'<span>'+s+'</span>').join('')+'</div>'+
-  '<div class="delta"><strong>'+t('Interest|奥运兴趣率')+'</strong><span>'+before+'% → <b>'+after+'%</b></span> <em>'+(change?'+':'')+change+' pp</em></div>'+
-  band(tokyo,paris,t('Tokyo 2020|东京 2020'))+band(paris,tokyo,t('Paris 2024|巴黎 2024'))+'</div>'
- }).join('')+'</div>'+
- '<div class="matrixSource">'+t('Ipsos · Multiple responses. Rio TV audiences are shown separately. A dash indicates no figure in the slide. pp = percentage points.|东京、巴黎数据来自 Ipsos 多选调查。里约为独立收视个案，不参与排名。横线表示原表未列数据，pp 为百分点。')+'</div></div>'
+ const lines=['羽毛球男单决赛 5,500 万+','游泳决赛时段 峰值 4,255 万','女子马拉松 2,780 万/女排日韩赛 1,700 万+','场地自行车 峰值 1,140 万/男子高尔夫 830 万','男子柔道决赛 560 万','—','第 8 日白天（含游泳）117 万','男子足球决赛 4,710 万','—','—','—','—']
+ const edges=[206,260,315,370,424,478,533,588,642,697,751,806,860]
+ const rows=lines.map((line,i)=>{
+ const y=edges[i],h=edges[i+1]-y,parts=line.split('/')
+ return '<rect x="279" y="'+y+'" width="267" height="'+h+'" fill="'+(i%2?'#f9f9f9':'white')+'"/>'+parts.map((p,j)=>'<text x="412.5" y="'+(y+h/2+6+(parts.length===2?j*21-10.5:0))+'" text-anchor="middle" fill="#151515" font-size="17" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif">'+p+'</text>').join('')+(i?'<path d="M279 '+y+'h267" stroke="'+([3,6].includes(i)?'#ba002f':'#ededed')+'" stroke-width="2"/>':'')
+ }).join('')
+ return '<svg viewBox="0 0 1921 1080" style="width:100%;display:block;height:auto" role="img" aria-label="'+t('Summer Games audience trends across 12 markets|近三届夏奥会各战区项目热度与持续性')+'"><image href="film/71.webp" width="1921" height="1080"/>'+rows+'</svg>'
 }
 function audiencePlate(){
  return '<div class="chartWrap"><div class="previewTable" aria-hidden="true">'+audienceMatrix()+'</div><button type="button" class="openGrid" aria-haspopup="dialog" onclick="openAudience()"><span>'+t('View full table|放大查看完整表格')+' <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></span></button></div>'
@@ -1781,8 +1770,8 @@ let a=lobby('profile',`<div class="letterPortrait">
 <div class="postmark" aria-hidden="true">EMMA<br>✦<br>TENG</div></div>
 <div class="letterCopy"><small>ABOUT ME　/　${t('HKU · Master’s programme|香港大学硕士')}</small>
 <h2>${t('Hi, I’m <i>Emma.</i>|你好，我是滕舒涵。')}</h2>
-<p class="afterFinish">${t('I’d keep my camera up for <em>one more second</em> after the finish.|我最想拍的，是冲线后的<em>那一秒</em>。').replace('</em>','<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 7Q40 0 97 4Q79 4 68 8"/></svg></em>')}</p>
-<p class="lastLine">${t('The crowd is watching the winner.<br>Who is the winner looking for?|全场都在看冠军。冠军在看谁？')}</p>
+<p class="afterFinish">${t('Translation and photography have taught me <em>the same thing</em>.|翻译和摄影，教会我<em>同一件事</em>。').replace('</em>','<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 7Q40 0 97 4Q79 4 68 8"/></svg></em>')}</p>
+<p class="lastLine">${t('The world looks different<br>when you stand where someone else stands.|站到另一个人的位置，<br>世界就有了另一种读法。')}</p>
 <div class="letterLinks">${tabLinks('')}</div><div class="signOff"><i>Seek more, live more.</i><a href="#contact">${t('Contact me|联系我')}　↗</a></div></div>`,'Back to Emma|返回关于我')
 
 
