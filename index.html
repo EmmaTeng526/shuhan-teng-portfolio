@@ -795,6 +795,155 @@ main #profile .rewrap{top:9px;right:7vw;padding:8px 17px}
 }
 @media(max-width:800px) and (max-height:710px){#field .rig{height:max(212px,calc(100svh - 421px))}}
 @media(prefers-reduced-motion:reduce){.insignia .rotor{animation:none}}
+/* Footer — keep the two onward paths visible together. */
+#portfolio .journey{background:#201d19;box-shadow:0 -5px 22px #24180e0a;gap:14px;font:500 15px/1.14 system-ui,sans-serif;padding:10px 4vw calc(10px + env(safe-area-inset-bottom))}
+#portfolio .journey a{white-space:nowrap;gap:10px;min-height:50px;text-decoration:none;transition:background .22s,color .22s,transform .22s}
+.journey a>svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;transition:transform .3s}
+.journey .shelfLink{color:#f4ead7;margin-right:12px;padding:0 12px}
+.journey .shelfLink>svg{width:16px}
+.journey .shelfLink:hover{color:#f9cc73}
+#portfolio .journey .nextPiece,#portfolio .journey .toField{border-radius:40px;font:600 16px/1.2 system-ui,sans-serif;letter-spacing:.025em}
+#portfolio .journey .nextPiece{border:1px solid #eddaa9;background:#302a21;color:#fff0cf;padding:6px 21px}
+.journey .nextCover{width:22px;display:block;transform:rotate(-8deg);transition:transform .3s;box-shadow:-2px 2px #eedaa477}
+.journey .nextCover svg{width:100%;display:block}
+#portfolio .journey .toField{padding:6px 23px;color:#231c13;background:linear-gradient(112deg,#ffebba,#f5cf89);box-shadow:inset 0 1px #fff4d4}
+#portfolio .journey .toField small{font:inherit;margin-right:.64em;padding-right:.64em;border-right:1px solid #73502070;font-size:.82em}
+.journey .toField>svg:last-child{transform:rotate(-40deg)}
+.journey .toField .badgeGlyph{width:24px;height:24px;transform:rotate(10deg)}
+#portfolio .journey a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#portfolio .journey .nextPiece:hover{background:#51402b}
+#portfolio .journey .toField:hover{background:#fff0c9}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .journey .nextPiece:hover .nextCover{transform:rotate(0) translateY(-3px)}
+ .journey .nextPiece:hover>svg{transform:translateX(4px)}
+ .journey .toField:hover>svg:last-child{transform:translate(3px,-3px) rotate(-40deg)}
+ .journey .toField:hover .badgeGlyph{transform:rotate(-12deg)}
+}
+#portfolio .gallery{padding-bottom:calc(87px + env(safe-area-inset-bottom))}
+@media(max-width:800px){
+ #portfolio .journey{padding-inline:8px;gap:clamp(6px,2vw,12px)}
+ #portfolio.expanded .journey a{min-height:46px;gap:5px;font-size:clamp(13px,3.6vw,15px);padding-inline:clamp(8px,2.7vw,16px);letter-spacing:0}
+ #portfolio.expanded .journey .shelfLink{margin:0;padding:0 4px;font-size:13px}
+ #portfolio.expanded .journey .toField small{display:none}
+ .journey .nextCover{display:none}
+ #portfolio.expanded .journey a>svg{width:16px;height:16px}
+}
+@media(max-width:400px){
+ #portfolio.expanded .journey .shelfLink svg,#portfolio.expanded .journey .badgeGlyph{display:none}
+ #portfolio.expanded .journey .nextPiece,#portfolio.expanded .journey .toField{padding-inline:8px}
+}
+@media(max-width:345px){
+ #portfolio.expanded .journey a{gap:3px}
+ #portfolio.expanded .journey .nextPiece,#portfolio.expanded .journey .toField{padding-inline:6px}
+}
+/* A two-line note, set like a handwritten postscript. */
+#profile .letterCopy h2{margin:2.2svh 0 3.5svh}
+#profile .letterCopy .afterFinish{color:#473c32;font:clamp(16px,1.4vw,26px)/1.7 system-ui,sans-serif;max-width:32em;text-wrap:balance}
+#profile .letterCopy .afterFinish em{white-space:nowrap;font:inherit;position:relative}
+.afterFinish em svg{position:absolute;bottom:-.5em;left:-4%;width:108%;height:.6em;overflow:visible;stroke:#c88b31;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:150}
+@media(prefers-reduced-motion:no-preference){#profile:not([hidden]) .afterFinish em svg{animation:goldPencil .7s .3s ease-out backwards}}
+@keyframes goldPencil{from{stroke-dashoffset:150}}
+#profile .letterCopy .lastLine{font:500 clamp(20px,2.06vw,37px)/1.6 Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.01em;margin:1.3svh 0 0;color:#271e15;text-wrap:balance}
+@media(max-width:800px){
+ #profile .letterCopy{width:100%;max-width:525px}
+ #profile .letterCopy h2{margin:12px 0 16px}
+ #profile .letterCopy .afterFinish{font-size:clamp(14px,4vw,17px)}
+ #profile .letterCopy .lastLine{font-size:clamp(17px,5vw,24px)}
+ #profile.parcel.sealed>.lobby{gap:3.2svh;padding-block:4svh 3svh}
+}
+#field .stage .thumbs a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+#field .stage .thumbs img{height:auto;width:clamp(44px,5.2vw,80px);aspect-ratio:1.18;object-fit:contain}
+#field .aside .raceCaption{font:italic clamp(14px,1.12vw,21px)/1.45 Georgia,"Songti SC",serif;color:#825b26;margin:10px 0}
+
+/* Reflow the two sets of rankings independently. Content, never a fixed line count, sets row height. */
+.sample2{display:block}
+.chartWrap{position:relative;background:white;box-shadow:0 1px 4px #492f1814,0 12px 32px #4019030a;margin:0 0 8px;width:100%}
+.previewTable,.matrixPaper{container-type:inline-size}
+.projectMatrix{font:500 1.14cqw/1.24 Arial,"PingFang SC","Microsoft Yahei",system-ui,sans-serif;color:#252021;background:white;letter-spacing:0;text-align:left;padding:2.45cqw 2.65cqw 1.65cqw;font-variant-numeric:tabular-nums}
+.matrixTitle,.matrixKey{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.matrixTitle>b{border-left:.48cqw solid #bf0020;padding-left:.94cqw;font-size:2.43cqw;line-height:1.18}
+.matrixTitle>span{color:#9d0018;font-weight:700;letter-spacing:.07em}
+.matrixKey{justify-content:flex-end;color:#5d5151;margin:.65em 0;gap:1.65em;font-size:.94em}
+.matrixKey span:before{display:inline-block;content:'';vertical-align:middle;background:#be0022;width:.78em;height:.78em;margin-right:.4em}
+.matrixKey span+span:before{background:#f6ccd0}
+.matrixRow{display:grid;grid-template-columns:11% 19% 16% 27% 27%;border-bottom:1px solid #e8e1df}
+.matrixRow>*,.rankCell{display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;overflow-wrap:anywhere}
+.matrixHead{border:none;background:#211f20;color:#fff;font-weight:700}
+.matrixHead>span{padding:.64em .16em}
+.matrixHead>span:nth-last-child(-n+2){background:#ad0020}
+.matrixHead>span:last-child{background:#d20224}
+.matrixRow:nth-child(odd):not(.matrixHead){background:#faf8f7}
+.tier1+.tier2,.tier2+.tier3{border-top:1px solid #c49992}
+.matrixRow .marketName{justify-content:flex-start;gap:.54em;text-align:left;padding-right:.15em}
+.projectMatrix .marketName small{font:700 .88em/1 Arial,sans-serif;color:white;background:#242020;letter-spacing:0;align-self:stretch;display:flex;align-items:center;padding:.42em}
+.tier2 .marketName small{background:#655654}
+.tier3 .marketName small{background:#816d69}
+.marketName.addition{background:#fbe6e7}
+.matrixRow strong{display:none}
+.rio{flex-direction:column;font-size:.94em;padding:.28em .32em;line-height:1.27}
+.delta{gap:.65em;flex-wrap:wrap;padding:.35em .2em;line-height:1.25;white-space:nowrap}
+.delta b,.delta em{color:#a7001b}
+.delta em{font:700 .86em/1 Arial,sans-serif}
+.matrixRow .rankBand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.rankCell{flex-direction:column;gap:.12em;padding:.35em .12em;border-left:1px solid #eee5e4}
+.rankCell b{font-size:1.05em}
+.rankCell.repeat{color:#a60018;background:#fff0f0}
+.matrixSource{margin-top:1em;color:#5d514e;font-size:.95em}
+.showcase .openGrid{display:flex;align-items:flex-end;justify-content:flex-end;width:100%;padding:0 2.65% 11px;min-height:40px;color:#812332}
+.openGrid:after{content:'';position:absolute;inset:0;z-index:1}
+.openGrid span{display:flex;gap:.62em;align-items:center;font:600 13px/1.4 system-ui,sans-serif}
+.openGrid svg{width:16px;fill:none;stroke:currentColor;stroke-width:1.75px}
+.showcase .openGrid:hover{color:#bd0020;scale:none}
+.chartWrap:has(.openGrid:focus-visible){outline:3px solid #976326}
+.dataModal{overflow:auto;background:#1f1a16f7;padding:0 2vw calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.dataTop{position:sticky;top:0;background:#1f1a16;color:#ffedc8;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto;font:500 15px/1.36 system-ui;z-index:1;padding-block:8px}
+.dataTop,.matrixPaper{width:min(100%,1580px);margin-inline:auto}
+.dataTop button{margin:0;border:1px solid #edd29988;border-radius:50px;font:500 14px system-ui;padding:8px 18px;color:#ffebbd;white-space:nowrap;min-height:44px}
+.dataTop button:hover{color:#211912;background:#ffebbd}
+.matrixPaper .projectMatrix{font-size:clamp(13px,1.1cqw,18px);padding:1.45cqw 1.85cqw}
+.matrixPaper .matrixTitle>b{font-size:clamp(22px,2.15cqw,34px)}
+@media(max-width:950px){
+ .matrixPaper .projectMatrix{font-size:14px;padding:20px 4%}
+ .matrixPaper .matrixTitle,.matrixPaper .matrixKey{flex-wrap:wrap;justify-content:flex-start;gap:9px;margin-bottom:14px}
+ .matrixPaper .matrixTitle>b{font-size:20px;border-left:4px solid #bf0020;padding-left:9px;width:100%}
+ .matrixPaper .matrixTitle>span,.matrixPaper .matrixKey{font-size:12px}
+ .matrixPaper .matrixHead{display:none}
+ .matrixPaper .matrixRow{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 0 18px;background:white;border-top:1px solid #c49992;border-bottom:0;row-gap:8px}
+ .matrixPaper .matrixRow strong{display:block;color:#514541;font-size:12px}
+ .matrixPaper .marketName{font-size:16px;background:none}
+ .matrixPaper .marketName.addition b{background:#fbe6e7}
+ .matrixPaper .delta{grid-area:1/2;flex-direction:column;gap:3px;align-items:flex-end;font-size:13px;padding:0}
+ .matrixPaper .delta strong{display:block;font-size:11px}
+ .matrixPaper .delta span:before{content:"2020–24  ";color:#766961;font-size:11px}
+ .matrixPaper .rio{grid-column:1/-1;align-items:flex-start;text-align:left;gap:3px;padding:.25em 0}
+ .matrixPaper .rankBand{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:5px;font-size:13px}
+ .matrixPaper .rankBand strong{grid-column:1/-1;text-align:left}
+ .matrixPaper .rankCell{border:0;border-right:1px solid white;padding:7px 3px}
+ .matrixPaper .rankCell:not(.repeat){background:#f6f5f4}
+ .dataTop{padding:8px 2vw;font-size:13px}
+ .dataTop button{padding-inline:13px}
+}
+@media(max-width:620px){
+ .previewTable .projectMatrix{font-size:clamp(10px,2.6vw,13px);padding:4% 3%}
+ .previewTable .matrixTitle>b{font-size:1.38em;border-left-width:3px;padding-left:.45em}
+ .previewTable .matrixTitle>span,.previewTable .matrixKey,.previewTable .matrixSource{display:none}
+ .previewTable .matrixTitle{margin-bottom:1em}
+ .previewTable .matrixRow{grid-template-columns:27% 36.5% 36.5%}
+ .previewTable .matrixHead>span:nth-child(2),.previewTable .matrixHead>span:nth-child(3),.previewTable .rio,.previewTable .delta,.previewTable .rankBand .rankCell:nth-child(n+3){display:none}
+ .previewTable .rankBand{display:block}
+ .previewTable .rankCell{flex-direction:row;align-items:center;height:100%;justify-content:space-between;padding:.52em .48em}
+ .previewTable .matrixHead>span{font-size:0}
+ .previewTable .matrixHead>span:before{font-size:clamp(10px,2.6vw,13px);padding:.55em .1em}
+ .previewTable .matrixHead>span:first-child:before{content:"Market"}
+ .previewTable .matrixHead>span:nth-child(4):before{content:"Tokyo  ·  No. 1"}
+ .previewTable .matrixHead>span:last-child:before{content:"Paris  ·  No. 1"}
+ :lang(zh) .previewTable .matrixHead>span:first-child:before{content:"市场"}
+ :lang(zh) .previewTable .matrixHead>span:nth-child(4):before{content:"东京 · 关注度首位"}
+ :lang(zh) .previewTable .matrixHead>span:last-child:before{content:"巴黎 · 关注度首位"}
+ .previewTable .rankCell.repeat{background:transparent;color:#242020}
+ .previewTable .rankBand:last-child .rankCell{background:#fff0f0;color:#a60018}
+}
+
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -810,7 +959,7 @@ const data=[
 ['Seventeen shows|17 场直播','TikTok · US creators|TikTok · 美国主播运营','With seven US creators, I planned 17 themed streams. I compared views, new followers, interactions and gifts across hosts and over time to decide which openings and audience prompts to try next.|我为七位美区主播策划了 17 场主题直播。复盘时把观看、新增关注、互动和礼物收入放在一起，既对比不同主播，也跟踪同一主播的变化，再调整下一场的开场与互动。',[23]]
 ],
 [
-['F1 · Red Bull Racing|F1 红牛车队','Shanghai · Formula 1 / 2026','I interpreted for Red Bull Racing at the Chinese Grand Prix in Shanghai.|在上海举行的 F1 中国大奖赛上，我为红牛车队担任翻译。',[21,18,19,20]],
+['F1 · Red Bull Racing|F1 红牛车队','Shanghai · Formula 1 / 2026','I interpreted for Red Bull Racing at the Chinese Grand Prix in Shanghai.|在 F1 中国大奖赛上海站，为红牛车队提供现场口译。',[18,21,19,20]],
 ['Off the road|越野场上','Huzhou · Land Rover','At the Land Rover Experience Centre I interpreted technical training for the off-road team.|在湖州路虎越野体验中心，我负责培训中的技术口译。',[43]],
 ['Behind the stage|舞台背后','CFS Grand Finals / The Sound of Music','At the CFS finals I moved between stage technology and backstage interviews. On the touring production of The Sound of Music, my place was behind the curtain with the technical crew.|在 CFS 总决赛，我在舞台技术口译和幕后采访之间切换。在原版音乐剧《音乐之声》的后台，我为技术团队翻译。',[17,5]],
 ['China × Serbia|中塞交流营','China × Serbia · Minth','I volunteered as an interpreter at the China–Serbia youth camp, including simultaneous interpreting for the group CEO.|我在敏实集团中塞青年文化交流营担任志愿翻译，为集团 CEO 提供同声传译。',[30,27,28,29,31,32]],
@@ -872,7 +1021,7 @@ function enlarge(b){box.className='';box.innerHTML='<button aria-label="Close" o
 box.onclick=e=>{if(e.target.tagName==='IMG'){box.classList.toggle('big');box.scrollLeft=0;box.scrollTop=0}else if(e.target===box)box.close()}
 let filter=0
 data[3].unshift(data[3].splice(8,1)[0]);data[3][0][0]='Horse racing · Hong Kong|香港 · 赛马';data[3][0][2]='A tight pack of riders cuts across the green between two white rails.|白色栏杆框住草地，几匹马挤在一起冲过镜头，骑手的彩衣在绿色里格外醒目。'
-pieces[2].splice(4,2,[71],['Market context · Ipsos data, shortlist omitted|市场背景 · Ipsos 市场热度原页，未展示人选'])
+
 pieces[2][3]='Before comparing athletes, I checked which sports held local interest over three Games. I then built profiles around recent results, recognition in each market and public sentiment. Candidate names and scores are private.|先看一个项目在当地能否持续吸引观众，再看选手。我把三届夏奥的项目关注度与运动员近期赛绩、当地知名度和舆情交叉比较，做成可横向对照的人物页。这里只展示筛选前的市场研究。'
 
 pieces[4].splice(4,2,[23],['Work record · US creators|美区主播运营 · 工作记录'])
@@ -972,6 +1121,7 @@ function syncRail(node,i,choose){
 
 
 
+const racePhoto='Emma with Max Verstappen · Chinese Grand Prix|与 Max Verstappen 合影 · F1 中国大奖赛'
 function stage(i,j){
 cueScene(i)
 sceneAt=i;roll()
@@ -980,7 +1130,7 @@ $('#field .lobby')?.selectScene?.(i)
 
 
 let [name,loc,desc,imgs,links]=scenes[i]
-$('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+t(name)+' '+(k+1)+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
+$('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t((imgs[j]||imgs[0])===18?racePhoto:name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+((imgs[j]||imgs[0])===18?'<div class="raceCaption">'+t('With Max Verstappen|与 Max Verstappen 合影')+'</div>':'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+(n===18?t(racePhoto):t(name)+' '+(k+1))+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
 
 
 $('.thumbs').children[j]?.setAttribute('aria-current','true')
@@ -1097,6 +1247,56 @@ function sample(i){
 let a=briefs[i]
 return '<div class=brief><small>'+t(a[0])+'　·　'+t('Portfolio exercise|作品集延展创作')+'</small><h4>'+t(a[1])+'</h4>'+[2,4].map((k,j)=>'<button aria-pressed="'+(!j)+'" onclick="chooseBrief(this,'+i+','+k+')">'+t(a[k])+'</button>').join('')+'<p aria-live=polite>'+t(a[3])+'</p></div>'
 }
+// Source: the 12-market audience slide. Rio audience counts and Ipsos survey responses have different units.
+const sportNames={
+ tt:'Table tennis|乒乓球',aq:'Aquatics|水上',bd:'Badminton|羽毛球',bb:'Basketball|篮球',gym:'Gymnastics|体操',ath:'Athletics|田径',base:'Baseball / softball|棒垒球',vb:'Volleyball|排球',fb:'Football|足球',ten:'Tennis|网球',hb:'Handball|手球',rug:'Rugby sevens|七人制橄榄球'
+}
+const marketSeries=[
+ [1,'China|中国','Men’s badminton final 55M+|羽毛球男单决赛 5,500 万+',57,86,'tt38 aq28 bd27','tt37 aq27 bb26'],
+ [1,'United States|美国','Swimming finals · peak 42.55M|游泳决赛时段 峰值 4,255 万',48,51,'gym39 aq32 ath21','gym34 aq24 bb22'],
+ [1,'Japan|日本','Women’s marathon 27.8M; volleyball 17M+|女子马拉松 2,780 万 / 女排日韩赛 1,700 万+',32,40,'aq24 ath23 base17','ath26 aq15 vb15'],
+ [2,'UK|英国','Track cycling · peak 11.4M; men’s golf 8.3M|场地自行车 峰值 1,140 万 / 男子高尔夫 830 万',37,59,'ath36 aq22 gym22','ath38 gym24 fb23'],
+ [2,'France|法国','Men’s judo final 5.6M|男子柔道决赛 560 万',32,46,'ath29 fb18 gym17','ath26 fb23 ten16'],
+ [2,'Germany|德国','—',33,46,'ath22 fb21 aq/hb8','fb30 ath24 aq/hb10'],
+ [3,'Australia|澳大利亚','Day 8 · daytime incl. swimming 1.17M|第 8 日白天（含游泳）117 万',45,59,'aq36 ath27 gym25','aq38 ath30 gym24'],
+ [3,'Brazil|巴西','Men’s football final 47.1M|男子足球决赛 4,710 万',45,60,'fb40 vb38 gym29','vb41 fb39 gym31'],
+ [3,'Türkiye|土耳其','—',56,56,'fb41 ath30 bb/aq29','vb48 fb40 bb29'],
+ [3,'South Africa|南非','—',59,64,'ath48 fb35 aq28','fb43 ath40 rug34'],
+ [3,'Canada|加拿大','—',33,45,'aq27 gym24 ath22','aq26 gym24 ath23'],
+ [3,'Mexico|墨西哥','—',52,68,'fb40 gym40 aq34','gym43 fb41 aq32']
+]
+function audienceMatrix(){
+ const rank=values=>values.split(' ').map(s=>{const [,codes,n]=s.match(/^([a-z/]+)(\d+)$/);return [codes.split('/'),+n]})
+ const band=(a,b,year)=>'<div class="rankBand"><strong>'+year+'</strong>'+a.map(([codes,n])=>{
+   const common=codes.some(id=>b.some(([other])=>other.includes(id)))
+   const name=codes.map(id=>t(sportNames[id])).join(' / ')
+   return '<span class="rankCell'+(common?' repeat':'')+'"><span>'+name+'</span><b>'+n+'%</b></span>'
+ }).join('')+'</div>'
+ return '<div class="projectMatrix"><div class="matrixTitle"><b>'+t('Summer Games · Audience interest|夏奥会项目热度与持续性')+'</b><span>12 '+t('MARKETS|个市场')+'　/　2016 – 2024</span></div>'+
+ '<div class="matrixKey"><span>'+t('Top three at both Games|连续两届进入前三')+'</span><span>'+t('New to the analysis|新增市场')+'</span></div>'+
+ '<div class="matrixList"><div class="matrixRow matrixHead"><span>'+t('Market|市场分层')+'</span><span>'+t('Rio 2016 · TV audience|里约 2016 · 收视个案')+'</span><span>'+t('Interest · 2020 → 2024|奥运兴趣率 2020 → 2024')+'</span><span>'+t('Tokyo 2020|东京 2020')+' · TOP 3</span><span>'+t('Paris 2024|巴黎 2024')+' · TOP 3</span></div>'+
+ marketSeries.map(([tier,name,rio,before,after,a,b],j)=>{
+  const tokyo=rank(a),paris=rank(b)
+  const change=after-before
+  return '<div class="matrixRow tier'+tier+'"><div class="marketName'+([5,9,10,11].includes(j)?' addition':'')+'"><small>T'+tier+'</small><b>'+t(name)+'</b></div>'+
+  '<div class="rio"><strong>'+t('Rio 2016|里约 2016')+'</strong>'+t(rio).split(/ \/ |; /).map(s=>'<span>'+s+'</span>').join('')+'</div>'+
+  '<div class="delta"><strong>'+t('Interest|奥运兴趣率')+'</strong><span>'+before+'% → <b>'+after+'%</b></span> <em>'+(change?'+':'')+change+' pp</em></div>'+
+  band(tokyo,paris,t('Tokyo 2020|东京 2020'))+band(paris,tokyo,t('Paris 2024|巴黎 2024'))+'</div>'
+ }).join('')+'</div>'+
+ '<div class="matrixSource">'+t('Ipsos · Multiple responses. Rio TV audiences are shown separately. A dash indicates no figure in the slide. pp = percentage points.|东京、巴黎数据来自 Ipsos 多选调查。里约为独立收视个案，不参与排名。横线表示原表未列数据，pp 为百分点。')+'</div></div>'
+}
+function audiencePlate(){
+ return '<div class="chartWrap"><div class="previewTable" aria-hidden="true">'+audienceMatrix()+'</div><button type="button" class="openGrid" aria-haspopup="dialog" onclick="openAudience()"><span>'+t('View full table|放大查看完整表格')+' <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></span></button></div>'
+}
+function openAudience(){
+ box.className='dataModal'
+ box.innerHTML='<div class="dataTop"><b id="chartName">'+t('Athlete strategy · Audience data|运动员代言策略 · 市场数据')+'</b><button type="button" onclick="box.close()">'+t('Close|关闭')+'　×</button></div><div class="matrixPaper">'+audienceMatrix()+'</div>'
+ box.setAttribute('aria-labelledby','chartName')
+ box.addEventListener('close',()=>{box.removeAttribute('aria-labelledby');box.className='';box.innerHTML=''},{once:true})
+ box.showModal()
+ box.scrollTop=0
+}
+
 function markets(){
 return '<div class=markets><small>'+t('Paris 2024 · Most followed sport by market|巴黎奥运会　／　各市场关注度第一的项目')+'</small>'+[['China · Table tennis|中国 · 乒乓球',37],['US · Gymnastics|美国 · 体操',34],['Japan · Athletics|日本 · 田径',26]].map(([k,n])=>'<div><span>'+t(k)+'</span><i style="--pct:'+n+'%"></i><b>'+n+'%</b></div>').join('')+'<small>Ipsos　·　'+t('Multiple answers allowed · Selected markets|多选题，节选自上图，比例为各市场受访者选择率')+'</small></div>'
 }
@@ -1168,18 +1368,28 @@ let content=k===0?'<div class=usPair><div>'+frame('linkup','TikTok LIVE · Co-ho
 return '<div class=usGallery><div class=usSheet><div class=usHead><b>TikTok <i>US</i></b><span>CREATOR OPERATIONS　 /　0'+(k+1)+'</span></div>'+content+'</div><div class=options>'+['Live & video|连麦与视频','Community|社群协作','Work record|工作记录'].map((x,j)=>'<button aria-pressed="'+(j===k)+'" onclick="usSwitch('+j+')">'+t(x)+'</button>').join('')+'</div></div>'
 }
 function usSwitch(k){$('.sample4').innerHTML=usGallery(k);$('.sample4 [aria-pressed=true]').focus({preventScroll:true})}
+function journeyBar(open,i){
+ const n=order.indexOf(i), next=order[(n+1)%order.length], last=n===order.length-1
+ const arrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg>'
+ const shelf='<a class="shelfLink" href="#portfolio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>'+t('All work|作品总览')+'</a>'
+ const label=last?t('First project|首个作品'):t('Next project|下一作品')
+ const another='<a class="nextPiece" href="#portfolio/'+next+'" title="'+t(pieces[next][2])+'"><span class="nextCover" aria-hidden="true">'+coverArt(next)+'</span><span>'+label+'</span>'+arrow+'</a>'
+ const pass='<a class="toField" href="#field"><svg class="badgeGlyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2l3 5 3-5M5 7h14v14H5zM9 10h6M8 15h8M8 18h5"/></svg><span><small>'+t('Next chapter|下一站')+'</small>'+t('In the field|我在现场')+'</span>'+arrow+'</a>'
+ return (open?shelf+another:'')+pass
+}
+
 function caseView(i){if(i===6)i=-1;
 let section=$('#portfolio'),detail=$('.caseview'),open=Number.isInteger(i)&&!!pieces[i]
 section.classList.toggle('expanded',open)
-let stepIndex=order.indexOf(i),nextProject=order[stepIndex+1]
-$('.journey').innerHTML=(open?'<a href="#portfolio">← '+t('All projects|作品总览')+'</a>'+(nextProject!=null?'<a class=nextPiece href="#portfolio/'+nextProject+'">'+t('Next project|下一作品')+' →</a>':''):'')+'<a class=toField href="#field">'+t('Next chapter · In the field|下一站 · 我在现场')+' ↗</a>'
+
+$('.journey').innerHTML=journeyBar(open,i)
 if(!open){detail.innerHTML='';return}
 setCenter(order.indexOf(i))
-let v=pieces[i],a=analysisRows[i],visual=i>=7?exhibit(i):[1,3,6].includes(i)?artwork(i):v[4].map((n,j)=>shot(n,t(v[5][j]))).join('')
-let note=i>=10?'':i>=7?t('Original deck · Click to zoom|提案原页 · 点击放大'):t(['Original charts|区域营销提案原页','Partnership scenarios|电竞合作场景重绘','Market analysis · original slide|市场热度原页','Route study · redrawn|方案动线重绘','Creator operations · work record|主播运营工作记录','Film stills|出镜画面','Personal project recap|个人工作复盘重绘'][i])
+let v=pieces[i],a=analysisRows[i],visual=i===2?audiencePlate():i>=7?exhibit(i):[1,3,6].includes(i)?artwork(i):v[4].map((n,j)=>shot(n,t(v[5][j]))).join('')
+let note=i>=10?'':i>=7?t('Original deck · Click to zoom|提案原页 · 点击放大'):t(['Original charts|区域营销提案原页','Partnership scenarios|电竞合作场景重绘','Audience data · 12 markets|原提案数据重排 · 12 个市场','Route study · redrawn|方案动线重绘','Creator operations · work record|主播运营工作记录','Film stills|出镜画面','Personal project recap|个人工作复盘重绘'][i])
 if(i===4){visual=usGallery();note=t("Creator operations · Selected excerpts|美区主播运营 · 工作影像节选")}
 if([1,3,10,11].includes(i)){visual=folioPlate(i);note=t(i===3?'Click slide to zoom · Market counts include prospects.|点击放大提案原页 · 各市场数量含拓展候选，并非签约人数。':'Public excerpt · Select image to enlarge|公开节选 · 点击图片放大')}
-detail.innerHTML='<div class=casebar><a class=backShelf href="#portfolio"><i aria-hidden=true>▥</i> '+t('All projects|作品集总览')+' ↗</a><div class=quickShelf>'+order.map((k,p)=>'<a href="#portfolio/'+k+'" aria-label="'+t(pieces[k][2])+'" title="'+t(pieces[k][2])+'" '+(i===k?'aria-current="page"':'')+'>'+coverArt(k)+'</a>').join('')+'</div><span>'+v[1]+'　/　'+h(order.indexOf(i)+1)+'</span><a href="#works/'+[1,1,1,1,2,4,0,1,1,1,1,1][i]+'" '+''+'>'+t('Experience|相关经历')+' ↗</a></div><div class=casebody><div class=casecopy><h2>'+t(v[2])+'</h2>'+(i===5?films():'')+'<p>'+t(v[3]).replace('点开下方原页，可以分别看两种口径。','')+'</p><dl>'+[0,2].map(j=>'<dt>'+t(a[j])+'</dt><dd>'+t(a[j+1])+'</dd>').join('')+'</dl>'+'</div><div><div class="showcase sample'+i+'">'+visual+'</div><small>'+note+(i>=7||i===1||i===3?'':'　 /　'+t('Click to zoom|点击放大'))+'</small>'+(i===2?markets():'')+'</div></div>'
+detail.innerHTML='<div class=casebar><a class=backShelf href="#portfolio"><i aria-hidden=true>▥</i> '+t('All projects|作品集总览')+' ↗</a><div class=quickShelf>'+order.map((k,p)=>'<a href="#portfolio/'+k+'" aria-label="'+t(pieces[k][2])+'" title="'+t(pieces[k][2])+'" '+(i===k?'aria-current="page"':'')+'>'+coverArt(k)+'</a>').join('')+'</div><span>'+v[1]+'　/　'+h(order.indexOf(i)+1)+'</span><a href="#works/'+[1,1,1,1,2,4,0,1,1,1,1,1][i]+'" '+''+'>'+t('Experience|相关经历')+' ↗</a></div><div class=casebody><div class=casecopy><h2>'+t(v[2])+'</h2>'+(i===5?films():'')+'<p>'+t(v[3]).replace('点开下方原页，可以分别看两种口径。','')+'</p><dl>'+[0,2].map(j=>'<dt>'+t(a[j])+'</dt><dd>'+t(a[j+1])+'</dd>').join('')+'</dl>'+'</div><div><div class="showcase sample'+i+'">'+visual+'</div><small>'+note+(i>=7||i===1||i===2||i===3?'':'　 /　'+t('Click to zoom|点击放大'))+'</small>'+(i===2?markets():'')+'</div></div>'
 let shelf=detail.querySelector('.quickShelf'),chosen=shelf.querySelector('[aria-current]')
 shelf.scrollLeft=chosen.getBoundingClientRect().left-shelf.getBoundingClientRect().left-shelf.clientWidth/2+15
 }
@@ -1271,7 +1481,7 @@ main.innerHTML=`<div id=hero class=atelier>
 <div class=hello>滕舒涵　<i>${t('HKU · Master’s Programme|香港大学硕士')}</i></div>
 <div class=deskNav><button onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><a href="#skills">${t('Skills|技能')} ↗</a><a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a><a href="#portfolio/5">${t('On camera|英文出镜')} ↗</a><a href="#photography">${t('Photo diary|影像日记')} ↗</a></div></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
-<section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div><div class=journey></div></section>
+<section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div><div class=journey role="navigation" aria-label="${t('Project navigation|作品导航')}"></div></section>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Tap to enlarge|11 段经历 · 点击照片放大')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div class=dossier></div></section>
@@ -1429,7 +1639,7 @@ function showPrint(i,dir=1){
  current=i
  let [name,loc,,imgs]=scenes[i],group=routes.findIndex(x=>x[1].includes(i)),num=h(i+1)
  const fresh=new Image()
- fresh.draggable=false;fresh.alt=t(name);fresh.src=pic(imgs[0])
+ fresh.draggable=false;fresh.alt=t(imgs[0]===18?racePhoto:name);fresh.src=pic(imgs[0])
  photo.replaceWith(fresh);photo=fresh
  f.querySelector('.sealIcon').setAttribute('d',[
  'M33 69V32M34 34C45 25 53 43 68 33V53C53 63 45 45 34 54M45 32V52M57 36V56M34 44C45 35 53 53 68 43',
@@ -1571,8 +1781,8 @@ let a=lobby('profile',`<div class="letterPortrait">
 <div class="postmark" aria-hidden="true">EMMA<br>✦<br>TENG</div></div>
 <div class="letterCopy"><small>ABOUT ME　/　${t('HKU · Master’s programme|香港大学硕士')}</small>
 <h2>${t('Hi, I’m <i>Emma.</i>|你好，我是滕舒涵。')}</h2>
-<p>${t('At the races, I follow a horse at full gallop. On a walk, a dog by the roadside can stop me in my tracks. What I love about photography is the choice it asks me to make every time I raise the camera. Of everything happening at once, what deserves a closer look?|在赛马场，镜头追着马群跑。走在路上，一只小狗也能让我停下脚步。喜欢摄影，是因为按下快门前，总要在纷繁的画面里，选出最想让人看见的那一刻。')}</p>
-<p>${t('A lone dissenting voice or a number that breaks the pattern makes me want to look again. I love working with people who have a point of view and are willing to change their minds. I try to be one of them.|和人一起做事时，最吸引我的常常是那一点不同。一条与多数人相反的反馈，一个偏离趋势的数字，都值得多问一句为什么。我喜欢有主见、也愿意改变主意的伙伴，自己也努力成为这样的人。')}</p>
+<p class="afterFinish">${t('I’d keep my camera up for <em>one more second</em> after the finish.|我最想拍的，是冲线后的<em>那一秒</em>。').replace('</em>','<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 7Q40 0 97 4Q79 4 68 8"/></svg></em>')}</p>
+<p class="lastLine">${t('The crowd is watching the winner.<br>Who is the winner looking for?|全场都在看冠军。冠军在看谁？')}</p>
 <div class="letterLinks">${tabLinks('')}</div><div class="signOff"><i>Seek more, live more.</i><a href="#contact">${t('Contact me|联系我')}　↗</a></div></div>`,'Back to Emma|返回关于我')
 
 
