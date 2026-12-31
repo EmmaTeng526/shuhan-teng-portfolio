@@ -548,6 +548,35 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 #hero .deskNav{gap:9px;justify-content:center;flex-wrap:wrap}
 #hero .deskNav>*{white-space:nowrap}
 }
+
+#field.sealed .lobby{background:radial-gradient(ellipse at 26% 43%,#57483b,#26211e 53%,#1d1917);padding:4svh 6vw}
+.fieldFrame{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6vw;max-width:1550px;width:100%;margin:auto}
+.printStage{display:grid;justify-items:center;gap:2.5svh;min-width:0}
+.fullPrint{display:grid;justify-items:center;align-content:center;gap:15px;width:100%;color:#ffedce;touch-action:pan-y}
+#field .fullPrint img{display:block;width:auto;height:auto;max-width:100%;max-height:58svh;object-fit:contain;box-sizing:border-box;padding:9px;background:#fffcf6;box-shadow:0 18px 45px #0005}
+.fullPrint span{letter-spacing:.09em;font-size:15px;border-bottom:1px solid #a48c68;padding:5px 0}
+.printKeys{display:flex;align-items:center;gap:22px;color:#e4c897;font:14px Georgia}
+.printKeys button{width:42px;height:42px;border:1px solid #c9ae7a77;border-radius:50%;font-size:21px;color:inherit}
+.printKeys button:hover{background:#e8cc97;color:#221c18}
+.program small{font:12px Georgia;letter-spacing:.19em;color:#e4c897}
+.program strong{display:block;font:italic clamp(48px,6.4vw,115px)/1.1 Georgia;letter-spacing:-.055em;margin:8px 0 3vh}
+.cast{display:grid;grid-template-columns:1fr 1fr;column-gap:2vw}
+.cast button{color:#f7eddf;border-top:1px solid #eee0c332;padding:1.65svh 0;text-align:left;font-size:clamp(14px,1.3vw,23px);transition:.3s}
+.cast button[aria-pressed=true]{color:#f3cd87}
+.cast button[aria-pressed=true]:before{content:'✦  ';font-size:.75em}
+#field .events a img,#field .thumbs img{object-fit:contain;background:#f7f1e7}
+@media(max-width:800px){
+#field.sealed .lobby{padding:1.5svh 5vw}
+.fieldFrame{display:flex;flex-direction:column;gap:1svh}
+.program{display:contents}.program small{display:none}.program strong{order:-1;font-size:clamp(30px,5svh,52px);margin:0}
+.printStage{width:100%;gap:6px}
+#field .fullPrint img{max-height:34svh;padding:5px}
+.fullPrint{gap:5px;min-height:calc(34svh + 34px)}
+.fullPrint span{font-size:13px}
+.cast{width:100%;column-gap:5vw}
+.cast button{font-size:13px;min-height:34px;padding:1svh 0}
+.printKeys button{height:36px;width:36px}
+}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -1047,11 +1076,27 @@ el.querySelector('.rewrap').onclick=()=>{history.pushState(null,'','#'+id);route
 return el.querySelector('.lobby')
 }
 const heading=(name,label)=>'<div class="roomTitle"><strong>'+name+'</strong><small>'+t(label)+'</small></div>'
-let f=lobby('field',heading('In the field','11 scenes · Pick your backstage pass|我在现场　 /　11 段经历，点选入场')+'<div class="livePanels">'+scenes.map(([name,,,imgs],i)=>'<button class="'+(i?'':'hot')+'"><img alt="" src="'+pic(imgs[0])+'"><span>'+t(name)+'</span></button>').join('')+'</div><div class="hint">'+t('Explore the line-up　·　Click to enter|移动指针预览　·　点击照片入场')+'</div>','Line-up|返回选场')
-f.querySelectorAll('button').forEach((b,i)=>{
- b.onfocus=b.onpointerenter=()=>{f.querySelector('.hot')?.classList.remove('hot');b.classList.add('hot')}
- b.onclick=()=>enterRoom('field',i)
-})
+let f=lobby('field','<div class="fieldFrame"><div class="printStage"><button class="fullPrint"><img alt=""><span></span></button><div class="printKeys"><button aria-label="Previous">←</button><output></output><button aria-label="Next">→</button></div></div><div class="program"><small>EMMA TENG　 /　 '+t('ON LOCATION|我在现场')+'</small><strong>In the field</strong><div class="cast">'+scenes.map(([name],i)=>'<button>'+t(name)+'</button>').join('')+'</div></div></div>','All scenes|返回选场')
+let full=f.querySelector('.fullPrint'),photo=full.querySelector('img'),names=[...f.querySelectorAll('.cast button')],current=-1
+function showPrint(i){
+ i=(i+scenes.length)%scenes.length
+ if(current===i)return
+ current=i
+ let [name,,,imgs]=scenes[i]
+ photo.src=pic(imgs[0]);photo.alt=t(name)
+ full.querySelector('span').textContent=t(name)+'　·　'+t('View story|进入现场')+' ↗'
+ f.querySelector('output').textContent=h(i+1)+'　/　11'
+ names.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+ if(!still.matches)photo.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380})
+}
+names.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse')showPrint(i)};b.onclick=()=>{if(i===current)enterRoom('field',i);else showPrint(i)}})
+full.onclick=()=>enterRoom('field',current)
+let arrows=f.querySelectorAll('.printKeys button')
+arrows[0].onclick=()=>showPrint(current-1);arrows[1].onclick=()=>showPrint(current+1)
+let sx
+full.ontouchstart=e=>sx=e.touches[0].clientX
+full.ontouchend=e=>{let d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>45){if(e.cancelable)e.preventDefault();showPrint(current+Math.sign(d))}}
+showPrint(0)
 let p=lobby('photography',heading('Photo diary','Drag the film · Choose a frame|影像日记　 /　左右拖动胶片，选一帧冲印')+'<div class="stripRoll">'+spreads.map(([n],i)=>'<button><img draggable="false" alt="" src="'+pic(n)+'"><span>'+h(i+1)+'　•　'+t(chapters[i])+'</span></button>').join('')+'</div><div class="rollKeys"><button aria-label="Previous">←</button><button>'+t('Develop frame|冲印这一帧')+'</button><button aria-label="Next">→</button></div>','Film roll|重选底片')
 const roll=p.querySelector('.stripRoll'),frames=[...roll.children],keys=p.querySelectorAll('.rollKeys button')
 let at=0,start=null,drag=false
@@ -1071,7 +1116,7 @@ let el=document.querySelector('#'+id+' .lobby')
 let next='#'+id+'/'+(id==='profile'?'ask/'+i:i)
 let done=()=>{if(main.dataset.scene!==id||!el.isConnected)return;history.pushState(null,'',next);route();document.querySelector('#'+id+' .rewrap').focus({preventScroll:true})}
 if(still.matches)return done()
-let node=el.querySelector('.livePanels .hot,.stripRoll,.noteArt')
+let node=el.querySelector('.fullPrint,.stripRoll,.noteArt')
 let end=id==='field'?{transform:'scale(1.24)',opacity:0}:id==='photography'?{filter:'brightness(4)',opacity:.1}:{transform:'rotate(0) translateX(30%)',opacity:0}
 node.animate([{},end],{duration:420,easing:'ease-in'}).finished.then(done)
 }
