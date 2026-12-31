@@ -515,6 +515,39 @@ main>section.parcel{position:relative}
 main>section.parcel.sealed:not([hidden]){display:block!important;padding:0!important;overflow:hidden}
 main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 @media(min-width:801px){main #field.parcel:not(.sealed),main #photography.parcel:not(.sealed){padding-block:28px 12px}#photography .readout.albumbook{height:min(53svh,56vw)}}
+
+#portfolio:not(.expanded){padding:0;background:#211f1d}
+#portfolio .gallery{min-height:calc(100svh - 72px);padding:2svh 0 78px}
+#portfolio .fan{--size:min(22vw,27svh);height:min(35vw,43svh)}
+#portfolio .fanControls{position:relative;z-index:12;gap:16px}
+#portfolio .fanControls button{height:44px;width:44px}
+.focusTitle a{display:flex;align-items:center;justify-content:center;gap:16px}
+.focusTitle b,.journey .nextPiece{border-radius:32px;background:#f4d596;color:#221c14;padding:13px 20px;font:600 15px system-ui;white-space:nowrap}
+.focusTitle a:hover b{background:#fff2ce}
+#portfolio.expanded{padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+.journey{position:fixed;bottom:0;left:0;right:0;z-index:29;display:flex;align-items:center;justify-content:center;gap:24px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#211d19f7;color:#fff5df;border-top:1px solid #d2b27255;font:15px system-ui}
+.journey a{display:flex;align-items:center;justify-content:center;min-height:44px}
+.journey .toField{color:#f4d596;letter-spacing:.055em}
+.journey a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:800px){
+#portfolio .gallery{min-height:calc(100svh - 78px);padding:16px 0 calc(76px + env(safe-area-inset-bottom))}
+#portfolio .fan{--size:min(48vw,28svh);--space:30vw;height:min(82vw,46svh)}
+#portfolio .galleryTitle{font-size:10vw}
+#portfolio .fanControls{gap:10px}
+.focusTitle{min-width:0;font-size:13px}
+.focusTitle a{flex-direction:column;gap:10px}
+.focusTitle b{padding:12px 25px}
+.journey{gap:3vw;font-size:clamp(11px,3.25vw,15px);padding-inline:5px}
+.journey .toField{letter-spacing:0}
+.journey .nextPiece{padding:10px 12px;font-size:inherit}
+#portfolio:not(.expanded) .journey{font-size:15px}
+#portfolio .casebar .quickShelf{order:4;flex-basis:100%;display:flex}
+#portfolio .casebar{justify-content:space-between}
+#portfolio .casebar>a{font-size:14px}
+#hero .deskNav .folioGo{margin:0;order:0;padding:10px 12px}
+#hero .deskNav{gap:9px;justify-content:center;flex-wrap:wrap}
+#hero .deskNav>*{white-space:nowrap}
+}
 </style>
 <header></header><main></main><dialog></dialog>
 <script>
@@ -740,7 +773,7 @@ center=(i%order.length+order.length)%order.length
 Array.from($('.fan').children).forEach(el=>{let j=+el.dataset.project;
 let d=(order.indexOf(j)-center+16)%11-5;el.hidden=Math.abs(d)>3;
 el.style.setProperty('--d',d);el.style.setProperty('--a',Math.abs(d));el.style.zIndex=10-Math.abs(d);el.toggleAttribute('data-front',!d)})
-$('.focusTitle').innerHTML='<a href="#portfolio/'+order[center]+'">'+h(center+1)+' / 11　 '+t(pieces[order[center]][2])+' ↗</a>'
+$('.focusTitle').innerHTML='<a href="#portfolio/'+order[center]+'">'+h(center+1)+' / 11　 '+t(pieces[order[center]][2])+' <b>'+t('View case|查看作品')+' ↗</b></a>'
 }
 pieces[0][3]='I built an eight-market planning deck for LA28. I compared medal performance across three Games with local viewing interest so regional teams could distinguish a strong medal prospect from a strong audience opportunity.|为洛杉矶奥运营销规划，我把 8 个市场的奖牌表现和观众兴趣分开呈现。区域团队可以先看哪些项目有稳定的本地观众，再判断该把传播重点放在明星冲金、项目普及还是参与体验。'
 pieces[1][3]='For the esports marketing deck I mapped three partner types to three goals. Clubs build credibility with players, game partnerships show picture quality in context, and open tournaments give fans a hands-on trial.|我为电竞 IP 营销方案梳理了三条合作路径。职业战队提供训练场景，游戏联名让画质差异进入具体关卡，大众赛事把围观的玩家带到体验位。合作对象取决于品牌希望玩家做出什么动作。'
@@ -840,6 +873,8 @@ function usSwitch(k){$('.sample4').innerHTML=usGallery(k);$('.sample4 [aria-pres
 function caseView(i){if(i===6)i=-1;
 let section=$('#portfolio'),detail=$('.caseview'),open=Number.isInteger(i)&&!!pieces[i]
 section.classList.toggle('expanded',open)
+let stepIndex=order.indexOf(i),nextProject=order[stepIndex+1]
+$('.journey').innerHTML=(open?'<a href="#portfolio">← '+t('All projects|作品总览')+'</a>'+(nextProject!=null?'<a class=nextPiece href="#portfolio/'+nextProject+'">'+t('Next project|下一作品')+' →</a>':''):'')+'<a class=toField href="#field">'+t('Next chapter · In the field|下一站 · 我在现场')+' ↗</a>'
 if(!open){detail.innerHTML='';return}
 setCenter(order.indexOf(i))
 let v=pieces[i],a=analysisRows[i],visual=i>=7?exhibit(i):[1,3,6].includes(i)?artwork(i):v[4].map((n,j)=>shot(n,t(v[5][j]))).join('')
@@ -936,7 +971,7 @@ main.innerHTML=`<div id=hero class=atelier>
 <div class=hello>滕舒涵　<i>${t('HKU · Master’s Programme|香港大学硕士')}</i></div>
 <div class=deskNav><button onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><a href="#skills">${t('Skills|技能')} ↗</a><a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a><a href="#portfolio/5">${t('On camera|英文出镜')} ↗</a><a href="#photography">${t('Photo diary|影像日记')} ↗</a></div></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
-<section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div></section>
+<section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div><div class=journey></div></section>
 <section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 左右滑动或点选照片')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
 <section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2><figure class=portraitProof></figure></div>
@@ -1090,12 +1125,14 @@ el.onclick=finish
 document.addEventListener('keydown',key);window.addEventListener('scroll',finish,{passive:true})
 function step(now){
 if(el.classList.contains('exit'))return
-if(start==null)start=now;let p=Math.min(100,Math.floor((now-start)/43))
+if(start==null)start=now;let p=Math.min(100,Math.floor((now-start)/23))
 el.style.setProperty('--progress',p+'%');el.querySelector('output').value=p+'%'
 if(p<100)requestAnimationFrame(step);else finish()
 }
 const art=el.querySelector('.desk img')
 Promise.race([art.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,2600))]).then(()=>requestAnimationFrame(step))
 }
-welcome()
+if(location.search.includes('layoutCheck=1')&&window===window.top){
+document.body.innerHTML='<div style="display:flex;gap:12px;align-items:start">'+[320,390,430].map((w,i)=>'<iframe title="Preview '+w+'" style="border:1px solid #bbb;flex:none;width:'+w+'px;height:'+ [640,844,900][i]+'px" src="./?preview=dec31'+location.hash+'"></iframe>').join('')+'</div>'
+}else welcome()
 </script></html>
