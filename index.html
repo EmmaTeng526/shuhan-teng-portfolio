@@ -501,12 +501,12 @@ main section.parcel.sealed>.lobby{display:flex!important;flex-direction:column;j
 .noteArt img{width:100%;height:39svh;object-fit:contain}
 .noteArt em{font:italic clamp(30px,4vw,82px) Georgia;display:block;margin-top:-.2em}
 .noteArt:before{content:'';position:absolute;background:#d3ad6180;width:34%;height:7%;top:-3%;left:33%;transform:rotate(10deg)}
-.askMe small{letter-spacing:.22em;font:13px Georgia;color:#805a2a}
-.askMe h2{font:normal clamp(30px,3.6vw,66px)/1.3 Georgia;margin:18px 0 32px}
-.askMe button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:2.6vh 0;border-top:1px solid #98764877;font-size:clamp(16px,1.55vw,26px);transition:.3s;text-align:left;color:#291f18}
-.askMe button:hover{padding-left:14px;color:#885514}
-.askMe button:after{content:'↗';margin-left:10px}
-@media(max-width:800px){.roomTitle{flex-direction:column;align-items:flex-start!important;gap:8px!important}.livePanels{height:48svh;overflow:auto;gap:6px}.livePanels button{min-width:44px}.livePanels button.hot{min-width:43vw}.livePanels span{bottom:16px;font-size:13px}.roomTitle small{font-size:12px}#photography .stripRoll{--fw:62vw}#profile.parcel.sealed>.lobby{display:flex!important;gap:3vh}.noteArt{width:52%;padding:3%!important}.noteArt img{height:18svh}.noteArt em{font-size:23px}.askMe{width:100%}.askMe h2{margin:10px 0}.askMe button{padding:15px 0}}
+
+
+
+
+
+@media(max-width:800px){.roomTitle{flex-direction:column;align-items:flex-start!important;gap:8px!important}.livePanels{height:48svh;overflow:auto;gap:6px}.livePanels button{min-width:44px}.livePanels button.hot{min-width:43vw}.livePanels span{bottom:16px;font-size:13px}.roomTitle small{font-size:12px}#photography .stripRoll{--fw:62vw}#profile.parcel.sealed>.lobby{display:flex!important;gap:3vh}.noteArt{width:52%;padding:3%!important}.noteArt img{height:18svh}.noteArt em{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.lobby *{transition:none!important}}
 main .parcel>.rewrap{position:absolute;right:4vw;top:6px;color:#78562b;font:13px system-ui;z-index:8;padding:5px 9px;background:#fff9ec;border-radius:18px;border:1px solid #c6a87888}
 @media(max-width:760px){.unwrap .relic{font-size:min(2vw,1.45svh)}#photography .relic{font-size:min(2.6vw,1.42svh)}main section.parcel:not(.sealed){padding-top:48px!important}.unwrap .editionNo{font-size:10px}}
@@ -550,34 +550,94 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
 }
 
 
-#field.sealed .lobby{position:relative;background:radial-gradient(ellipse at 22% 40%,#4c4137 0%,transparent 50%),radial-gradient(ellipse at 78% 55%,#332923 0%,transparent 51%),#191714;padding:3svh 6vw calc(70px + env(safe-area-inset-bottom));color:#fff0d2;isolation:isolate}
+#field.sealed .lobby{isolation:isolate;position:relative;display:grid!important;grid-template-columns:48% 52%;gap:0;align-items:center;background:radial-gradient(ellipse at 74% 46%,#fff9e8,#f6ecd7 44%,#efe3ca);color:#231f19;padding:0 6vw calc(61px + env(safe-area-inset-bottom));min-height:calc(100svh - 72px)}
+#field .trails{position:absolute;inset:0;width:100%;height:100%;opacity:.74;z-index:-1;mask-image:linear-gradient(115deg,transparent 26%,#000 69%)}
+#field .runner{animation:course 4s linear infinite;filter:drop-shadow(0 0 4px #f2b032)}
+@keyframes course{to{stroke-dashoffset:-1000}}
+.checkCopy{padding:3vh 0 3vh 2vw;position:relative}
+.checkTop,.swingTip{font:500 clamp(12px,1vw,17px) system-ui;letter-spacing:.12em;color:#775224}
+.checkTop span:first-child{display:inline-block;margin:0 1em}
+.sceneCopy em{display:block;font:italic clamp(58px,min(8.6vw,14svh),184px)/1 'Times New Roman',serif;letter-spacing:-.066em;margin:3svh 0 2svh -.035em;color:#251f18;white-space:nowrap}
+#field .sceneCopy h2{font:600 clamp(24px,2.4vw,52px)/1.2 Georgia,serif;letter-spacing:.015em;color:#3c2c1d}
+#field .sceneLine{font:clamp(15px,1.24vw,22px)/1.72 system-ui;color:#514537;margin:1.6svh 0 2svh;max-width:24em;min-height:3.5em;text-wrap:pretty}
+.printKeys,.typeStops{display:flex;align-items:center;gap:14px}
+.printKeys button{width:46px;height:46px;border:1px solid #95764f99;border-radius:50%;font-size:22px;color:#352817;transition:.24s}
+.printKeys .enterField{width:auto;border-radius:30px;padding:0 26px;font:15px system-ui;background:#231f1a;color:#fff0cb;border:0}
+.printKeys button:hover{background:#76501d;color:#fff}
+.typeStops{margin-top:5svh;gap:clamp(12px,2vw,38px)}
+.typeStops button{font:500 clamp(13px,1.05vw,20px) system-ui;position:relative;color:#685332;min-height:40px;white-space:nowrap;transition:.25s}
+.typeStops button:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#997132;transform:scaleX(0);transition:.35s}
+.typeStops button:is([aria-pressed=true],:hover){color:#171413}
+.typeStops button:is([aria-pressed=true],:hover):after{transform:scaleX(1)}
+#field .rig{height:max(534px,calc(100svh - 133px - env(safe-area-inset-bottom)));align-self:start;position:relative;container-type:size;min-width:0;perspective:1400px}
+.lanyard{position:absolute;inset:0;transform-origin:47% -7%;transform:rotate(-5deg);display:flex;justify-content:center;align-items:center;pointer-events:none;padding-top:4cqh;filter:drop-shadow(6px 18px 14px #58320e42) drop-shadow(1px 3px 2px #65421636)}
+#field .fullPrint{--pw:min(82cqw,68cqh,calc(49cqh * var(--ar) + 6cqh));position:relative;display:flex;flex-direction:column;width:var(--pw);pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:3.4cqh;background:linear-gradient(145deg,#40372c,#181615 24%,#27221d 85%,#191512);box-shadow:inset 0 0 0 1px #f0d39a,inset 0 0 0 4px #292522,inset 0 0 0 5px #f7dd9c66,0 2px 1px #1a1510;padding:0 2cqh;isolation:isolate;color:#ffe0a3;transition:none}
+#field .fullPrint:active{cursor:grabbing}
+#field .fullPrint:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 12%,#ffffff20 33%,transparent 46%,transparent 62%,#fff3cd18 75%,transparent 90%);background-size:180% 100%;border-radius:inherit;transition:background-position .9s}
+#field .fullPrint:hover:after{background-position:100% 0}
+.fullPrint img{width:100%;flex:none;pointer-events:none;object-fit:contain;border-radius:1.6cqh}
+.passHead,.passFoot{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:0 1cqh}
+.passHead{height:10cqh;padding-top:3cqh;font:600 clamp(10px,1.95cqh,20px) Arial;letter-spacing:.12em}
+.passHead i{height:1px;background:#c99f5b80;flex:1;margin:0 1.5cqh}
+.passFoot{height:11.5cqh}
+.passFoot b{display:block;font:italic 900 4.3cqh/.97 Arial;letter-spacing:-.045em}
+.passFoot small{font:normal max(9px,1.68cqh)/1.1 Georgia;display:block;margin-top:.65cqh;letter-spacing:.03em;color:#fff4df}
+.passFoot i{width:27%;height:5.8cqh;background:repeating-linear-gradient(90deg,#f5d49a 0 1px,transparent 1px 4px,#f5d49a 4px 6px,transparent 6px 7px,#f5d49a 7px 11px,transparent 11px 14px,#f5d49a 14px 16px,transparent 16px 19px,#f5d49a 19px 20px,transparent 20px 22px)}
+.webbing,.bracket{position:absolute;left:50%;pointer-events:none;transform:translateX(-50%)}
+.lanyard{--joint:calc(52cqh - (min(82cqw,68cqh,calc(49cqh * var(--ratio, .75) + 6cqh)) - 4cqh)/var(--ratio, .75)/2 - 10.75cqh)}
+.webbing{top:-52cqh;bottom:calc(100% - var(--joint) + 4cqh);width:7cqh;color:#e3c187;background:repeating-linear-gradient(42deg,#fff1 0 1px,transparent 1px 3px),linear-gradient(90deg,#1e1a16,#454037 25%,#25211d 66%,#171414);border:3px solid #26201b;overflow:hidden;border-radius:0 0 1.2cqh 1.2cqh;box-shadow:inset 0 -8px 8px #0006}
+.webbing span{position:absolute;bottom:1.8cqh;display:block;writing-mode:vertical-rl;font:bold 1.65cqh/5.6cqh Arial;letter-spacing:.13em;width:100%;white-space:nowrap;border-inline-end:1px dashed #98815d;border-block:1px dashed #98815d}
+.bracket{height:10.2cqh;width:6cqh;top:calc(var(--joint) - 7cqh);z-index:2;background:linear-gradient(90deg,#754820,#ebbf72,#ffefbe 27%,#945322 50%,#ffde88 73%,#5f391e);clip-path:polygon(0 0,100% 0,96% 30%,68% 33%,68% 95%,32% 95%,32% 33%,4% 30%);border-radius:.7cqh}
+.bracket i{display:block;margin:11% auto;width:30%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#815325,#fff0b3);border:1px solid #845524}
+.fullPrint:before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:2cqh;background:#151311;width:8cqh;height:1.4cqh;border-radius:2cqh;box-shadow:0 1px 1px #c49e68,inset 0 2px 2px #050403}
+.swingTip{position:absolute;bottom:3cqh;left:0;width:100%;text-align:center;letter-spacing:.06em;pointer-events:none}
+#field .events{display:none!important}#field .stage .spot{width:100%}#field .stage .spot img{object-fit:contain}
+#field .stage article{width:100%;max-width:1520px;margin:auto}
+#field .stage .thumbs img{object-fit:contain}
+@media(max-width:800px){
+#field.sealed .lobby{grid-template-columns:100%;grid-template-rows:auto 1fr;padding:0 4vw calc(61px + env(safe-area-inset-bottom));align-content:start}
+#field .trails{height:58%;width:145%;left:-38%;mask-image:linear-gradient(#000 63%,transparent)}
+#field .rig{grid-row:1;height:clamp(260px,calc(100svh - 415px - env(safe-area-inset-bottom)),56svh);width:100%}
+.checkCopy{text-align:center;padding:6px 0 12px}
+.checkTop,.swingTip{font-size:11px}
+.sceneCopy em{font-size:clamp(38px,6svh,60px);margin:6px 0}
+#field .sceneCopy h2{font-size:21px}
+#field .sceneLine{font-size:14px;line-height:1.5;margin:6px auto 10px;min-height:3em}
+.typeStops,.printKeys{justify-content:center}
+.typeStops{margin-top:7px;gap:4vw}.typeStops button{font-size:clamp(11px,3.2vw,15px)}
+.printKeys button{width:41px;height:41px}
+.swingTip{bottom:1cqh}
+}
+@media(max-height:710px) and (max-width:800px){.sceneCopy em{display:none}.checkTop{margin:6px 0}.checkCopy{padding:0 0 4px}#field .rig{height:max(236px,calc(100svh - 365px))}.typeStops{margin:0}}
+@media(prefers-reduced-motion:reduce){.runner{animation:none!important}#field .fullPrint{transition:none}}
+
 #field.sealed .lobby:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.26;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.35' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
-.fieldFrame{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2.4svh 5vw;max-width:1580px;width:100%;margin:auto}
-.locationHead{display:flex;align-items:center;gap:22px;grid-column:1/-1;color:#efd39f}
-.locationHead em{font:italic clamp(32px,4vw,77px)/1 Georgia;letter-spacing:-.045em}
-.locationHead span{height:1px;background:linear-gradient(90deg,#e8c58980,#ad945639);flex:1}
-.locationHead small{font:12px Georgia;letter-spacing:.24em}
-#field .printStage{display:grid;place-items:center;width:100%;height:60svh;position:relative}
-#field .fullPrint{display:block;position:relative;height:100%;width:100%;min-width:0;touch-action:pan-y;cursor:zoom-in}
-#field .fullPrint img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px #09060366)}
-#field .fullPrint i{position:absolute;inset:-10px;pointer-events:none;background:linear-gradient(#e6bd7c,#e6bd7c) left top/22px 1px,linear-gradient(#e6bd7c,#e6bd7c) left top/1px 22px,linear-gradient(#e6bd7c,#e6bd7c) right bottom/22px 1px,linear-gradient(#e6bd7c,#e6bd7c) right bottom/1px 22px;background-repeat:no-repeat;transition:.5s}
-#field .fullPrint:hover i{inset:-15px}
-.program{text-align:center;display:grid;justify-items:center;gap:1svh;width:100%}
-.tuner{width:min(100%,55svh);aspect-ratio:520/270;position:relative;touch-action:none;user-select:none;cursor:grab;background:radial-gradient(ellipse at 50% 95%,#ddab5720,transparent 61%)}
-.tuner:active{cursor:grabbing}
-.tuner svg{width:100%;height:100%;display:block}
-.tuner .needle{transform-origin:260px 247px;transform:rotate(var(--station));transition:transform .52s cubic-bezier(.2,.8,.22,1.15)}
-.tuner button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:11%;aspect-ratio:1;color:#cdbd9e;font:clamp(13px,1.2vw,21px) Georgia;transition:.28s}
-.tuner button:is(:hover,[aria-pressed=true]){color:#fff3d4;background:radial-gradient(circle,#a4773880,transparent 70%);text-shadow:0 0 10px #e0bd82}
-.tuner button[aria-pressed=true]{font-weight:bold;scale:1.13;transform-origin:0 0}
-.tuneHint{font:13px system-ui;letter-spacing:.12em;color:#e4c692}
-.sceneCopy{width:100%;margin-top:1.6svh}
-#field .sceneCopy h2{font:normal clamp(30px,min(3.35vw,5.8svh),68px)/1.16 Georgia,serif;letter-spacing:0;color:#fff6e5;text-wrap:balance}
-#field .sceneLine{font:clamp(15px,1.2vw,20px)/1.62 system-ui;color:#e7dac8;text-wrap:balance;margin:1.4svh auto 0;max-width:28em;min-height:3.3em}
-#field .printKeys{display:flex;gap:16px;align-items:center}
-.printKeys button{width:44px;height:44px;border:1px solid #d1ad7270;border-radius:50%;font-size:21px;color:#eed49d;transition:.24s}
-.printKeys .enterField{width:auto;border-radius:30px;padding:0 24px;font:15px system-ui;color:#ffe6b7;border-color:#c9a76b}
-.printKeys button:hover{background:#e8cc97;color:#221c18}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #field .events a img,#field .thumbs img{object-fit:contain;background:#f7f1e7}
 #photography.sealed .lobby{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #photography .stripRoll{scroll-snap-type:none;overflow-x:hidden;scroll-behavior:auto}
@@ -591,22 +651,67 @@ main>section.parcel.sealed>.lobby{min-height:calc(100svh - 72px)}
  #photography .turn{margin-top:1.5vh}
 }
 @media(max-width:800px){
- #field.sealed .lobby{padding:12px 6vw calc(68px + env(safe-area-inset-bottom))}
- .fieldFrame{grid-template-columns:100%;gap:1.8svh}
- .locationHead em{font-size:clamp(26px,4svh,42px)}
- .locationHead small{font-size:10px;letter-spacing:.1em}
- #field .printStage{height:30svh}
- #field .fullPrint i{inset:-4px}
- .program{gap:.65svh}.tuner{width:min(100%,39svh)}
- .tuneHint{font-size:11px}.sceneCopy{margin-top:.55svh}
- #field .sceneCopy h2{font-size:clamp(23px,3.3svh,32px)}
- #field .sceneLine{font-size:13px;margin:.4svh auto 0;min-height:3.2em}
- .printKeys button{height:40px;width:40px}
+
+
+
+
+
+
+
+
+
+
+
  #photography .rollKeys{gap:14px}
  #photography .rollKeys button:nth-child(2){padding:0 18px}
 }
-@media(max-height:700px) and (max-width:800px){#field .printStage{height:25svh}.tuner{width:min(98%,36svh)}.fieldFrame{gap:1.3svh}}
-@media(prefers-reduced-motion:reduce){.tuner .needle{transition:none}}
+#profile.sealed .lobby{position:relative;isolation:isolate;grid-template-columns:38% 52%;gap:7%;padding:6svh 9vw 9svh;background:linear-gradient(125deg,#f2e6cd,#fffaf1 61%,#efe2c5);min-height:calc(100svh - 72px)}
+#profile.sealed .lobby:after{content:'';position:absolute;inset:auto 0 0;height:43%;background:url(film/harbour.svg) center bottom/100% 100% no-repeat;z-index:-1;mask-image:linear-gradient(0deg,#0009,transparent 91%)}
+.letterPortrait{position:relative;justify-self:center;width:min(100%,46svh)}
+#profile .letterPortrait .noteArt{width:100%;padding:5% 5% 7%!important;display:block;transform:rotate(-5deg);transition:transform .55s;color:#342a20}
+#profile .letterPortrait .noteArt:hover{transform:rotate(-1deg) translateY(-6px)}
+.letterPortrait .noteArt img{height:auto;width:100%;aspect-ratio:1248/1437;object-fit:contain}
+.letterPortrait .noteArt em{font:italic 3.9svh/1 Georgia;letter-spacing:-.045em;margin:.4em 0 0}
+.postmark{position:absolute;right:-11%;bottom:-3%;border:4px double;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;width:31%;rotate:13deg;color:#906326;background:#fcf4dfec;font:bold clamp(8px,.76vw,16px)/1.55 Georgia;letter-spacing:.045em;text-align:center;box-shadow:0 0 0 4px #f8efd8}
+.letterCopy small{font:13px Georgia;letter-spacing:.13em;color:#805829}
+#profile .letterCopy h2{font:500 clamp(28px,3.5vw,68px)/1.25 Georgia,serif;letter-spacing:.01em;margin:2.6svh 0}
+.letterCopy p{font:clamp(16px,1.24vw,24px)/1.9 system-ui;color:#453728;text-wrap:pretty;max-width:32em}
+#profile .sampleLink,#profile .letterLinks{display:flex;align-items:center;gap:2vw;margin-top:3svh}
+#profile .sampleLink a,#profile .letterLinks a{margin:0;border:0;padding:6px 0;font:15px system-ui;color:#5e4324}
+#profile .letterLinks a{border-bottom:1px solid #93724f88;font-size:14px}
+#profile .letterLinks a:hover,#profile .sampleLink a:hover{color:#a27537}
+.sampleLink button,.demoPhone button{background:#282219;color:#fff0cd;border-radius:40px;font:500 15px system-ui;padding:14px 22px;transition:.3s}
+.sampleLink button:hover,.demoPhone button:hover{transform:translateY(-3px);background:#5c4122}
+#profile.parcel:not(.sealed){padding:7svh 8vw 50px;gap:5vw;align-items:start}
+#profile .portraitProof{margin:0 auto}
+.demoPhone{font:14px system-ui;width:min(88%,35svh);min-width:230px;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:1.8svh;background:#fffaf1;border:6px solid #26221c;box-shadow:0 3vh 6vh #51330d2e;border-radius:34px}
+.demoBar{display:flex;justify-content:space-between;font:bold 12px system-ui;padding:0 9px}
+.demoHarbor{background:linear-gradient(#f3e1bf99,transparent),url(film/harbour.svg) 97% 100%/auto 94% no-repeat,#f4e4c3;height:22svh;font:italic 6svh Georgia;letter-spacing:-.07em;border-radius:14px;padding:5%}
+.demoPhone button{width:100%!important;margin:auto 0 0;border-radius:18px}
+.demoPhone strong{font:500 clamp(15px,1.25vw,22px)/1.6 system-ui;min-height:4.8em}
+#profile .why .answer{min-height:0;margin-bottom:10px}
+@media(max-width:800px){
+#profile.parcel.sealed>.lobby{display:flex!important;gap:3.5svh;padding:5svh 7vw;align-items:center}
+.letterPortrait{width:min(46vw,25svh)}
+.postmark{width:44%;right:-21%;font-size:8px}
+.letterPortrait .noteArt em{font-size:20px}
+.letterCopy small{font-size:11px}.letterCopy p{font-size:15px;line-height:1.75}
+#profile .letterCopy h2{font-size:27px;margin:12px 0}
+#profile .sampleLink,#profile .letterLinks{gap:5vw;margin-top:16px}
+#profile .sampleLink a,#profile .letterLinks a,.sampleLink button{font-size:13px}
+.sampleLink button{padding:12px 14px}
+#profile.parcel:not(.sealed){display:flex;flex-direction:column;padding:46px 6vw 30px;gap:12px}
+#profile .why{width:100%}
+#profile .portraitProof{width:100%;max-width:none}
+.demoPhone{width:100%;display:grid;grid-template-columns:30% 1fr;gap:8px 14px;align-items:center;border-radius:20px;border-width:3px;padding:10px}
+.demoBar,.demoPhone small{display:none}.demoHarbor{height:100%;grid-row:1/3;font-size:28px}.demoPhone strong{font-size:14px;min-height:0}
+#profile .demoPhone button{padding:8px;font-size:13px}
+#profile .why>h3{font-size:23px}
+#profile .why .answer{padding:10px 0}
+}
+#profile[hidden]{display:none!important}
+
+
 #field .fieldDock,#photography .fieldDock{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,72px);position:fixed;bottom:0;left:0;right:0;background:#201c19fa;color:#fff1d7;border-top:1px solid #b7996555;z-index:25;padding:8px 6px calc(8px + env(safe-area-inset-bottom));font:15px system-ui}
 .fieldDock>*{display:flex;align-items:center;min-height:44px;white-space:nowrap}
 .fieldDock .diaryJump{padding:0 24px;background:#efd397;color:#281f16;border-radius:32px;font-weight:600;transition:.25s}
@@ -665,11 +770,11 @@ data[3].forEach((r,i)=>r[2]=notes[i])
 data[4].forEach((r,i)=>r[2]=['City lights beyond the terrace.|露台外的城市夜景。','A portrait against the green.|绿荫下的定格。','A curtain of water behind me.|身后是一整面水帘。','“Seek more, live more.”|“Seek more, live more.”','Drawing at Hong Kong Disneyland.|在香港迪士尼乐园画画。','At the table.|餐桌前的一刻。','By the snowflake fountain at Hong Kong Disneyland’s World of Frozen.|香港迪士尼乐园，冰雪奇缘小镇的雪花喷泉前。'][i])
 const summary=['Robotics events · 16 posts, 70% more exposure|机器人赛事运营 · 16 条图文，曝光提升 70%','HQ · Global brand marketing · Sports & esports|总部全球品牌管理中心 · 体育与电竞 IP 营销','17 themed streams · Paid conversion up 25%|17 场主题直播 · 付费转化率提升 25%','European onboarding · Four weeks to three|欧洲商户运营 · 入驻周期从 4 周缩至 3 周','10+ bilingual campaigns · Two films presented in English|参与十余场双语传播活动，出镜主持两支英文短片']
 data[2][0][2]="Master’s programme, University of Hong Kong. Work spans regional brand planning, English video and creator analytics.|香港大学硕士。擅长拆解海外受众差异，把市场判断转成可执行的内容方案，再用行为数据验证。"
-const valueStories=[
-['portfolio/2','Market selection|市场判断','Compare three Olympic cycles to identify where audience demand and medal potential overlap.|对照三届夏奥，识别竞技优势与观众兴趣重合的市场。','Selection criteria|查看筛选依据'],
-['portfolio/5','Bilingual storytelling|跨文化叙事','Bring local history to international viewers through museum objects and English narration.|从一件馆藏文物讲起，用英文串起吴越历史与当代杭州。','Watch both films|观看两支短片'],
-['works/2','Creator analytics|增长分析','Diagnose reach and payment friction separately across 90+ streams.|复盘 90 余场直播，分辨流量不足与付费流失，分别调整排期和互动机制。','View results|查看运营成果']
-]
+
+
+
+
+
 const pieces=[
 ['LA28','TCL · GLOBAL MKT','Olympic marketing|奥运区域营销','Which sports consistently win medals, and which ones draw attention? I separated those questions. Two charts compare medal counts across three Games. A separate matrix tracks spectator interest so the reader can compare the two without conflating them.|夺牌多的项目，观众也最爱看吗？我把这两个问题拆开。先用同一套柱状图比较不同市场三届夏奥的奖牌和优势项目，再用热度矩阵看关注度能否持续。点开下方原页，可以分别看两种口径。',[66,67,68],['Five markets|五国奖牌对照','Three markets|澳、土、巴优势项目','Interest over time|三届项目热度']],
 ['PLAY','TCL · GLOBAL MKT','Esports partnerships|电竞 IP 合作策略','I compared how brands work with games and professional clubs. For the club section, I mapped how a product might travel from player training to match-day viewing and fan events. Only the cover is reproduced here.|在电竞策略演示稿中，我参与梳理游戏、职业俱乐部与品牌的合作方式。以战队为例，分别从日常训练、比赛观赛、粉丝互动三个场景，观察设备能扮演什么角色。此处仅展示封面。',[69],['Presentation cover|演示稿封面']],
@@ -729,28 +834,45 @@ function jumpScene(n){history.replaceState(null,'','#field/'+n);stage(n,0);$('.r
 function markBook(i){
 $('.album').insertAdjacentHTML('beforeend','<div class="bookmarks" aria-label="'+t('Jump to spread|画册书签')+'">'+spreads.map(([n],k)=>'<a href="#photography/'+k+'" title="'+t(chapters[k])+'" style="--tilt:'+(k%2?3:-3)+'deg" '+(i===k?'aria-current="page"':'')+'><img src="'+pic(n)+'" alt="'+t(chapters[k])+'">'+(i===k?'<i></i>':'')+'</a>').join('')+'</div>')
 }
-const answers=[
-['Market choice|市场判断','Which sport deserves a local campaign?|奖牌多，就值得投吗？','For LA28, I compared medal results across three Games with local viewing preferences. Where the two diverge, a strong medal prospect still needs a story that local fans follow.|做 LA28 区域提案时，把三届夏奥的奖牌表现和当地观众关注度分开看。一个项目即使有夺金优势，也要看当地观众是否持续关注，才能判断它适合做全国传播，还是面向核心圈层。','LA28  /  Market selection'],
-['Storytelling|跨文化叙事','Where does a story begin?|怎样让海外观众看懂吴越？','Start with an object viewers can see. For the English shorts, I used a museum object to introduce the people behind it, matching the narration to details in the shot.|讲吴越历史，先让观众看见一件文物。英文出镜时，从镜头里的细节讲到使用它的人，再带出时代背景。陌生的文化名词，放进具体的生活场景里解释。','Hangzhou  /  On camera'],
-['Growth|增长分析','Where did viewers drop off?|直播表现下滑，先看什么？','Across 90+ streams for seven US creators, I compared views, follows, engagement and diamonds. Weak reach points to timing. A busy room with little spending calls for a closer look at interaction during the live battle.|复盘 7 位美区主播的 90 余场直播时，先对照观看量、涨粉和互动，再看钻石收入。进房人数少，回查开播时段；观众活跃却付费少，重点复盘连麦节奏和互动设计。','TikTok US  /  Creator call']]
+const samples=[
+['User copy|用户文案','Before takeoff|起飞之前','A first-time traveller may have no data on arrival. Offer a download as soon as they save a hotel, while they’re still online.|第一次去香港，落地后还没连上网，最急着找的往往是酒店地址。用户把酒店加入行程时，就给出离线保存入口。','Save your hotel address before you fly. It’ll open even in airplane mode.|起飞前存好酒店地址，开着飞行模式也能看。','Save offline|离线保存'],
+['Localisation|英文改写','At the taxi stand|在出租车上','An English-speaking visitor needs directions they can show a local driver. Keep the address in Chinese and put the action in English.|英语用户上车后，最有用的是能直接出示的中文地址。操作指引保留英文，酒店名称和地址同时呈现繁体中文，减少来回解释。','Show this address to your driver. No connection needed.','Show address'],
+['Experiment|效果验证','After landing|落地之后','Compare a generic download prompt with the travel-specific version. Randomise first-time users by account, holding timing and placement constant.|按账号将首次添加酒店的用户随机分组。同一位置、同一时机，一组看到「下载行程」，另一组看到「离线保存酒店地址」。','Test the prompt against actual saves, then check for offline opens on arrival day.|以成功保存人数占提示曝光人数的比例为主指标，再看抵达当天离线打开地址的比例。','View comparison|切换对照文案']]
 function proof(k){
-let [label,q,body,cap]=answers[k],el=$('.portraitProof'),a=$('.answer')
-el.innerHTML=(k===2?'<button onclick="enlarge(this)"><img src="'+usVideoCall+'" alt="'+t('Creator call|主播视频沟通')+'"></button>':shot(k===0?0:42,k===0?'Emma':t(label)))+'<figcaption>'+ (k===0?'Emma Teng':cap)+'</figcaption>'
-a.innerHTML='<b>'+t(q)+'</b><p>'+t(body)+'</p><a href="#'+(k===0?'portfolio/0':k===1?'portfolio/5':'portfolio/4')+'">'+t(valueStories[k][3])+' ↗</a>'
-document.querySelectorAll('.proofNav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
-if(!still.matches)for(let x of [el,a])x.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:390})
+ let [label,headline,body,line,action]=samples[k],el=$('.portraitProof'),a=$('.answer')
+ el.innerHTML='<div class="demoPhone"><div class="demoBar">09:41 <span>✈　▰</span></div><div class="demoHarbor">HKG</div><small>HONG KONG　 /　 香港</small><strong>'+t(line)+'</strong><button type="button">'+t(action)+'</button></div><figcaption>'+t('Interactive concept · Sample data|交互原型 · 示例内容')+'</figcaption>'
+ let btn=el.querySelector('button'),b=el.querySelector('strong'),state=false
+ function showVariant(){
+ b.textContent=state?[t('Hotel address saved. You can now open it offline.|已保存酒店地址，可离线查看。'),'海景旅店 · 香港九龍示例街 8 號 （示例地址）',t('B · Save hotel address offline|B · 离线保存酒店地址')][k]:k===2?t('A · Download itinerary|A · 下载行程'):t(line)
+ btn.textContent=state?t('Reset demo|重置演示'):t(action)
+ }
+ btn.onclick=()=>{state=!state;showVariant()}
+ showVariant()
+ a.innerHTML='<b>'+t(headline)+'</b><p>'+t(body)+'</p>'+(k===2?'<p>'+t(line)+'</p>':'')
+ document.querySelectorAll('.proofNav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
+ if(!still.matches)for(let x of [el,a])x.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:390})
 }
+
+
+
+
+
+
+
+
+
+
 function stage(i,j){
 cueScene(i)
 sceneAt=i;roll()
-choices('.events',scenes.map(r=>r[0]),'field',i)
-document.querySelectorAll('.events a').forEach((a,k)=>a.insertAdjacentHTML('afterbegin','<img alt="" src="'+pic(scenes[k][3][0])+'">'))
-let strip=$('#field .events'),active=strip.querySelector('[aria-current]')
-if(active)strip.scrollTo({left:active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2,behavior:still.matches?'instant':'smooth'})
+$('#field .lobby')?.selectScene?.(i)
+
+
+
 let [name,loc,desc,imgs,links]=scenes[i]
 $('.stage article').innerHTML='<div class=spot>'+shot(imgs[j]||imgs[0],t(name))+'</div><div class=aside><small class=label>'+loc+'</small><h3>'+t(name)+'</h3><p>'+t(desc)+'</p>'+(links||'')+'<div class=thumbs>'+(imgs.length>1?imgs.map((n,k)=>'<a href="#field/'+i+'/'+k+'"><img alt="'+t(name)+' '+(k+1)+'" src="'+pic(n)+'"></a>').join(''):'')+'</div></div>'
-let other=imgs[(j+1)%imgs.length]
-if(imgs.length>1&&[0,4].includes(i))$('.spot').insertAdjacentHTML('beforeend',shot(other,t(name)).replace('<button','<button class=second'))
+
+
 $('.thumbs').children[j]?.setAttribute('aria-current','true')
 let spot=$('.stage .spot'),aside=$('.stage .aside')
 aside.insertAdjacentHTML('beforeend','<div class=reel><a href="#field/'+((i+10)%11)+'" aria-label="'+t('Previous scene|上一段现场')+'">←</a><span>'+h(i+1)+' / 11</span><a href="#field/'+((i+1)%11)+'" aria-label="'+t('Next scene|下一段现场')+'">→</a><button aria-pressed="'+playing+'" onclick="toggleShow()">'+(playing?t('Ⅱ Pause|Ⅱ 暂停'):t('▶ Play all|▶ 连续浏览'))+'</button></div><div class=track><i style="width:'+((i+1)*100/11)+'%"></i></div>')
@@ -1039,11 +1161,12 @@ main.innerHTML=`<div id=hero class=atelier>
 <div class=deskNav><button onclick="resume()">${t('Résumé ↓|简历下载 ↓')}</button><a href="#skills">${t('Skills|技能')} ↗</a><a href="#portfolio" class=folioGo>${t('Selected work|打开作品集')}　↗</a><a href="#portfolio/5">${t('On camera|英文出镜')} ↗</a><a href="#photography">${t('Photo diary|影像日记')} ↗</a></div></div>
 <section class=work id=works><div class=featuretitle><h2>${t('Experience <i>in practice</i>|实习经历 <i>Experience</i>')}</h2></div><div class=careers><div class=roster></div><div class=record aria-live=polite></div></div></section>
 <section class=studio id=portfolio><div class=gallery><small class=kicker>${t('11 PROJECTS　 /　 DRAG TO EXPLORE · CLICK TO OPEN|十一个项目　 /　 拖动浏览 · 点开作品')}</small><div class=galleryTitle>SELECTED <span>WORK</span></div><button class=catalogBtn aria-expanded=false onclick="flipIndex(this)">${t('⊞ Browse all 11|⊞ 全部作品 · 11')}</button><div class=directory></div><div class=fan></div><div class=fanControls><button aria-label="Previous project" onclick="setCenter(center-1)">←</button><div class=focusTitle aria-live=polite></div><button aria-label="Next project" onclick="setCenter(center+1)">→</button></div></div><div class=caseview></div><div class=journey></div></section>
-<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Pick a scene|11 段经历 · 左右滑动或点选照片')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
+<section class=field id=field>${title(1,'In the <i>field</i>|我在现场','11 assignments · Tap to enlarge|11 段经历 · 点击照片放大')}<div class=routes></div><div class=stage><div class=events></div><article></article></div></section>
 <section id=photography>${title(3,'Photo <i>diary</i>|影像日记','20 frames · Swipe or use ← →|20 张照片 · 可滑动翻页')}<div class=tags></div><div class=album></div></section>
-<section class=info id=profile><div><h2>${t('Hello, <i>again.</i>|再认识一下')}</h2><figure class=portraitProof></figure></div>
-<div class=why><small class=kicker>EMMA TENG　 /　 滕舒涵</small><h3>${t('Audience insight, bilingual storytelling and a way to measure both.|从受众判断到双语表达，再到效果验证')}</h3><p>${t(data[2][0][2])}</p>
-<div class=proofNav>${answers.map(([label],k)=>'<button onclick="proof('+k+')">'+t(label)+'</button>').join('')}</div><article class=answer aria-live=polite></article>
+<section class=info id=profile><div><figure class=portraitProof></figure></div>
+<div class=why><small class=kicker>EMMA TENG　 /　 ${t('PERSONAL CONCEPT · NOT A CLIENT PROJECT|个人模拟创作 · 非商业项目')}</small><h3>${t('A travel app for the moment you lose signal|旅行 App · 落地没网，也能找到酒店')}</h3>
+
+<div class=proofNav>${samples.map(([label],k)=>'<button onclick="proof('+k+')">'+t(label)+'</button>').join('')}</div><article class=answer aria-live=polite></article>
 ${[[2,'Languages & tools|语言与工具'],[5,'Research|研究项目'],[6,'Honours|荣誉与奖项']].map(([i,n])=>`<details id="${i===2?'skills':keys[i]}"><summary>${t(n)}</summary>${data[i].slice(i===2?1:0).map(r=>`<h3>${t(r[0])}</h3><small>${t(r[1])}</small><p>${t(r[2])}</p><div class=mini>${light(r[3],t(r[0]))}</div>`).join('')}</details>`).join('')}${cv}</div></section>
 <footer id=contact><div class=label>${t('Get in touch|欢迎来信')}</div><a href="mailto:tengshuhan@152mail.com.cn">tengshuhan@152mail.com.cn ↗</a><div class=phone><a href="tel:+8613867893458">+86 138 6789 3458</a><button onclick="copyContact(this)">${t('WeChat · Same number · Copy|微信同号 · 点击复制')}</button></div><div class=line>© Shuhan Teng<a href="#hero">${t('Back to top ↑|回到顶部 ↑')}</a></div></footer>`
 }
@@ -1089,7 +1212,7 @@ document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('data-active'
 active.classList.add('revealed')
 let closed=active.classList.contains('sealed')
 if(active.classList.contains('parcel'))active.classList.toggle('sealed',n==null&&!sub)
-if(id==='profile'&&n==='ask')proof(answers[Number(m)]?Number(m):0)
+if(id==='profile'&&['ask','sample'].includes(n))proof(samples[Number(m)]?Number(m):0);if(id==='field'&&n==null)$('#field .lobby').swing()
 if(changed||closed!==active.classList.contains('sealed')){
 window.scrollTo({top:0,behavior:'instant'})
 if(!still.matches&&main.dataset.ready)active.animate([{opacity:.1,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340})
@@ -1098,7 +1221,7 @@ if(id==='portfolio')caseView(n==null?-1:i)
 if(id==='works')job(projects[i]?i:0)
 if(id==='field'&&n!=null)stage(i===11?10:scenes[i]?i:0,Number(m)||0)
 $('#photography .lobby').playRoll(id==='photography'&&n==null)
-if(id==='field'&&n!=null)$('#field .lobby').selectScene(scenes[i]?i:0)
+
 if(id==='photography'&&n!=null)wall(spreads[i]?i:7)
 
 if(sub)document.getElementById(sub).open=true
@@ -1116,28 +1239,54 @@ el.querySelector('.rewrap').onclick=()=>{history.pushState(null,'','#'+id);route
 return el.querySelector('.lobby')
 }
 const heading=(name,label)=>'<div class="roomTitle"><strong>'+name+'</strong><small>'+t(label)+'</small></div>'
-const tickMarks=Array.from({length:101},(_,k)=>'<path transform="rotate('+((k-50)*1.5)+' 260 247)" d="M260 64v'+(k%10===0?21:k%5===0?13:7)+'" stroke="'+(k%10===0?'#fbe8b6':'#98866b')+'" stroke-width="'+(k%10===0?2:1)+'"/>').join('')
-const stationKeys=scenes.map(([name],i)=>{
- const angle=(i-5)*Math.PI/12
- return '<button aria-label="'+t(name)+'" title="'+t(name)+'" style="left:'+((260+214*Math.sin(angle))/5.2)+'%;top:'+((247-214*Math.cos(angle))/2.7)+'%">'+h(i+1)+'</button>'
-}).join('')
-let f=lobby('field',`<div class="fieldFrame">
-<div class="locationHead"><em>In the field</em><span></span><small>${t('ON LOCATION|我在现场')}　/　11</small></div>
-<div class="printStage"><button class="fullPrint"><img draggable="false" alt=""><i aria-hidden="true"></i></button></div>
-<div class="program">
-<div class="tuner" role="group" aria-label="${t('Scene dial|选场转盘')}">
-<svg viewBox="0 0 520 270" aria-hidden="true">
-<defs><radialGradient id="brass" cx=".3" cy=".2" r=".9"><stop stop-color="#fff3d5"/><stop offset=".54" stop-color="#cfaa6d"/><stop offset="1" stop-color="#715335"/></radialGradient></defs>
-<path d="M 80 199 A186 186 0 0 1 440 199 M 115 208 A150 150 0 0 1 405 208" fill="none" stroke="#dfbf8866"/>
-${tickMarks}
-<path d="M36 247H484" stroke="#e6c58155"/><path d="M48 243l4 4-4 4-4-4zM472 243l4 4-4 4-4-4z" fill="#d6b785"/>
-<g class="needle"><path d="M260 50L264 247H256Z" fill="#f5cd80"/><circle cx="260" cy="60" r="4" fill="#fff0bf"/></g>
-<circle cx="260" cy="247" r="21" stroke="#ad9063" fill="#221f1a"/><circle cx="260" cy="247" r="15" fill="url(#brass)"/><circle cx="260" cy="247" r="10" stroke="#775421" fill="none"/>
-</svg>${stationKeys}</div>
-<small class="tuneHint">${t('Drag the needle or pick a number|拨动指针或点选数字切换现场')}</small>
-<div class="sceneCopy" aria-live="polite"><h2></h2><p class="sceneLine"></p></div>
+const passTitles=['Race day','On camera','Games time','Grand finals','Exchange','Roadshow','Backstage','Delegation','Trade talks','Exhibition','Off road']
+const paths=[
+'M-80 720 C260 820 550 690 770 428 S1080 45 1280 119 S1390 442 1590 224',
+'M-100 716 C360 826 700 710 856 590 C1200 340 740 188 1050 70 S1490 260 1520 374',
+'M-60 770 C640 680 435 835 930 336 S1340 525 1550 170',
+'M-90 812 Q620 814 920 336 T1510 340']
+let f=lobby('field',`<svg class="trails" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="lane" x1="0" x2="1"><stop stop-color="#e1b554" stop-opacity=".12"/><stop offset=".5" stop-color="#c78d32"/><stop offset=".74" stop-color="#ffe7a5"/><stop offset="1" stop-color="#9c6730"/></linearGradient></defs>
+${Array.from({length:26},(_,i)=>'<path fill="none" stroke="url(#lane)" stroke-width="'+(i%8?1:2.8)+'" transform="translate(0 '+(i*7-65)+') rotate('+((i-13)*.45)+' 1140 320)" />').join('')}
+<path class="runner" fill="none" stroke="#fff1c7" stroke-width="3" pathLength="1000" stroke-dasharray="50 950"/></svg>
+<div class="checkCopy">
+<div class="checkTop">${t('IN THE FIELD|我在现场')} <span>✦</span> <span class="stopNumber"></span> / 11</div>
+<div class="sceneCopy" aria-live="polite"><em></em><h2></h2><p class="sceneLine"></p></div>
 <div class="printKeys"><button aria-label="${t('Previous|上一场')}">←</button><button class="enterField">${t('View story|进入现场')}　↗</button><button aria-label="${t('Next|下一场')}">→</button></div>
-</div></div>`,'All scenes|返回选场')
+<div class="typeStops">${routes.map(([label],i)=>'<button>'+t(label)+'</button>').join('')}</div>
+</div>
+<div class="rig">
+<div class="lanyard">
+<div class="webbing"><span>EMMA TENG　✦　EMMA TENG　✦　EMMA TENG</span></div>
+<div class="bracket"><i></i></div>
+<button class="fullPrint" type="button">
+<span class="passHead"><b>EMMA TENG</b><i></i><span class="ticketNo"></span></span>
+<img alt="" draggable="false">
+<span class="passFoot"><span><b>ON SITE</b><small></small></span><i></i></span>
+</button></div>
+<div class="swingTip">↔　${t('Drag the pass to switch scenes|左右拖动工作证换场')}</div></div>`,'Back to pass|返回工作证')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const fieldNotes=[
 'Interpreting for Red Bull Racing at the Chinese Grand Prix in Shanghai.|F1 中国大奖赛上海站，为红牛车队提供现场口译。',
 'Hosting in English, I used museum objects to tell the story of Wuyue.|从馆藏文物切入，英文出镜讲述《太平年》背后的吴越故事。',
@@ -1151,42 +1300,100 @@ const fieldNotes=[
 'Exhibition operations and interpreting for exhibitors and visitors in Hangzhou.|参与杭州羽交会现场运营，协助参展商与到访客商洽谈。',
 'Six off-road drives supported and 20+ comments collected in Huzhou.|在湖州协助 6 场越野试驾，收集 20 多条体验反馈。']
 f.parentElement.insertAdjacentHTML('beforeend','<div class="fieldDock"><a href="#portfolio">← '+t('Portfolio|作品集')+'</a><button class="surprise">✦ '+t('Surprise me|随机选场')+'</button><a class="diaryJump" href="#photography">'+t('Next · Photo diary|下一站 · 影像日记')+' →</a></div>')
-let dial=f.querySelector('.tuner'),line=f.querySelector('.sceneLine'),copy=f.querySelector('.sceneCopy')
+
 $('.surprise').onclick=()=>{let next=(current+1+Math.floor(Math.random()*10))%11;showPrint(next);if(!$('#field').classList.contains('sealed')){history.pushState(null,'','#field/'+next);route()}}
-let full=f.querySelector('.fullPrint'),photo=full.querySelector('img'),names=[...dial.querySelectorAll('button')],current=-1
-function showPrint(i){
+let rig=f.querySelector('.rig'),lanyard=f.querySelector('.lanyard'),copy=f.querySelector('.sceneCopy'),current=-1
+let full=f.querySelector('.fullPrint'),photo=full.querySelector('img'),buttons=[...f.querySelectorAll('.typeStops button')]
+let swing,grab,blockUntil=0
+const pose=(angle,y=0)=>'rotate('+angle+'deg) translateY('+y+'px)'
+function settle(a=9){
+ swing?.cancel()
+ if(still.matches)return
+ swing=lanyard.animate([a,-a*.52,a*.28,-a*.13,a*.05,0].map((x,i)=>({transform:pose(-5+x),easing:i?'ease-in-out':'ease-out'})),{duration:1510})
+}
+function showPrint(i,dir=1){
  i=(i+scenes.length)%scenes.length
  if(current===i)return
  current=i
- let [name,,,imgs]=scenes[i]
+ let [name,loc,,imgs]=scenes[i],group=routes.findIndex(x=>x[1].includes(i)),num=h(i+1)
  photo.src=pic(imgs[0]);photo.alt=t(name)
+ const [w,hgt]=sizes[imgs[0]]
+ full.style.setProperty('--ar',w/hgt);lanyard.style.setProperty('--ratio',w/hgt)
+ photo.style.aspectRatio=w+'/'+hgt
  full.setAttribute('aria-label',t('View story|进入现场')+' · '+t(name))
- dial.style.setProperty('--station',((i-5)*15)+'deg')
- line.textContent=t(fieldNotes[i])
+ f.querySelector('.passFoot small').textContent=loc.split(' /')[0]
+ f.querySelector('.stopNumber').textContent=num
+ f.querySelector('.ticketNo').textContent='№ '+num
+ f.querySelectorAll('.trails path').forEach(x=>x.setAttribute('d',paths[group]))
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',group===n))
+ copy.querySelector('.sceneLine').textContent=t(fieldNotes[i])
+ copy.querySelector('em').textContent=passTitles[i]
  copy.querySelector('h2').textContent=t(name)
- names.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
  if(!still.matches){
- photo.getAnimations().forEach(x=>x.cancel());copy.getAnimations().forEach(x=>x.cancel())
- photo.animate([{opacity:.3,transform:'scale(.975)'},{opacity:1,transform:'none'}],{duration:370})
- copy.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:325})
+ settle(dir*11)
+ copy.getAnimations().forEach(x=>x.cancel())
+ copy.animate([{opacity:.05,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'})
+ full.getAnimations().forEach(x=>x.cancel())
+ full.animate([{transform:'perspective(1100px) rotateY('+dir*77+'deg)'},{transform:'perspective(1100px) rotateY(0deg)'}],{duration:570,easing:'cubic-bezier(.18,.76,.27,1)'})
  }
 }
-names.forEach((b,i)=>b.onclick=()=>showPrint(i))
-function tune(e){
- const r=dial.getBoundingClientRect(),x=(e.clientX-r.left)*520/r.width-260,y=247-(e.clientY-r.top)*270/r.height
- if(Math.hypot(x,y)<27)return
- showPrint(Math.max(0,Math.min(10,5+Math.round(Math.atan2(x,Math.max(y,0))*12/Math.PI))))
+buttons.forEach((b,n)=>b.onclick=()=>{let list=routes[n][1];showPrint(list[(list.indexOf(current)+1)%list.length])})
+full.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return
+ grab=[e.clientX,e.clientY];full.setPointerCapture(e.pointerId);swing?.cancel()
 }
-dial.onpointerdown=e=>{if(e.button!==0)return;dial.setPointerCapture(e.pointerId);tune(e)}
-dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))tune(e)}
+full.onpointermove=e=>{
+ if(!grab||!full.hasPointerCapture(e.pointerId))return
+ let dx=e.clientX-grab[0],dy=e.clientY-grab[1]
+ if(!still.matches)lanyard.style.transform=pose(-5-Math.max(-28,Math.min(28,dx*48/rig.clientHeight)),Math.min(18,Math.max(-12,dy*.22)))
+}
+full.onpointerup=full.onpointercancel=e=>{
+ if(!grab)return
+ let dx=e.clientX-grab[0];grab=null;lanyard.style.transform=''
+ if(Math.abs(dx)>12)blockUntil=performance.now()+320
+ if(e.type==='pointerup'&&Math.abs(dx)>38){showPrint(current-Math.sign(dx),-Math.sign(dx))}
+ else settle(-dx*.1)
+}
 let arrows=f.querySelectorAll('.printKeys button')
-full.onclick=arrows[1].onclick=()=>enterRoom('field',current)
-arrows[0].onclick=()=>showPrint(current-1);arrows[2].onclick=()=>showPrint(current+1)
-let sx
-full.ontouchstart=e=>sx=e.touches[0].clientX
-full.ontouchend=e=>{let d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>45){if(e.cancelable)e.preventDefault();showPrint(current+Math.sign(d))}}
+full.onclick=e=>{if(!e.detail||performance.now()>blockUntil)enterRoom('field',current)}
+arrows[1].onclick=()=>enterRoom('field',current)
+arrows[0].onclick=()=>showPrint(current-1,-1);arrows[2].onclick=()=>showPrint(current+1)
 showPrint(0)
 f.selectScene=showPrint
+f.swing=()=>settle(18)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 let p=lobby('photography',heading('Photo diary','Drag to explore · Click to develop|影像日记　 /　拖动选片，点击冲印')+'<div class="stripRoll">'+Array.from({length:3},(_,copy)=>spreads.map(([n],i)=>'<button '+(copy===1?'':'tabindex="-1" aria-hidden="true"')+'><img draggable="false" alt="" src="'+pic(n)+'"><span>'+h(i+1)+'　•　'+t(chapters[i])+'</span></button>').join('')).join('')+'</div><div class="rollKeys"><button aria-label="Previous">←</button><button>'+t('Develop frame|冲印这一帧')+'</button><button aria-label="Next">→</button></div>','Film roll|重选底片')
 p.parentElement.insertAdjacentHTML('beforeend','<div class="fieldDock diaryDock"><a href="#field">← '+t('In the field|我在现场')+'</a><button class="rollSwitch"></button><a class="diaryJump" href="#profile">'+t('Next · About me|下一站 · 关于我')+' →</a></div>')
 const roll=p.querySelector('.stripRoll'),frames=[...roll.children],keys=p.querySelectorAll('.rollKeys button'),toggle=$('.rollSwitch')
@@ -1238,13 +1445,22 @@ sizeWatcher.observe(roll)
 p.refresh=()=>{if(running)p.playRoll(true)}
 p.dispose=()=>{stopRoll();sizeWatcher.disconnect();document.removeEventListener('visibilitychange',p.refresh)}
 document.addEventListener('visibilitychange',p.refresh)
-let a=lobby('profile','<div class="noteArt"><img src="'+pic(0)+'" alt="Emma"><em>Dear you,</em></div><div class="askMe"><small>ASK EMMA　 /　 再认识一下</small><h2>'+t('Where shall we start?|想从哪个问题聊起？')+'</h2>'+answers.map(x=>'<button>'+t(x[1])+'</button>').join('')+'</div>','Ask again|换个问题')
-a.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>enterRoom('profile',i))
+let a=lobby('profile',`<div class="letterPortrait">
+<button class="noteArt" onclick="enlarge(this)" data-portrait><img src="${pic(0)}" alt="Emma Teng"><em>Emma Teng</em></button>
+<div class="postmark" aria-hidden="true">HANGZHOU<br>✈<br>HONG KONG</div></div>
+<div class="letterCopy"><small>ABOUT ME　/　${t('HKU · Master’s programme|香港大学硕士')}</small>
+<h2>${t('Hi, I’m <i>Emma.</i>|你好，我是滕舒涵。')}</h2>
+<p>${t('I work in Mandarin, English and Cantonese. Switching languages has taught me to notice what the person on the other side still needs to know.|在杭州和香港之间，日常用普通话、英语和粤语交流。切换语言时，最有意思的是发现，同一件事，换个听众，最值得先说的那句话也变了。')}</p>
+<p>${t('That habit shapes how I work. Give me an unfamiliar product and I’ll try it as a first-time user, write the line that would make me take the next step, then test whether people actually do.|做项目时也一样。先跟着新用户走一遍，找到他们犹豫的那一步。接着和团队试着改一句提示，或少填一项信息，再用数据看这一步有没有变容易。')}</p>
+<div class="sampleLink"><button>${t('Open my travel app demo|打开随信小样 · 旅行 App')}　↗</button><a href="#contact">${t('Contact me|联系我')} →</a></div>
+<div class="letterLinks"><a href="#skills">${t('Languages & tools|语言与工具')}</a><a href="#research">${t('Research|研究项目')}</a><a href="#recognition">${t('Honours|荣誉与奖项')}</a></div></div>`,'Back to Emma|返回关于我')
+a.querySelector('.sampleLink button').onclick=()=>enterRoom('profile',0)
+
 }
 function enterRoom(id,i){
 let el=document.querySelector('#'+id+' .lobby')
-let next='#'+id+'/'+(id==='profile'?'ask/'+i:i)
-let done=()=>{if(main.dataset.scene!==id||!el.isConnected)return;history.pushState(null,'',next);route();document.querySelector('#'+id+' .rewrap').focus({preventScroll:true})}
+let next='#'+id+'/'+(id==='profile'?'sample/'+i:i)
+let done=()=>{if(main.dataset.scene!==id||!el.isConnected||!el.parentElement.classList.contains('sealed'))return;history.pushState(null,'',next);route();document.querySelector('#'+id+' .rewrap').focus({preventScroll:true})}
 if(still.matches)return done()
 let node=el.querySelector('.fullPrint,.stripRoll,.noteArt')
 let end=id==='field'?{transform:'scale(1.24)',opacity:0}:id==='photography'?{filter:'brightness(4)',opacity:.1}:{transform:'rotate(0) translateX(30%)',opacity:0}
