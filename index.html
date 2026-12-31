@@ -1230,7 +1230,7 @@ let startX
 main.addEventListener('touchstart',e=>{startX=e.target.closest('.albumbook,.folio')?e.touches[0].clientX:null},{passive:true})
 main.addEventListener('touchend',e=>{if(startX!=null){let d=startX-e.changedTouches[0].clientX;if(Math.abs(d)>55)turnBook(Math.sign(d))}startX=null},{passive:true})
 function turnBook(d){
-if(main.dataset.scene==='field'&&$('#field').classList.contains('sealed')&&!box.open){if(document.activeElement?.type!=='range')$('.printKeys button:'+(d>0?'last-child':'first-child')).click();return}
+if(main.dataset.scene==='field'&&$('#field').classList.contains('sealed')&&!box.open){if(document.activeElement?.type!=='range')$('.printKeys button:'+(d>0?'last-of-type':'first-of-type')).click();return}
 if(main.dataset.scene==='photography'&&$('#photography').classList.contains('sealed')&&!box.open){$('.rollKeys button:'+(d>0?'last-child':'first-child')).click();return}
 if(document.getElementById(main.dataset.scene)?.classList.contains("sealed"))return
 if(box.open)return
