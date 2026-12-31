@@ -1087,8 +1087,8 @@ e.preventDefault()
 if(location.hash!==a.hash)history.pushState(null,'',a.hash)
 if(a.closest('.fan'))setCenter(order.indexOf(Number(a.hash.split('/')[1])))
 let target=a.hash.startsWith('#portfolio')&&main.dataset.scene==='portfolio'
-if(target&&a.closest('.fan,.focusTitle')&&document.startViewTransition&&!reduced())document.startViewTransition(route)
-else route()
+route()
+if(target&&a.closest('.fan,.focusTitle')&&!reduced())$('.casebody')?.animate([{opacity:.4,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280})
 })
 history.scrollRestoration='manual'
 onhashchange=route;document.documentElement.lang=zh?'zh':'en';init()
@@ -1132,7 +1132,5 @@ if(p<100)requestAnimationFrame(step);else finish()
 const art=el.querySelector('.desk img')
 Promise.race([art.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,2600))]).then(()=>requestAnimationFrame(step))
 }
-if(location.search.includes('layoutCheck=1')&&window===window.top){
-document.body.innerHTML='<div style="display:flex;gap:12px;align-items:start">'+[320,390,430].map((w,i)=>'<iframe title="Preview '+w+'" style="border:1px solid #bbb;flex:none;width:'+w+'px;height:'+ [640,844,900][i]+'px" src="./?preview=dec31'+location.hash+'"></iframe>').join('')+'</div>'
-}else welcome()
+welcome()
 </script></html>
